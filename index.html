@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ĐỪNG MỞ CỬA CHO CHÚNG // DON'T UNBOLT — Bill Studio</title>
+<title>DON'T UNBOLT — Block C Night Watch | Bill Studio</title>
 <style>
   :root {
     --bg: #050405;
@@ -263,11 +263,11 @@
 <body>
 
 <!-- Desktop Hidden Blood-Scratched Rules -->
-<div class="wall-clues">
-  <div class="clue" style="top:16%;left:2%;transform:rotate(-7deg);">ĐỪNG ĐỂ NHANG TẮT</div>
-  <div class="clue" style="top:44%;right:2%;transform:rotate(6deg);">SAU 1H SÁNG ĐỪNG NGHE MÁY</div>
-  <div class="clue" style="bottom:22%;left:2%;transform:rotate(-5deg);">SOI KỸ KÊNH CH-2</div>
-  <div class="clue" style="bottom:14%;right:2%;transform:rotate(8deg);">-13.4 MHz // HẦM B1</div>
+<div class="wall-clues" id="wallClues">
+  <div class="clue" style="top:16%;left:2%;transform:rotate(-7deg);">NEVER LET THE INCENSE DIE</div>
+  <div class="clue" style="top:44%;right:2%;transform:rotate(6deg);">DON'T ANSWER AFTER 1 AM</div>
+  <div class="clue" style="bottom:22%;left:2%;transform:rotate(-5deg);">CHECK CH-2 FOR A SHADOW</div>
+  <div class="clue" style="bottom:14%;right:2%;transform:rotate(8deg);">-13.4 MHz // BASEMENT B1</div>
 </div>
 
 <!-- Flashlight Dark Veil & 95% Illuminated Edge Vignette -->
@@ -290,8 +290,8 @@
     <span>BILL STUDIO</span>
   </div>
   <div class="tb-right">
-    <button id="btnVi" class="pill-btn active" onclick="setLang('vi')">VI</button>
-    <button id="btnEn" class="pill-btn" onclick="setLang('en')">EN</button>
+    <button id="btnEn" class="pill-btn active" onclick="setLang('en')">EN</button>
+    <button id="btnVi" class="pill-btn" onclick="setLang('vi')">VI</button>
   </div>
 </div>
 
@@ -367,7 +367,7 @@
 
 <script>
 let lightsOn = false;
-let lang = "vi";
+let lang = "en";
 let actx = null;
 
 function clickSfx(high = true) {
@@ -412,112 +412,118 @@ function toggleMiniPeep() {
   clickSfx(el.classList.contains("open"));
   const isVi = lang === "vi";
   document.getElementById("mpDesc").textContent = el.classList.contains("open")
-    ? (isVi ? "\"Anh ơi em Hậu giao cà phê sữa đá... mở chốt giùm em với!\" — Khoan, đã quá 3 giờ sáng chưa?!" : "\"Hey bro, delivery with your iced coffee... unbolt the door!\" — Wait, is it past 3:00 AM?!")
-    : (isVi ? "Chạm vào lỗ tròn bên trái để nhìn xem ai đang đứng ngoài cửa sắt lúc 3:33 sáng." : "Tap the round peephole to see who's standing outside at 3:33 AM.");
+    ? (isVi
+      ? "\"Anh ơi em Hậu giao cà phê sữa đá nè, mở chốt giùm em với!\" — Khoan đã... đồng hồ vừa điểm quá 3 giờ sáng rồi mà?"
+      : "\"Hey man, it's Hau with your iced coffee—mind unbolting the gate?\" — Wait... didn't the outer gate lock down at 3:00 AM?")
+    : (isVi
+      ? "Chạm nhẹ vào lỗ tròn bên trái để nhìn thử xem ai đang đứng chờ ngoài cửa sắt..."
+      : "Tap the peephole on the left to see who's patiently waiting outside your door...");
 }
 
 const DATA = {
+  en: {
+    cover: "img/cover_en.png",
+    clues: ["NEVER LET THE INCENSE DIE", "DON'T ANSWER AFTER 1 AM", "CHECK CH-2 FOR A SHADOW", "-13.4 MHz // BASEMENT B1"],
+    eRec: "03:33 AM · TWILIGHT APARTMENT, BLOCK C",
+    eTitle: "DON'T UNBOLT",
+    eSub: "The corridor outside is pitch black—and something just brushed against the iron door. Flick on your flashlight to read the night watch dossier.",
+    eBtn: "TURN ON FLASHLIGHT",
+    eHint: "Tap anywhere to illuminate the page",
+    gTitle: "DON'T UNBOLT",
+    gTag: "A 1998 Vietnamese PSX Analog Horror · By Bill Studio",
+    dlTitle: "Playtest Build (Windows 64-bit)",
+    dlBtn: "⬇ DOWNLOAD FREE",
+    hStory: "JUST ONE QUIET SHIFT",
+    pStory1: "<strong>150,000 VND for six quiet hours behind a bolted iron door.</strong> Honestly, it sounded like easy money. It's November 13, 1998—exactly one year after monsoon floodwaters drowned Basement B1 of Twilight Apartment, Block C, and management quietly poured concrete over the stairwell.",
+    pStory2: "Then, sometime past 1:00 AM, the desk phone abruptly went dead. Your old CRT began humming on a frequency that shouldn't exist—<strong>-13.4 MHz</strong>—and slowly, deliberately, something started knocking from the hallway using the exact voices of the people who live here.",
+    mpTitle: "👁 Something is knocking at the iron door...",
+    mpDesc: "Tap the peephole on the left to see who's patiently waiting outside your door...",
+    bloodStrip: "KEEP THE INCENSE BURNING · WATCH THE STATIC · DON'T UNBOLT",
+    hFeats: "WHAT AWAITS YOU UNTIL 6:00 AM",
+    feats: [
+      "<strong>Tense Peephole & Analog CCTV Deduction:</strong> Carefully sweep 4 glitching camera feeds and cross-check every resident's story against 8 shifting Night Rules before you even think about touching the bolt.",
+      "<strong>3D Casio Wristwatch (Wakefulness & Fear):</strong> Hold <code>TAB</code> to glance at your wrist. Sip iced tea or light a cigarette to fight off exhaustion—because if your Fear quietly creeps to 100%, your mind won't make it to dawn.",
+      "<strong>12 Collectible 3D Evidence Props:</strong> Venture nervously into the misty hallway, garage, and stairwell to recover hidden artifacts, arrange them on your wooden booth shelf, and rotate them 360° to piece together what really happened in 1997.",
+      "<strong>6 Handcrafted 2-Page Endings:</strong> Every choice leaves a paper trail—from walking away with your wages, to exposing the cover-up, to losing your sanity completely—plus 3 Difficulty Modes and an Endless Shift."
+    ],
+    hCtrl: "CONTROLS",
+    ctrls: [
+      ["WASD / SHIFT", "Walk & Sprint"],
+      ["E / L-Click", "Interact & Inspect"],
+      ["F", "Flashlight"],
+      ["Hold TAB", "Check 3D Watch"],
+      ["H", "4-Step Shift Manual"],
+      ["F11 / ESC", "Fullscreen / Settings"]
+    ],
+    shotsTitle: "CAPTURED ON SHIFT (TAP TO ENLARGE)",
+    shots: [
+      ["img/peephole.png", "Peer closely before you touch the iron bolt"],
+      ["img/hallway.png", "Sweep the misty corridor when the breaker trips"],
+      ["img/shot2.png", "Glance at your 3D watch—keep Fear below 100%"],
+      ["img/shot3.png", "Every piece of evidence sits on your booth shelf"],
+      ["img/shot4.png", "Rotate 3D artifacts 360° to uncover 1997 clues"],
+      ["img/shot5.png", "Six distinct 2-page dossier endings to unlock"]
+    ],
+    info: [
+      ["Status", "Playtest Build v5.0"],
+      ["Platform", "Windows 64-bit (Vulkan)"],
+      ["Languages", "English · Tiếng Việt"],
+      ["Developer", "Bill Studio"],
+      ["Genre", "PSX Horror · Deduction"]
+    ],
+    lbClose: "✕ Close"
+  },
   vi: {
     cover: "img/cover_vi.png",
+    clues: ["ĐỪNG ĐỂ NHANG TẮT", "SAU 1H SÁNG ĐỪNG NGHE MÁY", "SOI KỸ KÊNH CH-2", "-13.4 MHz // HẦM B1"],
     eRec: "03:33 SÁNG · CHUNG CƯ HOÀNG HÔN LÔ C",
     eTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
-    eSub: "Ngoài hành lang tối đen như mực. Bật đèn pin lên để xem hồ sơ ca trực đêm 13/11/1998.",
-    eBtn: "BẬT ĐÈN PIN (MỞ SÁNG TRANG)",
-    eHint: "Chạm bất kỳ đâu trên màn hình để bật đèn",
+    eSub: "Ngoài hành lang tối đen như mực—vừa có thứ gì đó lướt ngang qua khe cửa sắt. Bật đèn pin lên để đọc hồ sơ ca trực đêm 13/11/1998.",
+    eBtn: "BẬT ĐÈN PIN",
+    eHint: "Chạm bất kỳ đâu trên màn hình để mở sáng",
     gTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
-    gTag: "Ca Trực Đêm Lô C · Kinh dị sinh tồn PSX Việt Nam 1998",
-    dlTitle: "Tải Bản Chơi Thử (Windows 64-bit)",
+    gTag: "Kinh dị sinh tồn PSX Sài Gòn 1998 · Bởi Bill Studio",
+    dlTitle: "Bản Chơi Thử (Windows 64-bit)",
     dlBtn: "⬇ TẢI GAME MIỄN PHÍ",
-    hStory: "CỐT TRUYỆN CA TRỰC",
-    pStory1: "<strong>150.000 VNĐ cho một ca trực đêm từ 00:00 đến 06:00 sáng.</strong> Bạn nhận làm bảo vệ thời vụ tại Chung Cư Hoàng Hôn Lô C đúng đêm giỗ đầu 13/11 của vụ ngập tầng hầm B1 năm 1997.",
-    pStory2: "Từ sau 1 giờ sáng, đường dây điện thoại bàn đứt phựt, màn hình TV bắt phải tần số lạ <strong>-13.4 MHz</strong>, và những tiếng gõ cửa bắt đầu vang lên bằng chính giọng của cư dân trong khu.",
-    mpTitle: "👁 Có tiếng gõ cửa ngoài hành lang...",
-    mpDesc: "Chạm vào lỗ tròn bên trái để nhìn xem ai đang đứng ngoài cửa sắt lúc 3:33 sáng.",
-    bloodStrip: "⚠ ĐỪNG ĐỂ BA NÉN HƯƠNG DƯỚI CẦU THANG TẮT ⚠",
-    hFeats: "ĐIỂM NỔI BẬT",
+    hStory: "CHỈ MỘT CA TRỰC ĐÊM THÔI MÀ...",
+    pStory1: "<strong>Một trăm rưỡi nghìn cho sáu tiếng ngồi canh cửa sắt từ nửa đêm tới sáng.</strong> Mới nghe qua, ai cũng tưởng việc nhàn. Đêm 13/11/1998—vừa tròn một năm sau trận mưa lũ nhấn chìm tầng hầm B1 của chung cư cũ Lô C, nơi ban quản lý đã âm thầm đổ bê tông bít kín lối xuống.",
+    pStory2: "Nhưng rồi, vừa bước sang quá một giờ sáng, chiếc điện thoại bàn bỗng im bặt. Màn hình TV cũ rích bất ngờ rè lên ở một tần số âm kỳ quái—<strong>-13.4 MHz</strong>—và ngoài kia, giữa dãy hành lang ẩm mốc, tiếng gõ cửa chậm rãi vang lên cùng giọng nói quen thuộc đến rợn người của chính mấy người hàng xóm.",
+    mpTitle: "👁 Có tiếng gõ chậm rãi ngoài cửa sắt...",
+    mpDesc: "Chạm nhẹ vào lỗ tròn bên trái để nhìn thử xem ai đang đứng chờ ngoài cửa sắt...",
+    bloodStrip: "GIỮ NHANG ĐỪNG TẮT · SOI KỸ LỖ CỬA · ĐỪNG MỞ CỬA CHO CHÚNG",
+    hFeats: "CHUYỆN GÌ CHỜ BẠN TỚI 6 GIỜ SÁNG?",
     feats: [
-      "<strong>Soi Lỗ Cửa & 4 Kênh CCTV:</strong> Đối chiếu lời khai cư dân với 8 Quy Tắc Đêm thay đổi ngẫu nhiên trước khi kéo chốt sắt.",
-      "<strong>Đồng Hồ Điện Tử 3D (2 Thanh Sinh Tồn):</strong> Giữ [TAB] xem Giờ, Độ Tỉnh Táo (trà đá, thuốc lá) và Độ Hoảng Sợ (chạm 100% sẽ phát điên!).",
-      "<strong>12 Vật Chứng 3D Xoay 360° & Kệ Gỗ:</strong> Thu thập hiện vật ngoài hành lang, trưng bày trong phòng trực và soi 360° giải mã bí mật hầm B1.",
-      "<strong>6 Kết Cục Truyện 2 Trang + 3 Độ Khó:</strong> Từ Bình Minh, Đồng Bộ Sóng Âm, Khui Nắp Bê Tông (True Ending) tới Phát Điên Nhập Viện."
+      "<strong>Soi Lỗ Cửa & Dò 4 Kênh Camera Nhiễu Sóng:</strong> Chậm rãi rà từng kênh TV cũ, lắng nghe giọng nói và đối chiếu kỹ với 8 Quy Tắc Đêm thay đổi theo từng lượt chơi trước khi liều mình kéo chốt.",
+      "<strong>Đồng Hồ Casio 3D (Tỉnh Táo & Hoảng Sợ):</strong> Giữ phím <code>TAB</code> giơ cổ tay lên xem giờ. Nhấp ngụm trà đá hay châm điếu thuốc để giữ đầu óc tỉnh táo—bởi nếu nỗi Hoảng Sợ âm thầm chạm mốc 100%, bạn sẽ không còn đủ tỉnh táo để đón bình minh.",
+      "<strong>12 Vật Chứng 3D & Kệ Gỗ Phòng Trực:</strong> Đánh liều cầm đèn pin bước ra hành lang đầy sương mù để nhặt từng manh mối bỏ quên, xếp lên kệ gỗ trong phòng và xoay 360° ghép lại bí mật năm 1997.",
+      "<strong>6 Kết Cục Truyện 2 Trang:</strong> Mọi quyết định trong đêm đều có cái giá của nó—từ lặng lẽ cầm tiền công ra về, phanh phui vụ khóa hầm, cho tới phát điên nhập viện—kèm 3 độ khó và Chế độ Ca Vô Tận."
     ],
-    hCtrl: "ĐIỀU KHIỂN CƠ BẢN",
+    hCtrl: "PHÍM ĐIỀU KHIỂN",
     ctrls: [
-      ["WASD / SHIFT", "Di chuyển & Chạy"],
-      ["E / Chuột Trái", "Tương tác đồ vật"],
+      ["WASD / SHIFT", "Đi bộ & Chạy nhanh"],
+      ["E / Chuột Trái", "Tương tác & Kiểm tra"],
       ["F", "Bật / Tắt Đèn Pin"],
       ["Giữ TAB", "Xem Đồng Hồ 3D"],
       ["H", "Mở Hướng Dẫn 4 Bước"],
       ["F11 / ESC", "Toàn Màn Hình / Cài Đặt"]
     ],
-    shotsTitle: "ẢNH TRONG GAME (CHẠM ĐỂ PHÓNG TO)",
+    shotsTitle: "ẢNH THỰC TẾ TRONG GAME (CHẠM PHÓNG TO)",
     shots: [
-      ["img/peephole.png", "Nhìn qua lỗ cửa kiểm tra người gõ"],
-      ["img/hallway.png", "Hành lang sương mù & đèn pin đêm"],
-      ["img/shot2.png", "Đồng hồ Casio 3D: Tỉnh Táo & Hoảng Sợ"],
-      ["img/shot3.png", "Kệ Gỗ trưng bày vật chứng đã thu thập"],
-      ["img/shot4.png", "Soi vật chứng 3D xoay 360°"],
-      ["img/shot5.png", "6 Kết cục dạng hồ sơ giấy 2 trang"]
+      ["img/peephole.png", "Nhìn thật kỹ qua lỗ cửa trước khi kéo chốt sắt"],
+      ["img/hallway.png", "Rọi đèn pin dọc hành lang sương mù khi sập điện"],
+      ["img/shot2.png", "Liếc đồng hồ 3D canh Tỉnh Táo và Hoảng Sợ"],
+      ["img/shot3.png", "Trưng bày các vật chứng thu thập trên kệ gỗ"],
+      ["img/shot4.png", "Xoay vật chứng 3D 360° tìm manh mối năm 1997"],
+      ["img/shot5.png", "6 Kết cục dạng hồ sơ giấy đánh máy 2 trang"]
     ],
     info: [
       ["Trạng thái", "Bản Chơi Thử v5.0"],
-      ["Nền tảng", "Windows 64-bit"],
+      ["Nền tảng", "Windows 64-bit (Vulkan)"],
       ["Ngôn ngữ", "Tiếng Việt · English"],
-      ["Tác giả", "Bill Studio"],
+      ["Phát triển", "Bill Studio"],
       ["Thể loại", "Kinh dị · Suy luận"]
     ],
     lbClose: "✕ Đóng"
-  },
-  en: {
-    cover: "img/cover_en.png",
-    eRec: "03:33 AM · TWILIGHT APARTMENT BLOCK C",
-    eTitle: "DON'T UNBOLT",
-    eSub: "The corridor outside is pitch black. Turn on your flashlight to inspect the Nov 13, 1998 shift dossier.",
-    eBtn: "TURN ON FLASHLIGHT (ILLUMINATE)",
-    eHint: "Tap or click anywhere to turn on the light",
-    gTitle: "DON'T UNBOLT",
-    gTag: "Block C Night Watch · 1998 Vietnamese PSX Analog Horror",
-    dlTitle: "Download Playtest Build (Windows 64-bit)",
-    dlBtn: "⬇ DOWNLOAD FREE",
-    hStory: "THE NIGHT SHIFT",
-    pStory1: "<strong>150,000 VND for one night watch from midnight to 6:00 AM.</strong> You took a temp guard shift at Twilight Apartment Block C on the first anniversary of the 1997 Basement B1 flood.",
-    pStory2: "Past 1:00 AM, the desk phone dies, the old CRT locks onto a phantom <strong>-13.4 MHz</strong> signal, and something outside starts knocking with the voices of real residents.",
-    mpTitle: "👁 Someone is knocking outside...",
-    mpDesc: "Tap the round peephole to see who's standing outside at 3:33 AM.",
-    bloodStrip: "⚠ NEVER LET THE STAIRWELL INCENSE BURN OUT ⚠",
-    hFeats: "KEY FEATURES",
-    feats: [
-      "<strong>Peephole & 4-Channel Analog CCTV:</strong> Cross-check visitor claims against 8 shifting Night Rules before touching the iron bolt.",
-      "<strong>3D Casio Wristwatch (Wake + Fear):</strong> Hold [TAB] to monitor Wakefulness (iced tea, cigarettes) and Fear (hit 100% and lose your mind).",
-      "<strong>12 3D Evidence Props & Wooden Shelf:</strong> Collect hidden items, display them in your booth, and rotate 360° to expose the 1997 cover-up.",
-      "<strong>6 Playable 2-Page Endings + 3 Difficulties:</strong> Including True Ending, Insanity Ending, and Endless Night Shift."
-    ],
-    hCtrl: "CONTROLS",
-    ctrls: [
-      ["WASD / SHIFT", "Move & Sprint"],
-      ["E / L-Click", "Interact"],
-      ["F", "Toggle Flashlight"],
-      ["Hold TAB", "Check 3D Watch"],
-      ["H", "4-Step Shift Manual"],
-      ["F11 / ESC", "Fullscreen / Settings"]
-    ],
-    shotsTitle: "SCREENSHOTS (TAP TO ZOOM)",
-    shots: [
-      ["img/peephole.png", "Check visitors through the iron peephole"],
-      ["img/hallway.png", "Misty corridor & flashlight sweep"],
-      ["img/shot2.png", "3D Casio Watch: Wakefulness & Fear"],
-      ["img/shot3.png", "Wooden Evidence Shelf in Guard Booth"],
-      ["img/shot4.png", "360° 3D Evidence Inspector"],
-      ["img/shot5.png", "6 Playable 2-Page Dossier Endings"]
-    ],
-    info: [
-      ["Status", "Playtest v5.0"],
-      ["Platform", "Windows 64-bit"],
-      ["Languages", "English · Vietnamese"],
-      ["Developer", "Bill Studio"],
-      ["Genre", "PSX Horror · Deduction"]
-    ],
-    lbClose: "✕ Close"
   }
 };
 
@@ -526,7 +532,10 @@ function setLang(l) {
   document.getElementById("btnVi").classList.toggle("active", l === "vi");
   document.getElementById("btnEn").classList.toggle("active", l === "en");
   const d = DATA[l];
+  document.documentElement.lang = l;
   document.getElementById("heroImg").src = d.cover;
+  const clueEls = document.querySelectorAll("#wallClues .clue");
+  if (d.clues) clueEls.forEach((el, i) => { if (d.clues[i]) el.textContent = d.clues[i]; });
   ["eRec","eTitle","eSub","eBtn","eHint","gTitle","gTag","dlTitle","dlBtn","hStory","mpTitle","mpDesc","bloodStrip","hFeats","hCtrl","shotsTitle","lbClose"].forEach(id => {
     document.getElementById(id).textContent = d[id];
   });
@@ -556,7 +565,7 @@ window.addEventListener("mousemove", (e) => {
   }
 });
 
-setLang("vi");
+setLang("en");
 </script>
 </body>
 </html>
