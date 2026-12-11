@@ -430,8 +430,8 @@
 
       <div class="door-stage" id="doorStage" tabindex="-1">
         <img id="imgDoor" class="door-layer" src="img/door_inside.png" alt="Guard booth iron door" />
-        <img id="imgPeep" class="door-layer" src="img/peephole_clean.png" alt="View through the peephole" aria-hidden="true" />
-        <img id="imgCctv" class="door-layer" src="img/cctv_ch1_empty.png" alt="Security camera CH-1" aria-hidden="true" />
+        <img id="imgPeep" class="door-layer" src="img/peep_hau.png" alt="View through the peephole" aria-hidden="true" />
+        <img id="imgCctv" class="door-layer" src="img/cctv_ch1_fake.png" alt="Security camera" aria-hidden="true" />
         <img id="imgMimic" class="door-layer" src="img/mimic_jumpscare.png" alt="" />
         <div class="door-blackout" aria-hidden="true"></div>
         <button type="button" class="peep-target" id="peepTarget" onclick="lookThroughPeephole()" aria-label="Look through the peephole.">
@@ -518,6 +518,105 @@ let hasKnocked = false;
 let doorInView = false;
 let openingView = "";
 let audioActivated = false;
+
+const ENCOUNTERS = [
+  {
+    id: "hau_fake", isFake: true, channel: "CH-1", timeEn: "01:29 AM", timeVi: "01:29 sáng",
+    peep: "img/peep_hau.png", cctv: "img/cctv_ch1_fake.png",
+    en: {
+      dlg: "“Hey, it's Hau. Someone in room 204 ordered some porridge. I left my bike by the garage gate. Can you let me in?”",
+      ret: "“Hey, can you hear me?”"
+    },
+    vi: {
+      dlg: "“Anh ơi, em Hậu nè. Phòng 204 có đặt cháo. Em để xe Dream ngoài cổng nhà xe rồi, anh mở cửa cho em lên với.”",
+      ret: "“Anh ơi, có nghe em nói không?”"
+    }
+  },
+  {
+    id: "hau_real", isFake: false, channel: "CH-1", timeEn: "01:29 AM", timeVi: "01:29 sáng",
+    peep: "img/peep_hau.png", cctv: "img/cctv_ch1_real.png",
+    en: {
+      dlg: "“Hey, it's Hau. Someone in room 204 ordered some porridge. I left my bike by the garage gate. Can you let me in?”",
+      ret: "“Hey, can you hear me?”",
+      realOpen: "“Thanks a lot. I brought you an iced coffee—I'll be right back down.”",
+      realRefuse: "“Hello? Guess I'll try calling room 204 from outside.”"
+    },
+    vi: {
+      dlg: "“Anh ơi, em Hậu nè. Phòng 204 có đặt cháo. Em để xe Dream ngoài cổng nhà xe rồi, anh mở cửa cho em lên với.”",
+      ret: "“Anh ơi, có nghe em nói không?”",
+      realOpen: "“Cảm ơn anh nhiều nha. Em gửi anh ly cà phê sữa, lát em xuống liền.”",
+      realRefuse: "“Ủa anh ơi... thôi để em gọi lên phòng 204 vậy.”"
+    }
+  },
+  {
+    id: "dinam_fake", isFake: true, channel: "CH-4", timeEn: "02:14 AM", timeVi: "02:14 sáng",
+    peep: "img/peep_dinam.png", cctv: "img/cctv_ch4_fake.png",
+    en: {
+      dlg: "“Guard, it's Auntie Nam from 102. The draft blew out the incense under the stairs. Let me borrow your lighter for a minute.”",
+      ret: "“Are you still awake in there?”"
+    },
+    vi: {
+      dlg: "“Chú ơi, dì Năm phòng 102 nè. Gió lùa tắt hết nhang dưới cầu thang rồi, mở cửa cho dì mượn hộp quẹt ra châm lại chút.”",
+      ret: "“Chú bảo vệ ơi, còn thức không chú?”"
+    }
+  },
+  {
+    id: "dinam_real", isFake: false, channel: "CH-4", timeEn: "02:14 AM", timeVi: "02:14 sáng",
+    peep: "img/peep_dinam.png", cctv: "img/cctv_ch4_real.png",
+    en: {
+      dlg: "“Guard, it's Auntie Nam from 102. The draft blew out the incense under the stairs. Let me borrow your lighter for a minute.”",
+      ret: "“Are you still awake in there?”",
+      realOpen: "“Thank you. I'll bring the lighter right back once it's lit.”",
+      realRefuse: "“I guess you're asleep. I'll mention it to management in the morning.”"
+    },
+    vi: {
+      dlg: "“Chú ơi, dì Năm phòng 102 nè. Gió lùa tắt hết nhang dưới cầu thang rồi, mở cửa cho dì mượn hộp quẹt ra châm lại chút.”",
+      ret: "“Chú bảo vệ ơi, còn thức không chú?”",
+      realOpen: "“Cảm ơn chú nghen. Dì châm xong rồi trả hộp quẹt lại liền.”",
+      realRefuse: "“Thôi chắc chú ngủ rồi... để sáng mai dì nói ban quản lý.”"
+    }
+  },
+  {
+    id: "chilan_fake", isFake: true, channel: "CH-3", timeEn: "03:08 AM", timeVi: "03:08 sáng",
+    peep: "img/peep_chilan.png", cctv: "img/cctv_ch3_fake.png",
+    en: {
+      dlg: "“Excuse me, it's Lan from 404. The light on the third-floor laundry deck went out. Do you have a spare bulb?”",
+      ret: "“Is anyone in the booth?”"
+    },
+    vi: {
+      dlg: "“Em ơi, chị Lan phòng 404 nè. Bóng đèn ngoài sân phơi lầu 3 tối om rồi, mở cửa cho chị xin cái bóng dự phòng với.”",
+      ret: "“Em ơi, có ở trong phòng trực không?”"
+    }
+  },
+  {
+    id: "chilan_real", isFake: false, channel: "CH-3", timeEn: "03:08 AM", timeVi: "03:08 sáng",
+    peep: "img/peep_chilan.png", cctv: "img/cctv_ch3_real.png",
+    en: {
+      dlg: "“Excuse me, it's Lan from 404. The light on the third-floor laundry deck went out. Do you have a spare bulb?”",
+      ret: "“Is anyone in the booth?”",
+      realOpen: "“Thanks so much. It's pitch black out there.”",
+      realRefuse: "“Nobody's at the desk? I'm reporting this tomorrow.”"
+    },
+    vi: {
+      dlg: "“Em ơi, chị Lan phòng 404 nè. Bóng đèn ngoài sân phơi lầu 3 tối om rồi, mở cửa cho chị xin cái bóng dự phòng với.”",
+      ret: "“Em ơi, có ở trong phòng trực không?”",
+      realOpen: "“Cảm ơn em nhiều nha. Ngoài sân phơi tối quá chị chẳng thấy đường.”",
+      realRefuse: "“Không có ai trực hả trời... mai chị phải báo lại quản lý mới được.”"
+    }
+  }
+];
+let currentEncounter = ENCOUNTERS[Math.floor(Math.random() * ENCOUNTERS.length)];
+
+function applyEncounterAssets() {
+  document.getElementById("imgPeep").src = currentEncounter.peep;
+  document.getElementById("imgCctv").src = currentEncounter.cctv;
+}
+
+function pickNextEncounter() {
+  const pool = ENCOUNTERS.filter(e => e.id !== currentEncounter.id);
+  currentEncounter = pool[Math.floor(Math.random() * pool.length)];
+  applyEncounterAssets();
+}
 
 const entry = document.getElementById("entryPrompt");
 const stage = document.getElementById("doorStage");
@@ -700,6 +799,13 @@ function chooseOpenDoor() {
   playSfx("latch", 0.75);
   afterDoorDelay(480, () => {
     playSfx("creak", 0.7);
+    if (!currentEncounter.isFake) {
+      afterDoorDelay(520, () => {
+        openingView = "";
+        changeDoorState("welcomed");
+      });
+      return;
+    }
     afterDoorDelay(545, () => {
       changeDoorState("anticipating");
       afterDoorDelay(650, () => {
@@ -726,6 +832,7 @@ function resetDoorScene(withKnock = true) {
   checkedCamera = false;
   openingView = "";
   hasKnocked = false;
+  pickNextEncounter();
   changeDoorState("idle");
   if (withKnock) maybeKnock();
 }
@@ -735,22 +842,28 @@ const visibleActions = {
   peeping: ["btnOpen", "btnCam", "btnRefuse"],
   cctv: ["btnBackPeep", "btnOpen", "btnRefuse"],
   scared: ["btnDownload", "btnReset"],
+  welcomed: ["btnDownload", "btnReset"],
   refused: ["btnDownload", "btnReset"]
 };
 
 function renderDoorUI() {
   const d = DATA[lang].door;
+  const enc = currentEncounter;
+  const encText = enc[lang];
+  const timeText = lang === "vi" ? enc.timeVi : enc.timeEn;
   const idle = doorState === "idle";
   const zooming = doorState === "zooming";
   const peeping = doorState === "peeping";
   const cctv = doorState === "cctv";
   const awaitingScare = doorState === "opening" || doorState === "anticipating";
   doorUi.inert = zooming || awaitingScare;
-  doorStatus.textContent = idle || zooming ? d.time : cctv ? `CH-1 · ${d.time}` : "";
+  doorStatus.textContent = idle || zooming ? timeText : cctv ? `${enc.channel} · ${timeText}` : "";
   doorStatus.hidden = !doorStatus.textContent;
-  doorDialogue.textContent = peeping ? (checkedCamera ? d.peepReturn : d.peepDialogue)
-    : doorState === "scared" || awaitingScare ? d.scareLine
-    : doorState === "refused" ? d.quietLine : "";
+  doorDialogue.textContent = peeping ? (checkedCamera ? encText.ret : encText.dlg)
+    : doorState === "scared" ? d.scareLine
+    : doorState === "welcomed" ? encText.realOpen
+    : doorState === "refused" ? (enc.isFake ? d.quietLine : encText.realRefuse)
+    : "";
   doorDialogue.hidden = !doorDialogue.textContent;
 
   const panelState = zooming ? "idle" : awaitingScare ? "scared" : doorState;
@@ -759,16 +872,16 @@ function renderDoorUI() {
   doorActions.hidden = actions.length === 0;
   for (const button of doorActions.children) {
     button.hidden = !actions.includes(button.id);
-    button.textContent = d[button.id];
+    button.textContent = button.id === "btnCam" ? `${d.btnCam} (${enc.channel})` : d[button.id];
   }
   peepTarget.hidden = !idle;
   peepTarget.setAttribute("aria-label", d.btnPeep);
-  document.getElementById("imgDoor").setAttribute("aria-hidden", String(!idle && doorState !== "refused"));
+  document.getElementById("imgDoor").setAttribute("aria-hidden", String(!idle && doorState !== "refused" && doorState !== "welcomed"));
   document.getElementById("imgPeep").setAttribute("aria-hidden", String(!peeping));
   document.getElementById("imgCctv").setAttribute("aria-hidden", String(!cctv));
   document.getElementById("imgDoor").alt = d.doorAlt;
   document.getElementById("imgPeep").alt = d.peepAlt;
-  document.getElementById("imgCctv").alt = d.cctvAlt;
+  document.getElementById("imgCctv").alt = `${d.cctvAlt} ${enc.channel}`;
 }
 
 const doorObserver = new IntersectionObserver(([entry]) => {
@@ -1061,6 +1174,7 @@ window.addEventListener("mousemove", (e) => {
   }
 });
 
+applyEncounterAssets();
 setLang("en");
 if (getSessionValue("dont-unbolt-entered") === "true") {
   revealPage();
