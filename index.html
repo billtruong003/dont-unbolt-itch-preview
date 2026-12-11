@@ -66,13 +66,13 @@
   }
   body.lights-on .edge-vignette { opacity: 1; }
 
-  /* INITIAL ENTRY GATE OVERLAY (Tap/Click anywhere or press button to illuminate 95%!) */
+  /* INITIAL ENTRY GATE OVERLAY — 100% SOLID opaque black curtain so ZERO text underneath bleeds through! */
   .entry-prompt {
-    position: fixed; inset: 0; z-index: 70;
+    position: fixed; inset: 0; z-index: 95;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px; text-align: center;
-    background: radial-gradient(circle at 50% 48%, rgba(28, 6, 7, 0.25) 0%, rgba(4, 2, 3, 0.84) 72%);
-    transition: opacity 0.55s ease, visibility 0.55s ease;
+    padding: 28px; text-align: center;
+    background: radial-gradient(circle at 50% 44%, #1a0708 0%, #070405 58%, #020102 100%);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
   }
   body.lights-on .entry-prompt { opacity: 0; visibility: hidden; pointer-events: none; }
   .entry-rec {
@@ -237,14 +237,15 @@
   .info-row:last-child { border-bottom: none; }
   .info-row strong { color: #eae2d2; }
 
-  /* Floating Flashlight Toggle FAB */
+  /* Floating Flashlight Toggle FAB — hidden during entry gate so there is NEVER a duplicate button! */
   .torch-fab {
     position: fixed; right: 16px; bottom: 16px; z-index: 80;
     background: #1a0c0d; color: #ffd4ce; border: 1px solid #a8221c;
     padding: 10px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     cursor: pointer; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75);
-    display: flex; align-items: center; gap: 6px; transition: 0.15s;
+    display: none; align-items: center; gap: 6px; transition: 0.15s;
   }
+  body.lights-on .torch-fab { display: flex; }
   .torch-fab:hover { background: var(--red); color: #fff; }
 
   /* Lightbox Modal */
