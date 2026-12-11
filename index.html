@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <title>DON'T UNBOLT — Block C Night Watch | Bill Studio</title>
 <style>
   :root {
@@ -66,13 +67,18 @@
   }
   body.lights-on .edge-vignette { opacity: 1; }
 
-  /* INITIAL ENTRY GATE OVERLAY — 100% SOLID opaque black curtain so ZERO text underneath bleeds through! */
+  /* INITIAL ENTRY GATE OVERLAY — 100% PURE PITCH BLACK (#000) & underlying page completely hidden until clicked! */
+  body:not(.lights-on) .page,
+  body:not(.lights-on) .topbar,
+  body:not(.lights-on) .dark-veil {
+    display: none !important;
+  }
   .entry-prompt {
     position: fixed; inset: 0; z-index: 95;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 28px; text-align: center;
-    background: radial-gradient(circle at 50% 44%, #1a0708 0%, #070405 58%, #020102 100%);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+    background: #000000;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
   }
   body.lights-on .entry-prompt { opacity: 0; visibility: hidden; pointer-events: none; }
   .entry-rec {
@@ -117,6 +123,11 @@
   .pill-btn:hover { border-color: var(--red-bright); color: #fff; }
   .pill-btn.active { background: var(--red); color: #fff; border-color: var(--red-bright); }
 
+  body.lights-on .page { animation: lightReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes lightReveal {
+    0% { opacity: 0; filter: brightness(0.15); transform: scale(0.985); }
+    100% { opacity: 1; filter: brightness(1); transform: scale(1); }
+  }
   /* MAIN ITCH.IO RESPONSIVE SHELL */
   .page { max-width: 1000px; margin: 20px auto 80px; padding: 0 14px; position: relative; z-index: 10; }
   .shell {
