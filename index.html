@@ -7,68 +7,44 @@
 <title>DON'T UNBOLT — Bill Studio</title>
 <style>
   :root {
-    --bg: #050405;
-    --panel: #0e0a0b;
-    --panel-2: #150e10;
-    --border: #341616;
-    --red: #d9261e;
-    --red-bright: #ff4238;
-    --red-dim: #641513;
-    --cream: #e8e0d2;
-    --body-text: #d0c7b9;
-    --muted: #93887d;
+    --bg: #090808;
+    --surface: #111010;
+    --surface-2: #171515;
+    --hairline: #262322;
+    --accent: #b82924;
+    --accent-hover: #cf332d;
+    --text: #e4ddd2;
+    --text-soft: #b8b0a4;
+    --muted: #827b72;
     --mx: 50%;
-    --my: 42%;
+    --my: 44%;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     background: var(--bg);
-    color: var(--cream);
+    color: var(--text);
     min-height: 100vh;
     overflow-x: clip;
-    line-height: 1.72;
+    line-height: 1.74;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Subtle CRT analog scanlines */
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90;
-    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px);
-  }
-
-  /* Quiet wall notes on wide desktop margins */
-  .wall-clues {
-    position: fixed; inset: 0; pointer-events: none; z-index: 2;
-    font-family: "Courier New", monospace; font-weight: 700; letter-spacing: 1.5px;
-    color: rgba(205, 32, 26, 0.55);
-  }
-  .clue { position: absolute; font-size: 13px; opacity: 0.8; transition: opacity 0.5s; }
-  body.lights-on .clue { opacity: 0.16; }
-  @media (max-width: 1160px) { .wall-clues { display: none; } }
-
-  /* Dual-mode flashlight veil (when dimmed after opening) */
+  /* Flashlight dim mode (when user toggles light off after entry) */
   .dark-veil {
     position: fixed; inset: 0; z-index: 50; pointer-events: none;
-    background: radial-gradient(circle 195px at var(--mx) var(--my),
-      rgba(255, 85, 60, 0.04) 0%,
-      rgba(12, 4, 5, 0.58) 58%,
-      rgba(3, 2, 3, 0.97) 100%);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    background: radial-gradient(circle 200px at var(--mx) var(--my),
+      rgba(255, 240, 220, 0.03) 0%,
+      rgba(9, 8, 8, 0.62) 58%,
+      rgba(4, 4, 4, 0.96) 100%);
+    transition: opacity 0.55s ease;
     opacity: 1;
   }
   body.lights-on .dark-veil { opacity: 0; }
 
-  /* Subtle 5% crimson-black horror vignette when illuminated */
-  .edge-vignette {
-    position: fixed; inset: 0; pointer-events: none; z-index: 45;
-    background: radial-gradient(ellipse at center, transparent 64%, rgba(8, 2, 3, 0.76) 100%);
-    opacity: 0; transition: opacity 0.7s ease;
-  }
-  body.lights-on .edge-vignette { opacity: 1; }
-
-  /* 100% PURE PITCH-BLACK ENTRY CURTAIN — nothing bleeds through */
+  /* 100% solid black entry curtain — nothing bleeds through */
   body:not(.lights-on) .page,
   body:not(.lights-on) .topbar,
   body:not(.lights-on) .dark-veil {
@@ -79,309 +55,332 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 28px; text-align: center;
     background: #000000;
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
   }
   body.lights-on .entry-prompt { opacity: 0; visibility: hidden; pointer-events: none; }
-  .entry-rec {
+  .entry-meta {
     font-family: "Courier New", monospace; font-size: 12px; letter-spacing: 2px;
-    color: var(--red-bright); margin-bottom: 14px; font-weight: 700;
+    color: var(--muted); margin-bottom: 14px;
   }
-  .rec-dot {
-    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--red-bright); margin-right: 7px; animation: blink 1.1s infinite;
-  }
-  @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0.15} }
   .entry-title {
-    font-family: "Courier New", monospace; font-size: clamp(26px, 6vw, 46px); font-weight: 900;
-    color: var(--red-bright); letter-spacing: 2px; margin-bottom: 12px;
-    text-shadow: 0 0 22px rgba(230, 40, 32, 0.5);
+    font-family: "Courier New", monospace; font-size: clamp(26px, 6vw, 44px); font-weight: 700;
+    color: var(--text); letter-spacing: 2px; margin-bottom: 12px;
   }
-  .entry-sub { color: #c7bdb0; font-size: clamp(14px, 3.4vw, 15.5px); max-width: 390px; margin-bottom: 26px; }
+  .entry-sub { color: var(--text-soft); font-size: 15px; max-width: 380px; margin-bottom: 28px; }
   .torch-cta {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: linear-gradient(180deg, #dc2a20 0%, #961612 100%);
-    color: #fff; border: 1.5px solid #ff6b60; padding: 14px 28px; min-height: 50px;
-    font-size: 14.5px; font-weight: 800; letter-spacing: 1px; border-radius: 3px;
-    cursor: pointer; box-shadow: 0 0 28px rgba(224, 38, 30, 0.45);
-    transition: transform 0.15s, box-shadow 0.2s;
+    background: var(--accent); color: #fff; border: none;
+    padding: 13px 26px; min-height: 48px;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.8px; border-radius: 3px;
+    cursor: pointer; transition: background 0.15s, transform 0.15s;
   }
-  .torch-cta:hover { transform: scale(1.03); box-shadow: 0 0 40px rgba(255, 64, 52, 0.7); }
-  .torch-cta:active { transform: scale(0.97); }
-  .entry-hint { margin-top: 14px; font-size: 12px; color: #7d726a; }
+  .torch-cta:hover { background: var(--accent-hover); }
+  .torch-cta:active { transform: scale(0.98); }
+  .entry-hint { margin-top: 14px; font-size: 12px; color: #69625b; }
 
-  /* STICKY TOP BAR */
+  /* Top Bar */
   .topbar {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(11, 7, 8, 0.94); backdrop-filter: blur(8px);
-    border-bottom: 1px solid #331313;
+    background: rgba(9, 8, 8, 0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
     padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .tb-left { display: flex; align-items: center; gap: 10px; font-family: "Courier New", monospace; font-size: 13px; font-weight: 800; color: var(--cream); }
-  .tb-badge { background: var(--red); color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 2px; letter-spacing: 1px; }
+  .tb-left {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "Courier New", monospace; font-size: 12.5px; font-weight: 700; color: var(--text-soft);
+  }
+  .tb-badge { background: var(--accent); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 2px; letter-spacing: 1px; }
   .tb-right { display: flex; align-items: center; gap: 6px; }
-  .pill-btn {
-    background: #1a1112; color: #cfc5b9; border: 1px solid #451c1b;
-    padding: 6px 11px; border-radius: 3px; font-size: 12px; font-weight: 700; cursor: pointer;
-    min-height: 34px; transition: 0.15s;
+  .lang-btn {
+    background: transparent; color: var(--muted); border: 1px solid var(--hairline);
+    padding: 5px 10px; border-radius: 2px; font-size: 12px; font-weight: 700; cursor: pointer;
+    min-height: 32px; transition: 0.15s;
   }
-  .pill-btn:hover { border-color: var(--red-bright); color: #fff; }
-  .pill-btn.active { background: var(--red); color: #fff; border-color: var(--red-bright); }
+  .lang-btn:hover { color: var(--text); border-color: #443f3d; }
+  .lang-btn.active { background: var(--text); color: #090808; border-color: var(--text); }
 
-  body.lights-on .page { animation: lightReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  @keyframes lightReveal {
-    0% { opacity: 0; filter: brightness(0.18); transform: scale(0.988); }
-    100% { opacity: 1; filter: brightness(1); transform: scale(1); }
-  }
+  body.lights-on .page { animation: fadeIn 0.55s ease both; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  /* MAIN NARRATIVE SHELL (Clean, focused, 100% responsive on phone & desktop) */
-  .page { max-width: 860px; margin: 20px auto 88px; padding: 0 14px; position: relative; z-index: 10; }
+  /* Main Container */
+  .page { max-width: 820px; margin: 20px auto 88px; padding: 0 14px; position: relative; z-index: 10; }
   .shell {
-    background: linear-gradient(180deg, #110b0c 0%, #0a0708 100%);
-    border: 1px solid var(--border);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 36px rgba(170, 22, 18, 0.1);
-    border-radius: 4px; overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 3px; overflow: hidden;
   }
 
-  /* HERO */
-  .hero-banner { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-bottom: 1px solid var(--red-dim); }
+  /* Hero */
+  .hero-banner { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
   .hero-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-grad { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, rgba(17, 11, 12, 0.96) 100%); }
+  .hero-grad { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, var(--surface) 100%); }
 
-  .hero-body { padding: 24px 28px 28px; border-bottom: 1px solid #261212; }
+  .hero-body { padding: 22px 28px 30px; border-bottom: 1px solid var(--hairline); }
   .game-h1 {
-    font-family: "Courier New", monospace; font-size: clamp(24px, 5.5vw, 38px);
-    color: var(--red-bright); letter-spacing: 1px; line-height: 1.18; margin-bottom: 4px;
-    text-shadow: 0 0 14px rgba(224, 38, 30, 0.28);
+    font-family: "Courier New", monospace; font-size: clamp(24px, 5.2vw, 36px); font-weight: 700;
+    color: var(--text); letter-spacing: 1px; line-height: 1.2; margin-bottom: 4px;
   }
   .game-sub-en {
-    font-family: "Courier New", monospace; font-size: 13px; letter-spacing: 2px;
+    font-family: "Courier New", monospace; font-size: 12.5px; letter-spacing: 2px;
     color: var(--muted); margin-bottom: 10px;
   }
-  .game-tagline { font-size: 15px; color: #cbc1b3; margin-bottom: 8px; }
-  .shift-hook { font-size: 15.5px; font-weight: 700; color: #fff; margin-bottom: 20px; }
+  .game-tagline { font-size: 15px; color: var(--text-soft); margin-bottom: 8px; }
+  .shift-hook { font-size: 15.5px; font-weight: 600; color: var(--text); margin-bottom: 22px; }
 
-  .dl-bar {
-    background: linear-gradient(135deg, #1f0f11 0%, #130a0b 100%);
-    border: 1px solid #631a18; border-left: 4px solid var(--red-bright);
-    padding: 14px 16px; border-radius: 3px;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  .dl-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 3px;
   }
   .dl-meta { min-width: 0; max-width: 100%; }
-  .dl-meta strong { color: #fff; font-size: 14.5px; display: block; }
-  .dl-meta span { font-size: 12.5px; color: #ada096; overflow-wrap: anywhere; display: block; }
+  .dl-meta strong { color: var(--text); font-size: 14.5px; display: block; }
+  .dl-meta span { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; display: block; }
   .dl-btn {
-    background: linear-gradient(180deg, #dc2a20 0%, #9e1713 100%);
-    color: #fff; border: 1px solid #ff6459; padding: 11px 22px; min-height: 44px;
-    font-weight: 800; font-size: 14px; border-radius: 3px; cursor: pointer;
-    box-shadow: 0 4px 16px rgba(220, 42, 32, 0.32); transition: 0.15s;
+    background: var(--accent); color: #fff; border: none;
+    padding: 11px 22px; min-height: 44px;
+    font-weight: 700; font-size: 14px; border-radius: 3px; cursor: pointer;
+    transition: background 0.15s;
   }
-  .dl-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .dl-btn:hover { background: var(--accent-hover); }
 
-  /* NARRATIVE SECTIONS */
-  .section { padding: 30px 28px; border-bottom: 1px solid #241111; }
+  /* Sections */
+  .section { padding: 34px 28px; border-bottom: 1px solid var(--hairline); }
   .section:last-of-type { border-bottom: none; }
-  .sec-num {
-    font-family: "Courier New", monospace; font-size: 11.5px; font-weight: 700;
-    letter-spacing: 2px; color: var(--red-bright); margin-bottom: 6px; text-transform: uppercase;
+  .sec-label {
+    font-family: "Courier New", monospace; font-size: 11.5px; letter-spacing: 1.8px;
+    color: var(--muted); margin-bottom: 8px; text-transform: uppercase;
   }
   .sec-title {
-    font-size: clamp(20px, 4.4vw, 26px); font-weight: 700; color: #fff;
+    font-size: clamp(20px, 4.4vw, 25px); font-weight: 600; color: var(--text);
     line-height: 1.3; margin-bottom: 18px;
   }
 
-  /* 01 — STORY PROSE */
-  .story-prose { max-width: 650px; }
-  .story-prose p {
-    font-size: 15.5px; color: var(--body-text); margin-bottom: 14px;
-    overflow-wrap: break-word;
-  }
+  /* 01 — Story */
+  .story-prose { max-width: 630px; }
+  .story-prose p { font-size: 15.5px; color: var(--text-soft); margin-bottom: 14px; overflow-wrap: break-word; }
   .story-prose p:last-child { margin-bottom: 0; }
-  .story-prose .story-turn { color: #fff; font-weight: 600; }
-  .story-whisper {
-    margin-top: 22px; padding-top: 16px; border-top: 1px solid #2b1414;
-    font-style: italic; font-size: 14.5px; color: #e2837d;
+  .story-prose .story-turn { color: var(--text); font-weight: 600; }
+  .story-note {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hairline);
+    font-size: 14.5px; color: var(--muted); font-style: italic;
   }
 
-  /* 02 — INTERACTIVE PEEPHOLE */
-  .peep-stage {
-    background: #080506; border: 1px solid #361515; border-radius: 4px;
-    padding: 22px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+  /* 02 — Interactive Iron Door & Peephole Scene */
+  .door-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #000; overflow: hidden; border: 1px solid var(--hairline); border-radius: 2px;
   }
-  .peep-lens {
-    width: 124px; height: 124px; border-radius: 50%;
-    border: 4px solid #4c1b19; box-shadow: 0 0 0 3px #160a0b, inset 0 0 24px #000;
-    overflow: hidden; flex-shrink: 0; cursor: pointer; background: #000; position: relative;
-    transition: border-color 0.25s, box-shadow 0.25s;
+  .door-layer {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    display: block; pointer-events: none; user-select: none;
   }
-  .peep-lens:hover { border-color: var(--red-bright); }
-  .peep-lens img {
-    width: 100%; height: 100%; object-fit: cover;
-    opacity: 0.16; filter: blur(3px) brightness(0.7); transition: 0.35s ease;
+  #imgDoor {
+    transform-origin: 50% 51.3%;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+    opacity: 1; z-index: 2;
   }
-  .peep-lens.open { border-color: var(--red-bright); box-shadow: 0 0 24px rgba(224, 38, 30, 0.35), inset 0 0 18px #000; }
-  .peep-lens.open img { opacity: 1; filter: none; transform: scale(1.08); }
-  .peep-hint-dot {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 1px;
-    color: rgba(255, 195, 190, 0.85); background: rgba(0, 0, 0, 0.35);
-    transition: opacity 0.25s;
+  .door-stage.zooming #imgDoor,
+  .door-stage.peeping #imgDoor {
+    transform: scale(3.1);
+    opacity: 0;
   }
-  .peep-lens.open .peep-hint-dot { opacity: 0; pointer-events: none; }
-  .peep-copy { flex: 1; min-width: 210px; }
-  .peep-line { font-size: 15px; color: #eae2d2; margin-bottom: 8px; }
-  .peep-sub { font-size: 13.5px; color: var(--muted); }
-  .peep-btn {
-    margin-top: 12px; background: #1c0f10; color: #f0d7d4; border: 1px solid #5e1d1b;
-    padding: 7px 14px; font-size: 12.5px; font-weight: 700; border-radius: 3px; cursor: pointer;
-    transition: 0.15s;
+  .door-stage.cctv #imgDoor,
+  .door-stage.opened #imgDoor {
+    opacity: 0;
+    transition: opacity 0.28s ease;
   }
-  .peep-btn:hover { background: var(--red); border-color: var(--red-bright); color: #fff; }
+  #imgPeep {
+    opacity: 0; z-index: 3; transition: opacity 0.45s ease;
+  }
+  .door-stage.peeping #imgPeep { opacity: 1; }
+  #imgCctv {
+    opacity: 0; z-index: 4; transition: opacity 0.25s ease;
+  }
+  .door-stage.cctv #imgCctv { opacity: 1; }
+  .door-blackout {
+    position: absolute; inset: 0; z-index: 5; background: #000;
+    opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+  }
+  .door-stage.opened .door-blackout { opacity: 0.92; }
 
-  /* 03 — GAMEPLAY 4-CARD GRID */
-  .play-grid {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+  /* Peephole clickable hotspot directly over the real peephole at (50%, 51.3%) */
+  .peep-hotspot {
+    position: absolute; left: 50%; top: 51.3%; transform: translate(-50%, -50%);
+    width: 54px; height: 54px; border-radius: 50%; z-index: 6;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(235, 225, 210, 0.65);
+    cursor: pointer; transition: transform 0.2s, border-color 0.2s, opacity 0.25s;
   }
-  .play-card {
-    background: var(--panel-2); border: 1px solid #2e1515; border-radius: 3px; overflow: hidden;
-    display: flex; flex-direction: column; min-width: 0;
+  .peep-hotspot:hover { transform: translate(-50%, -50%) scale(1.12); border-color: #fff; }
+  .peep-hotspot::after {
+    content: ""; position: absolute; inset: -7px; border-radius: 50%;
+    border: 1px solid rgba(235, 225, 210, 0.28);
+    animation: subtlePulse 2.4s ease-out infinite;
   }
-  .play-card-img { position: relative; aspect-ratio: 16 / 9; background: #000; cursor: pointer; overflow: hidden; }
-  .play-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
-  .play-card-img:hover img { transform: scale(1.03); }
-  .play-card-tag {
-    position: absolute; left: 10px; bottom: 10px;
-    background: rgba(10, 6, 7, 0.86); border: 1px solid #5a1c1a;
-    color: #f0d4cf; font-family: "Courier New", monospace; font-size: 11px; font-weight: 700;
-    padding: 3px 8px; border-radius: 2px;
+  @keyframes subtlePulse {
+    0% { transform: scale(0.92); opacity: 0.7; }
+    100% { transform: scale(1.38); opacity: 0; }
   }
-  .play-card-body { padding: 15px 16px 17px; }
-  .play-card-body h3 { font-size: 15.5px; color: #fff; margin-bottom: 6px; line-height: 1.35; }
-  .play-card-body p { font-size: 13.8px; color: #c4bab0; line-height: 1.62; }
+  .door-stage.zooming .peep-hotspot,
+  .door-stage.peeping .peep-hotspot,
+  .door-stage.cctv .peep-hotspot,
+  .door-stage.opened .peep-hotspot,
+  .door-stage.resolved .peep-hotspot {
+    opacity: 0; pointer-events: none;
+  }
 
-  /* 04 — DETAILS: GALLERY + SPECS + CONTROLS */
+  .door-ui {
+    margin-top: 14px; padding: 16px 18px;
+    background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 2px;
+  }
+  .door-status {
+    font-family: "Courier New", monospace; font-size: 11.5px; letter-spacing: 1px;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .door-dialogue { font-size: 15px; color: var(--text); margin-bottom: 8px; }
+  .door-note { font-size: 13.5px; color: var(--text-soft); margin-bottom: 14px; }
+  .door-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .act-btn {
+    background: #1f1c1b; color: var(--text); border: 1px solid #383331;
+    padding: 9px 15px; min-height: 40px; font-size: 13.5px; font-weight: 600;
+    border-radius: 2px; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+  }
+  .act-btn:hover { background: #2b2725; border-color: #57504d; }
+  .act-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .act-btn.primary:hover { background: var(--accent-hover); }
+  .act-btn.ghost { background: transparent; color: var(--muted); border-color: var(--hairline); }
+  .act-btn.ghost:hover { color: var(--text); border-color: #4a4442; }
+
+  /* 03 — Gameplay Editorial Blocks (NO feature cards, NO red borders) */
+  .editorial-list { display: flex; flex-direction: column; gap: 36px; }
+  .ed-item { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+  .ed-item.reverse .ed-media { order: 2; }
+  .ed-item.reverse .ed-copy { order: 1; }
+  .ed-media {
+    width: 100%; aspect-ratio: 16 / 9; background: #000;
+    border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; cursor: pointer;
+  }
+  .ed-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.2s; }
+  .ed-media:hover img { opacity: 0.9; }
+  .ed-copy { min-width: 0; }
+  .ed-kicker {
+    font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 1.4px;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .ed-copy h3 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.35; }
+  .ed-copy p { font-size: 14.5px; color: var(--text-soft); line-height: 1.68; }
+
+  /* 04 — Details: Clean Gallery + Info & Controls */
   .gallery-strip {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px;
   }
   .shot-card {
-    border: 1px solid #321616; border-radius: 2px; overflow: hidden; cursor: pointer;
-    background: #000; transition: border-color 0.18s; min-width: 0;
+    border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; cursor: pointer;
+    background: #000; min-width: 0;
   }
-  .shot-card:hover { border-color: var(--red-bright); }
-  .shot-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .shot-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: opacity 0.2s; }
+  .shot-card:hover img { opacity: 0.88; }
 
-  .details-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px;
-  }
+  .details-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
   .detail-box {
-    background: #120b0c; border: 1px solid #2c1515; border-radius: 3px; padding: 16px; min-width: 0;
+    background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 2px; padding: 16px; min-width: 0;
   }
   .detail-box h4 {
-    font-family: "Courier New", monospace; font-size: 12px; letter-spacing: 1.2px;
-    color: var(--red-bright); text-transform: uppercase; margin-bottom: 10px;
+    font-family: "Courier New", monospace; font-size: 11.5px; letter-spacing: 1.4px;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 10px;
   }
   .info-row {
     display: flex; justify-content: space-between; gap: 10px; padding: 6px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13.5px; color: #b7aca0;
+    border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13.5px; color: var(--muted);
   }
   .info-row:last-child { border-bottom: none; }
-  .info-row strong { color: var(--cream); text-align: right; }
+  .info-row strong { color: var(--text); text-align: right; font-weight: 600; }
 
-  .ctrl-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
-  .ctrl-item { font-size: 13.2px; color: #c9bfb2; display: flex; align-items: center; gap: 8px; }
+  .ctrl-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ctrl-item { font-size: 13.5px; color: var(--text-soft); display: flex; align-items: center; gap: 10px; }
   .ctrl-item kbd {
-    background: #261111; color: #ff867e; border: 1px solid #5e1f1d;
+    background: #221f1e; color: var(--text); border: 1px solid #3b3634;
     padding: 2px 7px; border-radius: 2px; font-family: "Courier New", monospace;
-    font-size: 11.5px; font-weight: 700; flex-shrink: 0;
+    font-size: 11.5px; flex-shrink: 0;
   }
 
-  /* CLOSING CTA */
-  .closing-cta {
-    padding: 34px 24px; text-align: center;
-    background: linear-gradient(180deg, #140b0c 0%, #0b0708 100%);
-    border-top: 1px solid #301414;
-  }
-  .closing-cta h2 { font-size: clamp(20px, 4.8vw, 27px); color: #fff; margin-bottom: 8px; }
+  /* Closing CTA */
+  .closing-cta { padding: 36px 24px; text-align: center; border-top: 1px solid var(--hairline); }
+  .closing-cta h2 { font-size: clamp(20px, 4.6vw, 26px); font-weight: 600; color: var(--text); margin-bottom: 8px; }
   .closing-cta p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
 
-  .footer { text-align: center; padding: 16px; font-size: 12px; color: #756962; border-top: 1px solid #241111; }
-  .footer a { color: #ff6259; text-decoration: none; }
+  .footer { text-align: center; padding: 16px; font-size: 12px; color: #6e6760; border-top: 1px solid var(--hairline); }
+  .footer a { color: var(--text-soft); text-decoration: none; border-bottom: 1px solid #3c3734; }
+  .footer a:hover { color: var(--text); }
 
-  /* Floating Light Switch FAB — hidden during entry curtain */
+  /* Floating Light Switch */
   .torch-fab {
     position: fixed; right: 14px; bottom: 14px; z-index: 80;
-    background: rgba(24, 11, 12, 0.94); color: #f5d8d3; border: 1px solid #8c1e19;
-    padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-    cursor: pointer; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72);
-    display: none; align-items: center; gap: 6px; transition: 0.15s;
+    background: rgba(17, 16, 16, 0.94); color: var(--text-soft); border: 1px solid #383331;
+    padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; display: none; align-items: center; gap: 6px; transition: 0.15s;
   }
   body.lights-on .torch-fab { display: flex; }
-  .torch-fab:hover { background: var(--red); color: #fff; }
+  .torch-fab:hover { color: var(--text); border-color: #5b5450; }
 
   /* Lightbox */
   .lightbox {
-    position: fixed; inset: 0; z-index: 120; background: rgba(4, 2, 3, 0.94);
+    position: fixed; inset: 0; z-index: 120; background: rgba(6, 5, 5, 0.95);
     display: none; align-items: center; justify-content: center; padding: 16px; flex-direction: column; gap: 12px;
   }
   .lightbox.open { display: flex; }
-  .lightbox img { max-width: 96vw; max-height: 82vh; border: 2px solid #751b18; border-radius: 3px; }
-  .lb-close { background: var(--red); color: #fff; border: none; padding: 8px 20px; font-weight: 700; border-radius: 3px; cursor: pointer; }
+  .lightbox img { max-width: 96vw; max-height: 82vh; border: 1px solid var(--hairline); border-radius: 2px; }
+  .lb-close { background: #24201f; color: var(--text); border: 1px solid #3f3a38; padding: 8px 18px; font-weight: 600; border-radius: 2px; cursor: pointer; }
 
-  /* MOBILE RESPONSIVE */
+  /* Mobile Responsive */
   @media (max-width: 720px) {
     .page { padding: 0 10px; margin: 12px auto 74px; }
-    .hero-body { padding: 18px 16px 22px; }
-    .section { padding: 24px 16px; }
+    .hero-body { padding: 18px 16px 24px; }
+    .section { padding: 26px 16px; }
     .dl-btn { width: 100%; text-align: center; }
-    .play-grid { grid-template-columns: minmax(0, 1fr); }
+    .ed-item { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ed-item.reverse .ed-media { order: 0; }
+    .ed-item.reverse .ed-copy { order: 0; }
     .details-grid { grid-template-columns: minmax(0, 1fr); }
     .gallery-strip {
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
       padding-bottom: 6px; -webkit-overflow-scrolling: touch;
     }
-    .gallery-strip .shot-card { flex: 0 0 78%; max-width: 78%; scroll-snap-align: center; }
-    .peep-stage { flex-direction: column; text-align: center; padding: 18px 14px; }
+    .gallery-strip .shot-card { flex: 0 0 80%; max-width: 80%; scroll-snap-align: center; }
+    .door-actions { flex-direction: column; }
+    .act-btn { width: 100%; text-align: center; }
     .torch-fab { padding: 7px 12px; font-size: 12px; right: 10px; bottom: 10px; }
   }
 </style>
 </head>
 <body>
 
-<div class="wall-clues" id="wallClues">
-  <div class="clue" style="top:18%;left:2%;transform:rotate(-6deg);">KEEP THE INCENSE BURNING</div>
-  <div class="clue" style="top:46%;right:2%;transform:rotate(5deg);">CHECK THE PEEPHOLE</div>
-  <div class="clue" style="bottom:24%;left:2%;transform:rotate(-4deg);">DON'T UNBOLT</div>
-  <div class="clue" style="bottom:14%;right:2%;transform:rotate(6deg);">STAY UNTIL 6 AM</div>
-</div>
-
 <div class="dark-veil" id="darkVeil"></div>
-<div class="edge-vignette"></div>
 
-<!-- 100% PITCH-BLACK ENTRY CURTAIN -->
+<!-- 100% Solid Black Entry Curtain -->
 <div class="entry-prompt" id="entryPrompt" onclick="turnOnLight()">
-  <div class="entry-rec"><i class="rec-dot"></i><span id="eRec">01:12 AM · SAIGON, 1998</span></div>
+  <div class="entry-meta" id="eRec">01:29 AM · SAIGON, 1998</div>
   <div class="entry-title" id="eTitle">DON'T UNBOLT</div>
   <p class="entry-sub" id="eSub">The hallway light is out. Turn on your flashlight.</p>
-  <button class="torch-cta" onclick="event.stopPropagation(); turnOnLight();">🔦 <span id="eBtn">TURN ON FLASHLIGHT</span></button>
+  <button class="torch-cta" onclick="event.stopPropagation(); turnOnLight();" id="eBtn">TURN ON FLASHLIGHT</button>
   <div class="entry-hint" id="eHint">Tap anywhere to continue</div>
 </div>
 
-<!-- TOP BAR -->
+<!-- Top Bar -->
 <div class="topbar">
   <div class="tb-left">
     <span class="tb-badge">ITCH.IO</span>
     <span>BILL STUDIO</span>
   </div>
   <div class="tb-right">
-    <button id="btnEn" class="pill-btn active" onclick="setLang('en')">EN</button>
-    <button id="btnVi" class="pill-btn" onclick="setLang('vi')">VI</button>
+    <button id="btnEn" class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button id="btnVi" class="lang-btn" onclick="setLang('vi')">VI</button>
   </div>
 </div>
 
-<!-- MAIN PAGE -->
+<!-- Main Page -->
 <div class="page">
   <div class="shell">
 
-    <!-- HERO -->
+    <!-- Hero -->
     <div class="hero-banner">
       <img id="heroImg" src="img/cover_en.png" alt="Don't Unbolt" />
       <div class="hero-grad"></div>
@@ -393,7 +392,7 @@
       <div class="game-tagline" id="gTag"></div>
       <div class="shift-hook" id="gHook"></div>
 
-      <div class="dl-bar">
+      <div class="dl-row">
         <div class="dl-meta">
           <strong id="dlTitle"></strong>
           <span id="dlSub"></span>
@@ -402,41 +401,45 @@
       </div>
     </div>
 
-    <!-- 01 — THE STORY -->
+    <!-- 01 — The Story -->
     <section class="section">
-      <div class="sec-num" id="s1Num"></div>
+      <div class="sec-label" id="s1Num"></div>
       <h2 class="sec-title" id="s1Title"></h2>
       <div class="story-prose" id="storyProse"></div>
-      <div class="story-whisper" id="storyWhisper"></div>
+      <div class="story-note" id="storyNote"></div>
     </section>
 
-    <!-- 02 — THE INTERACTION -->
-    <section class="section">
-      <div class="sec-num" id="s2Num"></div>
+    <!-- 02 — Interactive Iron Door & Peephole Mini-Gameplay -->
+    <section class="section" id="doorSection">
+      <div class="sec-label" id="s2Num"></div>
       <h2 class="sec-title" id="s2Title"></h2>
-      <div class="peep-stage">
-        <div class="peep-lens" id="peepLens" onclick="togglePeep()">
-          <img src="img/peephole.png" alt="Peephole" />
-          <div class="peep-hint-dot" id="peepDot">LOOK</div>
-        </div>
-        <div class="peep-copy">
-          <div class="peep-line" id="peepLine"></div>
-          <div class="peep-sub" id="peepSub"></div>
-          <button class="peep-btn" id="peepBtn" onclick="togglePeep()"></button>
-        </div>
+
+      <div class="door-stage" id="doorStage">
+        <img id="imgDoor" class="door-layer" src="img/door_inside.png" alt="Guard booth iron door" />
+        <img id="imgPeep" class="door-layer" src="img/peephole_clean.png" alt="Looking through the peephole" />
+        <img id="imgCctv" class="door-layer" src="img/cctv_ch1_empty.png" alt="Security camera CH-1" />
+        <div class="door-blackout"></div>
+        <button class="peep-hotspot" id="peepHotspot" onclick="lookThroughPeephole()" aria-label="Look through peephole"></button>
+      </div>
+
+      <div class="door-ui">
+        <div class="door-status" id="doorStatus"></div>
+        <div class="door-dialogue" id="doorDialogue"></div>
+        <div class="door-note" id="doorNote"></div>
+        <div class="door-actions" id="doorActions"></div>
       </div>
     </section>
 
-    <!-- 03 — THE GAMEPLAY -->
+    <!-- 03 — Gameplay (Editorial Screenshot Blocks) -->
     <section class="section">
-      <div class="sec-num" id="s3Num"></div>
+      <div class="sec-label" id="s3Num"></div>
       <h2 class="sec-title" id="s3Title"></h2>
-      <div class="play-grid" id="playGrid"></div>
+      <div class="editorial-list" id="editorialList"></div>
     </section>
 
-    <!-- 04 — THE DETAILS -->
+    <!-- 04 — Details & Gallery -->
     <section class="section">
-      <div class="sec-num" id="s4Num"></div>
+      <div class="sec-label" id="s4Num"></div>
       <h2 class="sec-title" id="s4Title"></h2>
       <div class="gallery-strip" id="galleryStrip"></div>
       <div class="details-grid">
@@ -451,7 +454,7 @@
       </div>
     </section>
 
-    <!-- CLOSING HOOK -->
+    <!-- Closing CTA -->
     <div class="closing-cta">
       <h2 id="closeTitle"></h2>
       <p id="closeSub"></p>
@@ -465,31 +468,40 @@
 </div>
 
 <!-- Floating Light Switch -->
-<button class="torch-fab" id="torchFab" onclick="toggleLight()">🔦 <span id="fabTxt">Turn off light</span></button>
+<button class="torch-fab" id="torchFab" onclick="toggleLight()"><span id="fabTxt">Turn off light</span></button>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" onclick="closeLb()">
   <img id="lbImg" src="" alt="Screenshot" />
-  <button class="lb-close" id="lbClose">✕ Close</button>
+  <button class="lb-close" id="lbClose">Close</button>
 </div>
 
 <script>
 let lightsOn = false;
-let peepOpen = false;
 let lang = "en";
-let actx = null;
+let doorState = "idle"; // idle | peeping | cctv | opened | refused
+let checkedCamera = false;
+let hasKnockedOnce = false;
 
-function clickSfx(high = true) {
+const SFX = {
+  knock: new Audio("audio/knock.mp3"),
+  latch: new Audio("audio/latch.mp3"),
+  creak: new Audio("audio/creak.mp3"),
+  crt: new Audio("audio/crt.mp3"),
+  footstep: new Audio("audio/footstep.mp3"),
+  switch: new Audio("audio/switch.mp3"),
+  dread: new Audio("audio/dread.mp3")
+};
+Object.values(SFX).forEach(a => { a.preload = "auto"; });
+
+function playSfx(name, vol = 0.7) {
   try {
-    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.type = "triangle";
-    o.frequency.setValueAtTime(high ? 480 : 195, actx.currentTime);
-    o.frequency.exponentialRampToValueAtTime(high ? 130 : 72, actx.currentTime + 0.08);
-    g.gain.setValueAtTime(0.09, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.09);
-    o.connect(g); g.connect(actx.destination);
-    o.start(); o.stop(actx.currentTime + 0.09);
+    const a = SFX[name];
+    if (!a) return;
+    a.pause();
+    a.currentTime = 0;
+    a.volume = vol;
+    a.play().catch(() => {});
   } catch (e) {}
 }
 
@@ -497,14 +509,14 @@ function turnOnLight() {
   if (lightsOn) return;
   lightsOn = true;
   document.body.classList.add("lights-on");
-  clickSfx(true);
+  playSfx("switch", 0.55);
   updateFab();
 }
 
 function toggleLight() {
   lightsOn = !lightsOn;
   document.body.classList.toggle("lights-on", lightsOn);
-  clickSfx(lightsOn);
+  playSfx("switch", 0.5);
   updateFab();
 }
 
@@ -515,25 +527,129 @@ function updateFab() {
     : (isVi ? "Bật đèn" : "Turn on light");
 }
 
-function renderPeep() {
-  const d = DATA[lang];
-  const lens = document.getElementById("peepLens");
-  lens.classList.toggle("open", peepOpen);
-  document.getElementById("peepDot").textContent = d.peepDot;
-  document.getElementById("peepLine").textContent = peepOpen ? d.peepOpenLine : d.peepClosedLine;
-  document.getElementById("peepSub").textContent = peepOpen ? d.peepOpenSub : d.peepClosedSub;
-  document.getElementById("peepBtn").textContent = peepOpen ? d.peepBtnClose : d.peepBtnOpen;
+function setStageClass(cls) {
+  const stage = document.getElementById("doorStage");
+  stage.className = "door-stage" + (cls ? " " + cls : "");
 }
 
-function togglePeep() {
-  peepOpen = !peepOpen;
-  clickSfx(peepOpen);
-  renderPeep();
+function knockAgain() {
+  playSfx("knock", 0.78);
 }
+
+function lookThroughPeephole() {
+  if (doorState === "peeping") return;
+  playSfx("footstep", 0.45);
+  if (!hasKnockedOnce) {
+    hasKnockedOnce = true;
+  }
+  setStageClass("zooming");
+  setTimeout(() => {
+    doorState = "peeping";
+    setStageClass("peeping");
+    renderDoorUI();
+  }, 460);
+}
+
+function checkCamera() {
+  checkedCamera = true;
+  doorState = "cctv";
+  playSfx("crt", 0.7);
+  setStageClass("cctv");
+  renderDoorUI();
+}
+
+function backToPeephole() {
+  doorState = "peeping";
+  playSfx("crt", 0.45);
+  setStageClass("peeping");
+  renderDoorUI();
+}
+
+function chooseOpenDoor() {
+  doorState = "opened";
+  setStageClass("opened resolved");
+  playSfx("latch", 0.75);
+  setTimeout(() => playSfx("creak", 0.7), 220);
+  setTimeout(() => playSfx("dread", 0.72), 520);
+  renderDoorUI();
+}
+
+function chooseDontOpen() {
+  doorState = "refused";
+  setStageClass("resolved");
+  playSfx("footstep", 0.55);
+  setTimeout(() => playSfx("footstep", 0.3), 520);
+  renderDoorUI();
+}
+
+function resetDoorScene() {
+  doorState = "idle";
+  checkedCamera = false;
+  setStageClass("");
+  playSfx("knock", 0.72);
+  renderDoorUI();
+}
+
+function renderDoorUI() {
+  const d = DATA[lang].door;
+  const statusEl = document.getElementById("doorStatus");
+  const dlgEl = document.getElementById("doorDialogue");
+  const noteEl = document.getElementById("doorNote");
+  const actEl = document.getElementById("doorActions");
+
+  if (doorState === "idle") {
+    statusEl.textContent = d.idleStatus;
+    dlgEl.textContent = d.idleDialogue;
+    noteEl.textContent = d.idleNote;
+    actEl.innerHTML = `
+      <button class="act-btn primary" onclick="lookThroughPeephole()">${d.btnPeep}</button>
+      <button class="act-btn ghost" onclick="knockAgain()">${d.btnKnock}</button>
+    `;
+  } else if (doorState === "peeping") {
+    statusEl.textContent = d.peepStatus;
+    dlgEl.textContent = d.peepDialogue;
+    noteEl.textContent = checkedCamera ? d.peepNoteAfterCam : d.peepNote;
+    actEl.innerHTML = `
+      <button class="act-btn" onclick="checkCamera()">${d.btnCam}</button>
+      <button class="act-btn" onclick="chooseOpenDoor()">${d.btnOpen}</button>
+      <button class="act-btn primary" onclick="chooseDontOpen()">${d.btnRefuse}</button>
+    `;
+  } else if (doorState === "cctv") {
+    statusEl.textContent = d.cctvStatus;
+    dlgEl.textContent = d.cctvDialogue;
+    noteEl.textContent = d.cctvNote;
+    actEl.innerHTML = `
+      <button class="act-btn" onclick="backToPeephole()">${d.btnBackPeep}</button>
+      <button class="act-btn" onclick="chooseOpenDoor()">${d.btnOpen}</button>
+      <button class="act-btn primary" onclick="chooseDontOpen()">${d.btnRefuse}</button>
+    `;
+  } else if (doorState === "opened") {
+    statusEl.textContent = d.openStatus;
+    dlgEl.textContent = d.openDialogue;
+    noteEl.textContent = d.openNote;
+    actEl.innerHTML = `<button class="act-btn ghost" onclick="resetDoorScene()">${d.btnReset}</button>`;
+  } else if (doorState === "refused") {
+    statusEl.textContent = d.refuseStatus;
+    dlgEl.textContent = d.refuseDialogue;
+    noteEl.textContent = d.refuseNote;
+    actEl.innerHTML = `<button class="act-btn ghost" onclick="resetDoorScene()">${d.btnReset}</button>`;
+  }
+}
+
+// Auto-play a quiet knock once when the visitor scrolls down to the iron door section
+const doorObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting && lightsOn && !hasKnockedOnce && doorState === "idle") {
+      hasKnockedOnce = true;
+      playSfx("knock", 0.65);
+    }
+  });
+}, { threshold: 0.45 });
+doorObs.observe(document.getElementById("doorSection"));
 
 function triggerDownload() {
   const msg = lang === "vi"
-    ? "Bản chơi thử DontUnbolt_v5.0_Win64_Playtest.zip (43.3 MB) đã sẵn sàng để đẩy lên Itch.io."
+    ? "Bản chơi thử DontUnbolt_v5.0_Win64_Playtest.zip (43.3 MB) đã sẵn sàng phát hành trên Itch.io."
     : "DontUnbolt_v5.0_Win64_Playtest.zip (43.3 MB) is ready for Itch.io release.";
   alert(msg);
 }
@@ -541,8 +657,7 @@ function triggerDownload() {
 const DATA = {
   en: {
     cover: "img/cover_en.png",
-    clues: ["KEEP THE INCENSE BURNING", "CHECK THE PEEPHOLE", "DON'T UNBOLT", "STAY UNTIL 6 AM"],
-    eRec: "01:12 AM · SAIGON, 1998",
+    eRec: "01:29 AM · SAIGON, 1998",
     eTitle: "DON'T UNBOLT",
     eSub: "The hallway light is out. Turn on your flashlight.",
     eBtn: "TURN ON FLASHLIGHT",
@@ -553,60 +668,77 @@ const DATA = {
     gHook: "One night shift. Six hours. 150,000 VND.",
     dlTitle: "Play for free",
     dlSub: "Windows 64-bit · 43.3 MB · Playtest v5.0",
-    dlBtn: "⬇ DOWNLOAD FREE",
+    dlBtn: "Download free",
     s1Num: "01 — THE STORY",
     s1Title: "It's just a night shift.",
     story: [
       "I took a job as a night guard at an old apartment building.",
-      "Watch the cameras, let the residents in, and stay until six in the morning. It sounded like easy money.",
-      "The basement had flooded a year earlier. Management sealed off the stairs shortly after. Nobody really talked about what happened down there, and I wasn't getting paid to ask questions.",
-      "Everything was fine until a little after one in the morning.",
-      "The phone stopped working. The cameras started glitching.",
-      "Then someone knocked on the door.",
+      "My job was simple: watch the cameras, let the residents in, and stay until six in the morning. It sounded like easy money.",
+      "The basement had flooded a year earlier, and management sealed off the stairs shortly after. Nobody talked about what happened down there, and I wasn't getting paid to ask questions.",
+      "Everything was normal until a little after one in the morning.",
+      "The desk phone stopped working. The security monitor started losing signal. Then someone knocked on the iron door.",
       "I recognized the voice."
     ],
     storyTurn: "Something wasn't right.",
-    storyWhisper: "Keep the incense burning. Check the peephole. Don't unbolt.",
-    s2Num: "02 — THE DOOR",
+    storyNote: "Keep the incense burning. Check the peephole. Don't unbolt.",
+    s2Num: "02 — THE IRON DOOR",
     s2Title: "Someone is knocking.",
-    peepDot: "LOOK",
-    peepClosedLine: "There's someone standing outside the iron door.",
-    peepClosedSub: "Look through the peephole before you touch the bolt.",
-    peepOpenLine: "\"Hey, it's Hau from 204. I forgot my keys—can you let me in?\"",
-    peepOpenSub: "The voice sounds familiar. You don't remember him leaving tonight.",
-    peepBtnOpen: "Look through peephole",
-    peepBtnClose: "Step back",
-    s3Num: "03 — THE SHIFT",
-    s3Title: "Survive your shift",
-    cards: [
+    door: {
+      idleStatus: "01:29 AM · GUARD BOOTH",
+      idleDialogue: "Someone knocks on the iron door outside.",
+      idleNote: "Click the peephole on the door to see who is standing in the hallway.",
+      btnPeep: "Look through peephole",
+      btnKnock: "Listen again",
+      peepStatus: "PEEPHOLE · HAU (LATE-NIGHT DELIVERY)",
+      peepDialogue: "\"Guard, it's Hau. I have a late porridge order for Room 204. I parked my motorbike right outside the garage gate on CH-1—could you let me in?\"",
+      peepNote: "The night rule says to verify a visitor's claim on the security cameras before unbolting the door.",
+      peepNoteAfterCam: "You already checked CH-1. There is no motorbike at the garage gate.",
+      btnCam: "Check camera (CH-1)",
+      btnOpen: "Open the door",
+      btnRefuse: "Don't open",
+      btnBackPeep: "Back to peephole",
+      cctvStatus: "CCTV · CH-1 (GARAGE GATE) · REC 01:29:00",
+      cctvDialogue: "The garage gate on CH-1 is completely empty.",
+      cctvNote: "Hau said he parked his Dream motorbike right outside the gate. Nothing is there.",
+      openStatus: "BOLT UNLOCKED",
+      openDialogue: "You slide the iron bolt back. As soon as the door opens, the voice stops.",
+      openNote: "On CH-1, the garage gate is still empty. That wasn't Hau.",
+      refuseStatus: "BOLT KEPT SHUT",
+      refuseDialogue: "You leave the iron bolt shut. After a few seconds, the knocking stops.",
+      refuseNote: "Footsteps fade down the hallway. You still have four and a half hours until 6:00 AM.",
+      btnReset: "Try again"
+    },
+    s3Num: "03 — YOUR SHIFT",
+    s3Title: "Survive until 6:00 AM",
+    editorial: [
       {
         img: "img/shot1.png",
-        tag: "Check the cameras",
+        kicker: "Verify every visitor",
         title: "Be careful who you let in.",
-        desc: "Look through the peephole, check four security cameras, and follow eight night rules that change between playthroughs. Not everyone outside your door is who they claim to be."
+        desc: "Look through the peephole, check four security cameras, and compare each visitor's story against eight night rules that change between playthroughs. You decide who comes inside and who stays out."
       },
       {
         img: "img/shot2.png",
-        tag: "Stay awake",
+        kicker: "Keep your head clear",
         title: "Stay awake. Stay calm.",
-        desc: "Check your watch, drink some iced tea, or have a cigarette to get through the night. Don't let exhaustion and fear get the better of you."
+        desc: "Check your watch to see how much of the shift is left. Drink iced tea or smoke a cigarette to fight off exhaustion, and keep yourself together when things go wrong."
       },
       {
         img: "img/hallway.png",
-        tag: "Find clues",
-        title: "Find out what happened last year.",
-        desc: "Leave the safety of your booth and explore the building to recover 12 pieces of evidence. Something happened in 1997, and someone wanted it forgotten."
+        kicker: "Leave the booth",
+        title: "Find out what happened in 1997.",
+        desc: "Step outside the guard booth to check the breaker box, relight the stairwell incense, and recover 12 pieces of evidence left around the building. Each item points back to the night the basement flooded."
       },
       {
         img: "img/shot5.png",
-        tag: "Make your call",
+        kicker: "Six endings",
         title: "Your decisions matter.",
-        desc: "Discover six different endings, three difficulty settings, and an endless night shift mode. You can do your job, collect your money, and go home—or find out what's really going on."
+        desc: "The game has six endings, three difficulty settings, and an endless night shift mode. You can finish your shift, take your pay, and go home—or keep digging into what management sealed away."
       }
     ],
     s4Num: "04 — DETAILS",
     s4Title: "Game information",
-    gallery: ["img/peephole.png", "img/shot3.png", "img/shot4.png"],
+    gallery: ["img/shot3.png", "img/shot4.png", "img/cctv_ch1_empty.png"],
     infoHeading: "Overview",
     info: [
       ["Platform", "Windows 64-bit"],
@@ -621,19 +753,18 @@ const DATA = {
       ["WASD / Shift", "Walk and run"],
       ["E / Left Click", "Interact and inspect"],
       ["F", "Flashlight"],
-      ["Hold Tab", "Check wristwatch"],
+      ["Hold Tab", "Check watch"],
       ["H", "Shift notes"],
       ["F11 / Esc", "Fullscreen / Menu"]
     ],
     closeTitle: "Can you make it to 6 AM?",
     closeSub: "Available now for Windows. Supports English and Vietnamese.",
-    closeBtn: "PLAY FOR FREE",
-    lbClose: "✕ Close"
+    closeBtn: "Play for free",
+    lbClose: "Close"
   },
   vi: {
     cover: "img/cover_vi.png",
-    clues: ["GIỮ NHANG ĐỪNG TẮT", "NHÌN KỸ QUA LỖ CỬA", "ĐỪNG MỞ CỬA", "CỐ TRỤ ĐẾN 6 GIỜ SÁNG"],
-    eRec: "01:12 SÁNG · SÀI GÒN, 1998",
+    eRec: "01:29 SÁNG · SÀI GÒN, 1998",
     eTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
     eSub: "Đèn hành lang tắt rồi. Bật đèn pin lên đi.",
     eBtn: "BẬT ĐÈN PIN",
@@ -644,11 +775,11 @@ const DATA = {
     gHook: "150.000 đồng một đêm. Làm từ 12 giờ khuya đến 6 giờ sáng.",
     dlTitle: "Chơi thử miễn phí",
     dlSub: "Windows 64-bit · 43.3 MB · Playtest v5.0",
-    dlBtn: "⬇ TẢI GAME MIỄN PHÍ",
+    dlBtn: "Tải game miễn phí",
     s1Num: "01 — CÂU CHUYỆN",
     s1Title: "Chỉ một ca trực đêm thôi mà...",
     story: [
-      "Hôm đó tôi nhận làm bảo vệ ca đêm ở một chung cư cũ. Công việc cũng đơn giản, ngồi trong phòng trực, trông camera và mở cửa cho cư dân về muộn.",
+      "Hôm đó tôi nhận làm bảo vệ ca đêm ở một chung cư cũ. Công việc cũng đơn giản: tôi ngồi trong phòng trực, trông camera và mở cửa cho cư dân về muộn.",
       "Sáu tiếng được trả một trăm rưỡi. Tôi nghĩ bụng, việc nhẹ thế này thì tội gì không làm.",
       "Chung cư này từng bị ngập nặng vào năm ngoái. Sau vụ đó, ban quản lý cho đổ bê tông bịt luôn lối xuống tầng hầm. Tôi cũng chẳng hỏi nhiều, dù sao mình cũng chỉ đến làm thuê.",
       "Mọi chuyện vẫn bình thường cho đến hơn một giờ sáng.",
@@ -657,47 +788,65 @@ const DATA = {
       "Nhưng có gì đó không đúng."
     ],
     storyTurn: "Tôi bắt đầu không chắc những người đứng ngoài cửa còn là cư dân của chung cư này nữa.",
-    storyWhisper: "Giữ nhang đừng tắt. Nhìn kỹ trước khi mở cửa. Cố trụ đến 6 giờ sáng.",
-    s2Num: "02 — LỖ NHÌN CỬA",
+    storyNote: "Giữ nhang đừng tắt. Nhìn kỹ trước khi mở cửa. Cố trụ đến 6 giờ sáng.",
+    s2Num: "02 — CỬA SẮT PHÒNG TRỰC",
     s2Title: "Có người đang gõ cửa.",
-    peepDot: "NHÌN",
-    peepClosedLine: "Có tiếng gõ ngoài cửa sắt.",
-    peepClosedSub: "Chạm vào lỗ cửa để nhìn xem ai đang đứng ngoài hành lang.",
-    peepOpenLine: "\"Anh ơi, em Hậu ở phòng 204 đây. Em quên chìa khóa, anh mở cửa giùm em với.\"",
-    peepOpenSub: "Giọng nói nghe rất quen, nhưng tôi không nhớ người đó ra ngoài từ lúc nào.",
-    peepBtnOpen: "Nhìn qua lỗ cửa",
-    peepBtnClose: "Lùi lại",
+    door: {
+      idleStatus: "01:29 SÁNG · PHÒNG BẢO VỆ",
+      idleDialogue: "Ngoài cửa sắt có tiếng gõ.",
+      idleNote: "Bấm vào mắt cửa trên cánh cửa sắt để xem ai đang đứng ngoài hành lang.",
+      btnPeep: "Nhìn qua mắt cửa",
+      btnKnock: "Nghe lại tiếng gõ",
+      peepStatus: "MẮT CỬA · ANH HẬU GIAO HÀNG",
+      peepDialogue: "\"Anh bảo vệ ơi, em Hậu giao đơn cháo đêm cho phòng 204. Xe Dream em dựng ngay ngoài cổng nhà xe CH-1 đó, anh mở cửa cho em lên giao chút.\"",
+      peepNote: "Quy tắc trực đêm nhắc bạn nên kiểm tra lại lời khách trên camera trước khi kéo chốt sắt.",
+      peepNoteAfterCam: "Bạn vừa kiểm tra CH-1 rồi. Ngoài cổng nhà xe không có chiếc xe máy nào.",
+      btnCam: "Kiểm tra camera (CH-1)",
+      btnOpen: "Mở cửa",
+      btnRefuse: "Không mở",
+      btnBackPeep: "Quay lại mắt cửa",
+      cctvStatus: "CAMERA · CH-1 (CỔNG NHÀ XE) · REC 01:29:00",
+      cctvDialogue: "Ngoài cổng sắt nhà xe trống trơn.",
+      cctvNote: "Người ngoài cửa nói đã dựng chiếc Dream ngay cổng CH-1, nhưng trên màn hình không có chiếc xe nào.",
+      openStatus: "ĐÃ KÉO CHỐT SẮT",
+      openDialogue: "Bạn vừa kéo chốt, cánh cửa hé ra thì giọng nói ngoài hành lang im bặt.",
+      openNote: "Trên màn hình CH-1, cổng nhà xe vẫn trống không. Người đứng ngoài cửa không phải Anh Hậu.",
+      refuseStatus: "GIỮ NGUYÊN CHỐT SẮT",
+      refuseDialogue: "Bạn không mở cửa. Một lúc sau, tiếng gõ ngừng hẳn.",
+      refuseNote: "Có tiếng bước chân đi xa dần cuối hành lang. Vẫn còn hơn bốn tiếng nữa mới đến 6 giờ sáng.",
+      btnReset: "Thử lại"
+    },
     s3Num: "03 — CÔNG VIỆC CỦA BẠN",
     s3Title: "Bạn sẽ làm gì trong ca trực?",
-    cards: [
+    editorial: [
       {
         img: "img/shot1.png",
-        tag: "Kiểm tra camera",
+        kicker: "Kiểm tra trước khi mở",
         title: "Không phải ai gõ cửa cũng là người.",
-        desc: "Quan sát qua lỗ cửa, kiểm tra bốn camera an ninh và đối chiếu lời nói của từng người với tám quy tắc trực đêm. Bạn sẽ phải tự quyết định ai được vào và ai phải ở lại bên ngoài."
+        desc: "Bạn quan sát qua mắt cửa, kiểm tra bốn camera an ninh và đối chiếu lời nói của từng người với tám quy tắc trực đêm. Bạn sẽ tự quyết định ai được vào và ai phải ở lại bên ngoài."
       },
       {
         img: "img/shot2.png",
-        tag: "Giữ tỉnh táo",
+        kicker: "Giữ bình tĩnh",
         title: "Cố gắng giữ tỉnh táo.",
-        desc: "Thỉnh thoảng hãy nhìn đồng hồ xem còn bao lâu nữa mới hết ca. Bạn có thể uống trà đá hoặc hút thuốc để chống buồn ngủ, nhưng đừng để bản thân mất bình tĩnh."
+        desc: "Thỉnh thoảng bạn cần nhìn đồng hồ xem còn bao lâu nữa mới hết ca. Bạn có thể uống trà đá hoặc hút thuốc để chống buồn ngủ, nhưng đừng để bản thân mất bình tĩnh."
       },
       {
         img: "img/hallway.png",
-        tag: "Tìm vật chứng",
+        kicker: "Rời khỏi phòng trực",
         title: "Tìm hiểu chuyện đã xảy ra vào năm 1997.",
-        desc: "Nếu đủ can đảm rời khỏi phòng trực, bạn có thể tìm thấy 12 vật chứng nằm rải rác ở hành lang, cầu thang và khu vực để xe. Mỗi món đồ đều có liên quan đến chuyện đã xảy ra ở chung cư này."
+        desc: "Khi điện sập hoặc bát hương dưới cầu thang tắt, bạn buộc phải cầm đèn pin bước ra hành lang. 12 vật chứng nằm rải rác trong tòa nhà đều liên quan đến chuyện đã xảy ra ở chung cư này."
       },
       {
         img: "img/shot5.png",
-        tag: "Quyết định mở cửa",
+        kicker: "Sáu kết thúc khác nhau",
         title: "Không phải ai cũng trở về nhà vào sáng hôm sau.",
-        desc: "Game có 6 kết thúc khác nhau, tùy thuộc vào những quyết định của bạn trong ca trực. Bạn có thể chỉ làm hết việc rồi nhận tiền ra về, hoặc tiếp tục tìm hiểu xem ban quản lý đang che giấu điều gì."
+        desc: "Game có 6 kết thúc khác nhau, 3 mức độ khó và chế độ trực đêm vô tận. Bạn có thể chỉ làm hết việc rồi nhận tiền ra về, hoặc tiếp tục tìm hiểu xem ban quản lý đang che giấu điều gì."
       }
     ],
     s4Num: "04 — THÔNG TIN GAME",
     s4Title: "Chơi thử miễn phí",
-    gallery: ["img/peephole.png", "img/shot3.png", "img/shot4.png"],
+    gallery: ["img/shot3.png", "img/shot4.png", "img/cctv_ch1_empty.png"],
     infoHeading: "Thông tin",
     info: [
       ["Nền tảng", "Windows 64-bit"],
@@ -718,8 +867,8 @@ const DATA = {
     ],
     closeTitle: "Bạn có trụ được đến 6 giờ sáng không?",
     closeSub: "Hỗ trợ Windows 64-bit · Tiếng Việt và tiếng Anh · 43.3 MB",
-    closeBtn: "CHƠI THỬ NGAY",
-    lbClose: "✕ Đóng"
+    closeBtn: "Chơi thử ngay",
+    lbClose: "Đóng"
   }
 };
 
@@ -731,11 +880,8 @@ function setLang(l) {
   document.documentElement.lang = l;
   document.getElementById("heroImg").src = d.cover;
 
-  const clueEls = document.querySelectorAll("#wallClues .clue");
-  clueEls.forEach((el, i) => { if (d.clues[i]) el.textContent = d.clues[i]; });
-
   ["eRec","eTitle","eSub","eBtn","eHint","gTitle","gTag","gHook","dlTitle","dlSub","dlBtn",
-   "s1Num","s1Title","storyWhisper","s2Num","s2Title","s3Num","s3Title","s4Num","s4Title",
+   "s1Num","s1Title","storyNote","s2Num","s2Title","s3Num","s3Title","s4Num","s4Title",
    "infoHeading","ctrlHeading","closeTitle","closeSub","closeBtn","lbClose"].forEach(id => {
     document.getElementById(id).textContent = d[id];
   });
@@ -748,17 +894,17 @@ function setLang(l) {
     d.story.map(p => `<p>${p}</p>`).join("") +
     `<p class="story-turn">${d.storyTurn}</p>`;
 
-  document.getElementById("playGrid").innerHTML = d.cards.map(c => `
-    <article class="play-card">
-      <div class="play-card-img" onclick="openLb('${c.img}')">
-        <img src="${c.img}" alt="${c.tag}" loading="lazy" />
-        <span class="play-card-tag">${c.tag}</span>
+  document.getElementById("editorialList").innerHTML = d.editorial.map((item, idx) => `
+    <div class="ed-item ${idx % 2 === 1 ? "reverse" : ""}">
+      <div class="ed-media" onclick="openLb('${item.img}')">
+        <img src="${item.img}" alt="${item.title}" loading="lazy" />
       </div>
-      <div class="play-card-body">
-        <h3>${c.title}</h3>
-        <p>${c.desc}</p>
+      <div class="ed-copy">
+        <div class="ed-kicker">${item.kicker}</div>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
       </div>
-    </article>`).join("");
+    </div>`).join("");
 
   document.getElementById("galleryStrip").innerHTML = d.gallery.map(src => `
     <div class="shot-card" onclick="openLb('${src}')">
@@ -771,7 +917,7 @@ function setLang(l) {
   document.getElementById("ctrlList").innerHTML = d.ctrls
     .map(([k, v]) => `<div class="ctrl-item"><kbd>${k}</kbd><span>${v}</span></div>`).join("");
 
-  renderPeep();
+  renderDoorUI();
   updateFab();
 }
 
