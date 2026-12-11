@@ -3,405 +3,554 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DON'T UNBOLT — 5 Interactive Itch.io Horror Templates (Bill Studio)</title>
+<title>ĐỪNG MỞ CỬA CHO CHÚNG // DON'T UNBOLT — Bill Studio</title>
 <style>
+  :root {
+    --bg: #050405;
+    --panel: #0f0b0c;
+    --panel-2: #171012;
+    --red: #e02820;
+    --red-bright: #ff3f34;
+    --red-dim: #6e1512;
+    --cream: #eae2d2;
+    --muted: #9e9386;
+    --mx: 50%;
+    --my: 42%;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Consolas", "Courier New", monospace; background: #0a0a0c; color: #e4ded0; min-height: 100vh; overflow-x: hidden; transition: background 0.35s, color 0.35s; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
 
-  /* TOP TEMPLATE SWITCHER BAR */
-  .switcher {
-    position: sticky; top: 0; z-index: 9999;
-    background: #121318; border-bottom: 2px solid #b8241c;
-    padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    font-family: "Segoe UI", Arial, sans-serif;
+  /* Subtle CRT analog scanlines */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
   }
-  .sw-brand { font-size: 13px; font-weight: 800; color: #f0ebe0; letter-spacing: 1px; }
-  .sw-brand span { color: #e6392e; }
-  .sw-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sw-btn {
-    background: #1d2028; color: #c7c2b6; border: 1px solid #353946; padding: 6px 12px;
-    border-radius: 3px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.15s;
-  }
-  .sw-btn:hover { border-color: #e6392e; color: #fff; }
-  .sw-btn.active { background: #c92820; color: #fff; border-color: #ff554a; box-shadow: 0 0 12px rgba(230,57,46,0.45); }
-  .sw-right { display: flex; gap: 6px; align-items: center; }
-  .lang-pill { background: #262b36; color: #ddd; border: 1px solid #444b5c; padding: 5px 10px; border-radius: 3px; cursor: pointer; font-size: 11px; font-weight: 700; }
-  .lang-pill.active { background: #e8b856; color: #111; border-color: #e8b856; }
 
-  /* SHARED ITCH.IO COLUMN LAYOUT */
-  .itch-wrap { max-width: 980px; margin: 26px auto 70px; padding: 0 16px; position: relative; z-index: 5; }
-  .itch-card {
-    display: grid; grid-template-columns: 1fr 310px; gap: 22px;
-    padding: 24px; border-radius: 3px; position: relative; overflow: hidden;
+  /* Hidden blood-scratched wall clues (desktop margins) */
+  .wall-clues {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    font-family: "Courier New", monospace; font-weight: 900; letter-spacing: 2px;
+    color: rgba(215, 28, 22, 0.72); text-shadow: 0 0 12px rgba(215, 28, 22, 0.45);
   }
-  @media (max-width: 840px) { .itch-card { grid-template-columns: 1fr; } }
-  .itch-banner { width: 100%; border-radius: 2px; display: block; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.12); }
-  .itch-h1 { font-size: 32px; letter-spacing: 1.5px; margin-bottom: 6px; }
-  .itch-sub { font-size: 14px; opacity: 0.85; margin-bottom: 16px; }
-  .itch-p { font-size: 14px; line-height: 1.65; margin-bottom: 12px; }
-  .itch-ul { list-style: none; margin: 12px 0 18px; }
-  .itch-ul li { padding: 7px 10px; margin-bottom: 6px; font-size: 13.5px; }
-  .dl-box { padding: 14px 16px; margin: 18px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  .dl-btn {
-    background: #c92820; color: #fff; border: none; padding: 10px 20px; font-weight: 800; font-size: 14px;
-    cursor: pointer; border-radius: 2px; letter-spacing: 0.5px; transition: 0.15s;
-  }
-  .dl-btn:hover { background: #eb3b30; transform: translateY(-1px); }
-  .side-shot { width: 100%; display: block; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: 0.2s; }
-  .side-shot:hover { transform: scale(1.02); border-color: #e6392e; }
-  .itch-meta { font-size: 12px; opacity: 0.82; line-height: 1.7; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); }
-  .interactive-zone { margin: 16px 0 20px; padding: 16px; border-radius: 3px; position: relative; }
+  .clue { position: absolute; font-size: 15px; opacity: 0.9; transition: opacity 0.5s; }
+  body.lights-on .clue { opacity: 0.24; }
+  @media (max-width: 1120px) { .wall-clues { display: none; } }
 
-  /* =========================================================
-     TEMPLATE 1: VHS REC // BĂNG ÁM 1998
-     ========================================================= */
-  body.t1 { background: #09080a; color: #e5dfd1; }
-  body.t1 .itch-card { background: #131114; border: 1px solid #382424; box-shadow: 0 0 40px rgba(180,20,16,0.16); }
-  body.t1::after {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
-    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 3px);
+  /* SMART DUAL-MODE FLASHLIGHT VEIL */
+  .dark-veil {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    background: radial-gradient(circle 195px at var(--mx) var(--my),
+      rgba(255, 85, 60, 0.04) 0%,
+      rgba(12, 4, 5, 0.55) 58%,
+      rgba(3, 2, 3, 0.97) 100%);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 1;
   }
-  .t1-rec { color: #ff3b30; font-weight: 800; font-size: 13px; letter-spacing: 1px; margin-bottom: 10px; display: flex; justify-content: space-between; }
-  .t1-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ff2a20; margin-right: 6px; animation: blink 1s infinite; }
+  /* When user clicks/taps Turn On Flashlight -> expands cleanly to 95% illuminated view! */
+  body.lights-on .dark-veil {
+    opacity: 0;
+  }
+  /* Permanent subtle 5% horror crimson-black edge vignette when illuminated */
+  .edge-vignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 45;
+    background: radial-gradient(ellipse at center, transparent 62%, rgba(8, 2, 3, 0.78) 100%);
+    opacity: 0; transition: opacity 0.7s ease;
+  }
+  body.lights-on .edge-vignette { opacity: 1; }
+
+  /* INITIAL ENTRY GATE OVERLAY (Tap/Click anywhere or press button to illuminate 95%!) */
+  .entry-prompt {
+    position: fixed; inset: 0; z-index: 70;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
+    background: radial-gradient(circle at 50% 48%, rgba(28, 6, 7, 0.25) 0%, rgba(4, 2, 3, 0.84) 72%);
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+  body.lights-on .entry-prompt { opacity: 0; visibility: hidden; pointer-events: none; }
+  .entry-rec {
+    font-family: "Courier New", monospace; font-size: 12px; letter-spacing: 2px;
+    color: var(--red-bright); margin-bottom: 14px; font-weight: 700;
+  }
+  .rec-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red-bright); margin-right: 7px; animation: blink 1s infinite; }
   @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0.15} }
-  body.t1 .itch-h1 { color: #f2382c; text-shadow: 2px 0 #00f0ff, -2px 0 #ff003c; }
-  body.t1 .itch-h1:hover { animation: glitch 0.18s infinite; }
-  @keyframes glitch { 0%{transform:translate(0)} 25%{transform:translate(-2px,1px)} 50%{transform:translate(2px,-1px)} 75%{transform:translate(-1px,-1px)} }
-  body.t1 .itch-ul li { background: rgba(255,255,255,0.03); border-left: 3px solid #d93226; }
-  body.t1 .dl-box { background: #1c1517; border: 1px dashed #b82b23; }
-  .vhs-flash { position: fixed; inset: 0; z-index: 9000; background: #000; display: none; align-items: center; justify-content: center; pointer-events: none; }
-  .vhs-flash img { width: 100%; height: 100%; object-fit: cover; opacity: 0.48; filter: contrast(1.6) saturate(0.4); }
+  .entry-title {
+    font-family: "Courier New", monospace; font-size: clamp(26px, 6vw, 48px); font-weight: 900;
+    color: var(--red-bright); letter-spacing: 2px; margin-bottom: 10px;
+    text-shadow: 0 0 24px rgba(230, 40, 32, 0.6), 2px 2px 0 #000;
+  }
+  .entry-sub { color: #d6ccc0; font-size: clamp(13px, 3.2vw, 15px); max-width: 440px; margin-bottom: 26px; }
+  .torch-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(180deg, #e02c22 0%, #991612 100%);
+    color: #fff; border: 2px solid #ff6b60; padding: 15px 28px; min-height: 52px;
+    font-size: 15px; font-weight: 800; letter-spacing: 1px; border-radius: 4px;
+    cursor: pointer; box-shadow: 0 0 32px rgba(230, 40, 32, 0.55);
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .torch-cta:hover { transform: scale(1.04); box-shadow: 0 0 46px rgba(255, 64, 52, 0.8); }
+  .torch-cta:active { transform: scale(0.97); }
+  .entry-hint { margin-top: 14px; font-size: 12px; color: #8c7f78; }
 
-  /* =========================================================
-     TEMPLATE 2: IRON PEEPHOLE // LỖ NHÌN TRỘM
-     ========================================================= */
-  body.t2 { background: radial-gradient(circle at 50% 25%, #1c1a18 0%, #070708 70%); color: #dcd6c8; }
-  body.t2 .itch-card { background: #111113; border: 2px solid #2b2927; box-shadow: 0 20px 60px rgba(0,0,0,0.85); }
-  body.t2 .itch-h1 { color: #f0e6d2; }
-  body.t2 .itch-ul li { background: rgba(0,0,0,0.35); border-left: 3px solid #967c52; }
-  body.t2 .dl-box { background: #181716; border: 1px solid #3f3a32; }
-  .peep-stage {
-    position: relative; width: 100%; height: 270px; background: #050506; overflow: hidden;
-    border: 2px solid #333; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  /* TOP COMPACT BAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(12, 8, 9, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid #3d1414;
+    padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .peep-lens {
-    width: 210px; height: 210px; border-radius: 50%; border: 6px solid #2a241e; overflow: hidden;
-    position: relative; box-shadow: inset 0 0 36px #000, 0 0 25px rgba(0,0,0,0.9); cursor: pointer;
-    background: #000; transition: transform 0.25s;
+  .tb-left { display: flex; align-items: center; gap: 10px; font-family: "Courier New", monospace; font-size: 13px; font-weight: 800; color: var(--cream); }
+  .tb-badge { background: var(--red); color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 2px; letter-spacing: 1px; }
+  .tb-right { display: flex; align-items: center; gap: 6px; }
+  .pill-btn {
+    background: #1c1213; color: #d4cac0; border: 1px solid #4a1e1d;
+    padding: 6px 11px; border-radius: 3px; font-size: 12px; font-weight: 700; cursor: pointer;
+    min-height: 34px; transition: 0.15s;
   }
-  .peep-lens img { width: 100%; height: 100%; object-fit: cover; opacity: 0.08; filter: blur(4px); transition: 0.25s; }
-  .peep-lens.open img { opacity: 1; filter: blur(0px) contrast(1.15); transform: scale(1.12); }
-  .peep-actions { margin-top: 12px; display: flex; gap: 10px; }
-  .peep-msg { margin-top: 8px; font-size: 12.5px; color: #e6b86a; min-height: 18px; }
+  .pill-btn:hover { border-color: var(--red-bright); color: #fff; }
+  .pill-btn.active { background: var(--red); color: #fff; border-color: var(--red-bright); }
 
-  /* =========================================================
-     TEMPLATE 3: POLICE DOSSIER #13-11 // HỒ SƠ CÔNG AN 1998
-     ========================================================= */
-  body.t3 { background: #1a1612; color: #221d18; font-family: "Courier New", monospace; }
-  body.t3 .itch-card {
-    background: #dfd5be; border: 1px solid #8c7b5c;
-    box-shadow: 10px 12px 0 rgba(0,0,0,0.55);
-    background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(60,90,120,0.14) 28px);
+  /* MAIN ITCH.IO RESPONSIVE SHELL */
+  .page { max-width: 1000px; margin: 20px auto 80px; padding: 0 14px; position: relative; z-index: 10; }
+  .shell {
+    background: linear-gradient(180deg, #120c0d 0%, #0b0809 100%);
+    border: 1px solid #3a1717;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(180, 22, 18, 0.12);
+    border-radius: 4px; overflow: hidden;
   }
-  body.t3 .itch-h1 { color: #8c1414; font-weight: 900; }
-  body.t3 .itch-p, body.t3 .itch-sub, body.t3 .itch-meta { color: #26201a; }
-  body.t3 .itch-ul li { background: rgba(140,20,20,0.06); border-left: 3px solid #8c1414; color: #1c1814; }
-  body.t3 .dl-box { background: #cfc2a4; border: 2px solid #594b34; }
-  body.t3 .side-shot { border: 6px solid #f7f3e8; box-shadow: 3px 4px 10px rgba(0,0,0,0.35); transform: rotate(-1.5deg); }
-  body.t3 .side-shot:nth-child(even) { transform: rotate(1.5deg); }
-  .stamp-box {
-    display: inline-block; border: 3px solid #a81515; color: #a81515; font-weight: 900;
-    padding: 6px 14px; transform: rotate(-7deg); cursor: pointer; font-size: 14px; letter-spacing: 1px;
-    user-select: none; transition: 0.15s; margin-bottom: 10px;
-  }
-  .stamp-box:active { transform: rotate(-7deg) scale(0.92); }
-  .stamp-box.slammed { background: rgba(168,21,21,0.12); box-shadow: 0 0 0 2px #a81515; }
+  .hero-banner { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-bottom: 2px solid var(--red-dim); }
+  .hero-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-grad { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(12, 8, 9, 0.96) 100%); }
 
-  /* =========================================================
-     TEMPLATE 4: CRT MONITOR // KÊNH AN NINH -13.4 MHz
-     ========================================================= */
-  body.t4 { background: #050a08; color: #8cf5b5; }
-  body.t4 .itch-card {
-    background: #081410; border: 3px solid #1f4d3a;
-    box-shadow: 0 0 36px rgba(40,220,130,0.16), inset 0 0 40px rgba(0,0,0,0.85);
+  .content-grid {
+    display: grid; grid-template-columns: 1fr 310px; gap: 26px; padding: 24px;
   }
-  body.t4 .itch-h1 { color: #9effc4; text-shadow: 0 0 10px rgba(90,255,160,0.5); }
-  body.t4 .itch-ul li { background: rgba(40,180,110,0.08); border-left: 3px solid #3ce089; }
-  body.t4 .dl-box { background: #0c2119; border: 1px solid #2c7a56; }
-  body.t4 .dl-btn { background: #1e8f56; color: #04120a; }
-  body.t4 .dl-btn:hover { background: #36c97d; }
-  .crt-screen { position: relative; border: 6px solid #172922; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16/9; }
-  .crt-screen img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) hue-rotate(85deg) contrast(1.2); }
-  .crt-screen.neg img { filter: sepia(0.6) hue-rotate(-45deg) contrast(1.6) brightness(0.8); }
-  .crt-osd { position: absolute; top: 10px; left: 12px; font-size: 13px; color: #9effc4; text-shadow: 0 0 6px #000; font-weight: 700; }
-  .crt-screen.neg .crt-osd { color: #ff4238; }
-  .crt-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .crt-ch { background: #10261d; color: #8cf5b5; border: 1px solid #2b664b; padding: 6px 11px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 700; }
-  .crt-ch.active { background: #3ce089; color: #05140c; }
-  .crt-ch.neg { border-color: #b8241c; color: #ff6b63; }
-  .crt-ch.neg.active { background: #d92820; color: #fff; }
+  @media (max-width: 860px) {
+    .content-grid { grid-template-columns: 1fr; padding: 16px; gap: 20px; }
+  }
 
-  /* =========================================================
-     TEMPLATE 5: FLASHLIGHT IN THE DARK // ĐÈN PIN TRONG ĐÊM
-     ========================================================= */
-  body.t5 { background: #030304; color: #d8d2c5; }
-  body.t5 .itch-card { background: rgba(14,14,17,0.88); border: 1px solid #24242a; }
-  body.t5 .itch-h1 { color: #f5ebd6; }
-  body.t5 .itch-ul li { background: rgba(255,255,255,0.03); border-left: 3px solid #d9a34a; }
-  body.t5 .dl-box { background: #121216; border: 1px solid #40382a; }
-  .flashlight-veil {
-    position: fixed; inset: 0; pointer-events: none; z-index: 40; display: none;
-    background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), transparent 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.94) 100%);
+  .game-h1 {
+    font-family: "Courier New", monospace; font-size: clamp(24px, 5vw, 34px);
+    color: var(--red-bright); letter-spacing: 1px; line-height: 1.2; margin-bottom: 6px;
+    text-shadow: 0 0 16px rgba(230, 40, 32, 0.35);
   }
-  body.t5 .flashlight-veil { display: block; }
-  .hidden-walls {
-    position: fixed; inset: 0; pointer-events: none; z-index: 2; display: none;
-    font-size: 18px; font-weight: 900; color: rgba(190,26,22,0.72); letter-spacing: 2px;
+  .game-tagline { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+  /* Download CTA Card */
+  .dl-card {
+    background: linear-gradient(135deg, #211012 0%, #140b0c 100%);
+    border: 1px solid #6e1c1a; border-left: 4px solid var(--red-bright);
+    padding: 16px; border-radius: 3px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   }
-  body.t5 .hidden-walls { display: block; }
-  .wall-note { position: absolute; transform: rotate(-6deg); }
+  .dl-info strong { color: #fff; font-size: 15px; display: block; }
+  .dl-info span { font-size: 12px; color: #b5a79c; }
+  .dl-btn {
+    background: linear-gradient(180deg, #e02c22 0%, #a31814 100%);
+    color: #fff; border: 1px solid #ff6459; padding: 11px 22px; min-height: 44px;
+    font-weight: 800; font-size: 14px; border-radius: 3px; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(224, 44, 34, 0.35); transition: 0.15s;
+  }
+  .dl-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  @media (max-width: 540px) { .dl-btn { width: 100%; text-align: center; } }
+
+  /* Section Headers & Copy */
+  .sec-h {
+    font-family: "Courier New", monospace; font-size: 13px; font-weight: 800;
+    color: var(--red-bright); letter-spacing: 1.5px; text-transform: uppercase;
+    border-bottom: 1px solid #3d1818; padding-bottom: 6px; margin: 22px 0 12px;
+  }
+  .copy-p { font-size: 14.5px; color: #d8cfc2; margin-bottom: 12px; }
+  .copy-p strong { color: #fff; }
+  .feat-list { list-style: none; margin: 10px 0 18px; }
+  .feat-list li {
+    padding: 9px 12px; margin-bottom: 7px; font-size: 13.8px; color: #e2dad0;
+    background: rgba(255, 255, 255, 0.025); border-left: 3px solid var(--red);
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Scratched Red Warning Strip (visible on Mobile too!) */
+  .blood-strip {
+    margin: 18px 0; padding: 11px 14px; text-align: center;
+    background: rgba(160, 16, 14, 0.12); border: 1px dashed #7a1c19;
+    font-family: "Courier New", monospace; font-size: 13px; font-weight: 800;
+    color: #ff5b52; letter-spacing: 1px;
+  }
+
+  /* Interactive Peephole Mini-Teaser inside Description */
+  .mini-teaser {
+    background: #090607; border: 1px solid #3b1717; border-radius: 3px;
+    padding: 14px; margin: 16px 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .mini-peep {
+    width: 78px; height: 78px; border-radius: 50%; border: 3px solid #591d1b;
+    overflow: hidden; flex-shrink: 0; cursor: pointer; background: #000;
+  }
+  .mini-peep img { width: 100%; height: 100%; object-fit: cover; opacity: 0.25; filter: blur(2px); transition: 0.25s; }
+  .mini-peep.open img { opacity: 1; filter: none; transform: scale(1.1); }
+  .mini-text { flex: 1; min-width: 180px; font-size: 13px; color: #ccc2b6; }
+  .mini-text strong { color: #ff5d54; display: block; margin-bottom: 4px; }
+
+  /* Controls Grid */
+  .ctrl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  @media (max-width: 500px) { .ctrl-grid { grid-template-columns: 1fr; } }
+  .ctrl-item { background: #140d0e; border: 1px solid #2e1717; padding: 8px 10px; font-size: 12.5px; border-radius: 2px; }
+  .ctrl-item kbd {
+    background: #2b1313; color: #ff8078; border: 1px solid #6e2220;
+    padding: 1px 6px; border-radius: 2px; font-family: "Courier New", monospace; font-weight: 700; margin-right: 6px;
+  }
+
+  /* RIGHT SIDEBAR SCREENSHOTS (Swipeable on Phone!) */
+  .shots-title { font-family: "Courier New", monospace; font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
+  .shots-list { display: flex; flex-direction: column; gap: 10px; }
+  @media (max-width: 860px) {
+    .shots-list {
+      flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 8px; -webkit-overflow-scrolling: touch;
+    }
+    .shot-card { flex: 0 0 78%; scroll-snap-align: center; }
+  }
+  .shot-card {
+    position: relative; border: 1px solid #3a1919; border-radius: 2px; overflow: hidden;
+    cursor: pointer; background: #000; transition: transform 0.18s, border-color 0.18s;
+  }
+  .shot-card:hover { transform: scale(1.02); border-color: var(--red-bright); }
+  .shot-card img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+  .shot-cap {
+    font-size: 11.5px; padding: 6px 8px; background: #140d0e; color: #c7bdb2;
+    border-top: 1px solid #2b1414;
+  }
+
+  /* Info Box in Sidebar */
+  .info-box {
+    margin-top: 16px; padding: 14px; background: #140c0d; border: 1px solid #331616;
+    font-size: 12.5px; color: #b8aea2; border-radius: 2px;
+  }
+  .info-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row strong { color: #eae2d2; }
+
+  /* Floating Flashlight Toggle FAB */
+  .torch-fab {
+    position: fixed; right: 16px; bottom: 16px; z-index: 80;
+    background: #1a0c0d; color: #ffd4ce; border: 1px solid #a8221c;
+    padding: 10px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75);
+    display: flex; align-items: center; gap: 6px; transition: 0.15s;
+  }
+  .torch-fab:hover { background: var(--red); color: #fff; }
+
+  /* Lightbox Modal */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 120; background: rgba(4, 2, 3, 0.94);
+    display: none; align-items: center; justify-content: center; padding: 16px; flex-direction: column; gap: 12px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 82vh; border: 2px solid #751b18; border-radius: 3px; }
+  .lb-close { background: var(--red); color: #fff; border: none; padding: 8px 20px; font-weight: 700; border-radius: 3px; cursor: pointer; }
+
+  .footer { text-align: center; padding: 18px; font-size: 12px; color: #7a6e67; border-top: 1px solid #291212; }
+  .footer a { color: #ff6259; text-decoration: none; }
 </style>
 </head>
-<body class="t1">
+<body>
 
-<!-- TOP SWITCHER -->
-<div class="switcher">
-  <div class="sw-brand">ITCH.IO PREVIEW · <span>BILL STUDIO</span></div>
-  <div class="sw-tabs">
-    <button class="sw-btn active" onclick="setTemplate(1,this)">1. VHS Băng Ám</button>
-    <button class="sw-btn" onclick="setTemplate(2,this)">2. Lỗ Nhìn Trộm</button>
-    <button class="sw-btn" onclick="setTemplate(3,this)">3. Hồ Sơ 1998</button>
-    <button class="sw-btn" onclick="setTemplate(4,this)">4. Màn Hình CRT</button>
-    <button class="sw-btn" onclick="setTemplate(5,this)">5. Đèn Pin Bóng Tối</button>
+<!-- Desktop Hidden Blood-Scratched Rules -->
+<div class="wall-clues">
+  <div class="clue" style="top:16%;left:2%;transform:rotate(-7deg);">ĐỪNG ĐỂ NHANG TẮT</div>
+  <div class="clue" style="top:44%;right:2%;transform:rotate(6deg);">SAU 1H SÁNG ĐỪNG NGHE MÁY</div>
+  <div class="clue" style="bottom:22%;left:2%;transform:rotate(-5deg);">SOI KỸ KÊNH CH-2</div>
+  <div class="clue" style="bottom:14%;right:2%;transform:rotate(8deg);">-13.4 MHz // HẦM B1</div>
+</div>
+
+<!-- Flashlight Dark Veil & 95% Illuminated Edge Vignette -->
+<div class="dark-veil" id="darkVeil"></div>
+<div class="edge-vignette"></div>
+
+<!-- ENTRY PROMPT: One tap/click lights up 95% of the entire page cleanly! -->
+<div class="entry-prompt" id="entryPrompt" onclick="turnOnLight()">
+  <div class="entry-rec"><i class="rec-dot"></i><span id="eRec">03:33 SÁNG · CHUNG CƯ HOÀNG HÔN LÔ C</span></div>
+  <div class="entry-title" id="eTitle">ĐỪNG MỞ CỬA CHO CHÚNG</div>
+  <p class="entry-sub" id="eSub">Ngoài hành lang tối đen như mực. Bật đèn pin lên để xem hồ sơ ca trực đêm 13/11/1998.</p>
+  <button class="torch-cta" onclick="event.stopPropagation(); turnOnLight();">🔦 <span id="eBtn">BẬT ĐÈN PIN (MỞ SÁNG TRANG)</span></button>
+  <div class="entry-hint" id="eHint">Chạm bất kỳ đâu trên màn hình để bật đèn</div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="tb-left">
+    <span class="tb-badge">ITCH.IO</span>
+    <span>BILL STUDIO</span>
   </div>
-  <div class="sw-right">
-    <button id="btnVi" class="lang-pill active" onclick="setLang('vi')">VI</button>
-    <button id="btnEn" class="lang-pill" onclick="setLang('en')">EN</button>
+  <div class="tb-right">
+    <button id="btnVi" class="pill-btn active" onclick="setLang('vi')">VI</button>
+    <button id="btnEn" class="pill-btn" onclick="setLang('en')">EN</button>
   </div>
 </div>
 
-<!-- Template 1 flash layer -->
-<div class="vhs-flash" id="vhsFlash"><img src="img/peephole.png" alt="flash" /></div>
+<!-- MAIN RESPONSIVE ITCH.IO PAGE -->
+<div class="page">
+  <div class="shell">
+    <div class="hero-banner">
+      <img id="heroImg" src="img/cover_vi.png" alt="Don't Unbolt Cover" />
+      <div class="hero-grad"></div>
+    </div>
 
-<!-- Template 5 hidden wall scratches + flashlight cone -->
-<div class="hidden-walls">
-  <div class="wall-note" style="top:18%;left:3%;">ĐỪNG ĐỂ NHANG TẮT</div>
-  <div class="wall-note" style="top:46%;right:3%;transform:rotate(5deg);">SAU 1H SÁNG ĐỪNG NGHE MÁY</div>
-  <div class="wall-note" style="bottom:18%;left:4%;transform:rotate(-4deg);">SOI KỸ KÊNH CH-2</div>
-  <div class="wall-note" style="bottom:14%;right:4%;transform:rotate(7deg);">-13.4 MHz // HẦM B1</div>
-</div>
-<div class="flashlight-veil" id="flashVeil"></div>
+    <div class="content-grid">
+      <!-- LEFT MAIN COLUMN -->
+      <div>
+        <h1 class="game-h1" id="gTitle">ĐỪNG MỞ CỬA CHO CHÚNG</h1>
+        <div class="game-tagline" id="gTag">Ca Trực Đêm Lô C · Kinh dị sinh tồn góc nhìn thứ nhất · Việt Nam 1998</div>
 
-<!-- MAIN ITCH PAGE CONTAINER -->
-<div class="itch-wrap">
-  <div class="itch-card">
-    <!-- LEFT COLUMN (Description + Interactive Widget) -->
-    <div>
-      <div id="t1Rec" class="t1-rec">
-        <span><i class="t1-dot"></i><span id="recText">ĐANG GHI · 03:33:13 SÁNG</span></span>
-        <span>CAM-02 // LÔ C</span>
-      </div>
-
-      <img id="heroImg" class="itch-banner" src="img/cover_vi.png" alt="Cover" />
-      <h1 class="itch-h1" id="gTitle">ĐỪNG MỞ CỬA CHO CHÚNG</h1>
-      <div class="itch-sub" id="gSub">Ca Trực Đêm Lô C · Kinh dị sinh tồn PSX Việt Nam 1998 — bởi Bill Studio</div>
-
-      <!-- INTERACTIVE TEMPLATE-SPECIFIC ZONE -->
-      <div class="interactive-zone" id="interactiveZone"></div>
-
-      <!-- ITCH DOWNLOAD BOX -->
-      <div class="dl-box">
-        <div>
-          <strong id="dlTitle">Tải Bản Chơi Thử (Windows 64-bit)</strong><br />
-          <span style="font-size:12px;opacity:0.78;">DontUnbolt_v5.0_Win64_Playtest.zip · 43.3 MB · Free / Name Your Own Price</span>
+        <div class="dl-card">
+          <div class="dl-info">
+            <strong id="dlTitle">Tải Bản Chơi Thử (Windows 64-bit)</strong>
+            <span>DontUnbolt_v5.0_Win64_Playtest.zip · 43.3 MB · Free / Playtest</span>
+          </div>
+          <button class="dl-btn" id="dlBtn" onclick="alert('Sẵn sàng tải DontUnbolt_v5.0_Win64_Playtest.zip (43.3 MB)!')">⬇ TẢI GAME MIỄN PHÍ</button>
         </div>
-        <button class="dl-btn" id="dlBtn" onclick="alert('Sẵn sàng gắn link tải Itch.io cho DontUnbolt_v5.0_Win64_Playtest.zip (43.3 MB)!')">Download Now</button>
+
+        <div class="sec-h" id="hStory">CỐT TRUYỆN CA TRỰC</div>
+        <p class="copy-p" id="pStory1"></p>
+        <p class="copy-p" id="pStory2"></p>
+
+        <!-- Interactive Mini Peephole Teaser (Tap-friendly on phone!) -->
+        <div class="mini-teaser">
+          <div class="mini-peep" id="miniPeep" onclick="toggleMiniPeep()">
+            <img src="img/peephole.png" alt="Peephole preview" />
+          </div>
+          <div class="mini-text">
+            <strong id="mpTitle">👁 Có tiếng gõ cửa ngoài hành lang...</strong>
+            <span id="mpDesc">Chạm vào lỗ tròn bên trái để nhìn xem ai đang đứng ngoài cửa sắt lúc 3:33 sáng.</span>
+          </div>
+        </div>
+
+        <div class="blood-strip" id="bloodStrip">⚠ ĐỪNG ĐỂ BA NÉN HƯƠNG DƯỚI CẦU THANG TẮT ⚠</div>
+
+        <div class="sec-h" id="hFeats">ĐIỂM NỔI BẬT</div>
+        <ul class="feat-list" id="featList"></ul>
+
+        <div class="sec-h" id="hCtrl">ĐIỀU KHIỂN CƠ BẢN</div>
+        <div class="ctrl-grid" id="ctrlGrid"></div>
       </div>
 
-      <p class="itch-p" id="gDesc1"></p>
-      <ul class="itch-ul" id="gFeatures"></ul>
+      <!-- RIGHT SIDEBAR (Swipe Gallery on Phone) -->
+      <div>
+        <div class="shots-title" id="shotsTitle">ẢNH TRONG GAME (CHẠM ĐỂ PHÓNG TO)</div>
+        <div class="shots-list" id="shotsList"></div>
 
-      <div class="itch-meta" id="gMeta"></div>
+        <div class="info-box" id="infoBox"></div>
+      </div>
     </div>
 
-    <!-- RIGHT COLUMN (Itch.io Screenshots Sidebar) -->
-    <div>
-      <img class="side-shot" src="img/shot1.png" alt="Main Menu" onclick="openZoom(this.src)" />
-      <img class="side-shot" src="img/peephole.png" alt="Peephole" onclick="openZoom(this.src)" />
-      <img class="side-shot" src="img/shot2.png" alt="3D Watch" onclick="openZoom(this.src)" />
-      <img class="side-shot" src="img/shot3.png" alt="Evidence Shelf" onclick="openZoom(this.src)" />
-      <img class="side-shot" src="img/shot4.png" alt="360 Inspector" onclick="openZoom(this.src)" />
-      <img class="side-shot" src="img/shot5.png" alt="2-Page Ending" onclick="openZoom(this.src)" />
+    <div class="footer">
+      © <strong>Bill Studio</strong> (<a href="https://billthedevstudio.com" target="_blank">billthedevstudio</a>) · Powered by Bill The Dev Engine (Vulkan)
     </div>
   </div>
+</div>
+
+<!-- Floating Flashlight Switch -->
+<button class="torch-fab" id="torchFab" onclick="toggleLight()">🔦 <span id="fabTxt">Tắt Đèn (Rọi Bóng Tối)</span></button>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLb()">
+  <img id="lbImg" src="" alt="Preview" />
+  <button class="lb-close" id="lbClose">✕ Đóng</button>
 </div>
 
 <script>
-let curT = 1;
-let curLang = "vi";
-let audioCtx = null;
+let lightsOn = false;
+let lang = "vi";
+let actx = null;
 
-function playNoise(freq = 120, dur = 0.14) {
+function clickSfx(high = true) {
   try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = "sawtooth";
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(); osc.stop(audioCtx.currentTime + dur);
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(high ? 520 : 210, actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(high ? 140 : 75, actx.currentTime + 0.08);
+    g.gain.setValueAtTime(0.11, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.09);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + 0.09);
   } catch (e) {}
 }
 
-const COPY = {
+function turnOnLight() {
+  if (lightsOn) return;
+  lightsOn = true;
+  document.body.classList.add("lights-on");
+  clickSfx(true);
+  updateFab();
+}
+
+function toggleLight() {
+  lightsOn = !lightsOn;
+  document.body.classList.toggle("lights-on", lightsOn);
+  clickSfx(lightsOn);
+  updateFab();
+}
+
+function updateFab() {
+  const isVi = lang === "vi";
+  document.getElementById("fabTxt").textContent = lightsOn
+    ? (isVi ? "Tắt Đèn (Rọi Bóng Tối)" : "Dim Lights (Flashlight)")
+    : (isVi ? "Bật Sáng 95% Trang" : "Illuminate 95% Page");
+}
+
+function toggleMiniPeep() {
+  const el = document.getElementById("miniPeep");
+  el.classList.toggle("open");
+  clickSfx(el.classList.contains("open"));
+  const isVi = lang === "vi";
+  document.getElementById("mpDesc").textContent = el.classList.contains("open")
+    ? (isVi ? "\"Anh ơi em Hậu giao cà phê sữa đá... mở chốt giùm em với!\" — Khoan, đã quá 3 giờ sáng chưa?!" : "\"Hey bro, delivery with your iced coffee... unbolt the door!\" — Wait, is it past 3:00 AM?!")
+    : (isVi ? "Chạm vào lỗ tròn bên trái để nhìn xem ai đang đứng ngoài cửa sắt lúc 3:33 sáng." : "Tap the round peephole to see who's standing outside at 3:33 AM.");
+}
+
+const DATA = {
   vi: {
     cover: "img/cover_vi.png",
-    rec: "ĐANG GHI · 03:33:13 SÁNG",
-    title: "ĐỪNG MỞ CỬA CHO CHÚNG",
-    sub: "Ca Trực Đêm Lô C · Kinh dị sinh tồn PSX Việt Nam 1998 — bởi Bill Studio",
+    eRec: "03:33 SÁNG · CHUNG CƯ HOÀNG HÔN LÔ C",
+    eTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
+    eSub: "Ngoài hành lang tối đen như mực. Bật đèn pin lên để xem hồ sơ ca trực đêm 13/11/1998.",
+    eBtn: "BẬT ĐÈN PIN (MỞ SÁNG TRANG)",
+    eHint: "Chạm bất kỳ đâu trên màn hình để bật đèn",
+    gTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
+    gTag: "Ca Trực Đêm Lô C · Kinh dị sinh tồn PSX Việt Nam 1998",
     dlTitle: "Tải Bản Chơi Thử (Windows 64-bit)",
-    dlBtn: "Tải Game Ngay (Miễn Phí)",
-    desc1: "150.000 VNĐ cho một ca trực đêm từ 00:00 đến 06:00 sáng tại Chung Cư Hoàng Hôn Lô C. Dò sóng CCTV, giữ ba nén hương dưới cầu thang đừng tắt, và nhìn thật kỹ qua lỗ cửa trước khi kéo chốt sắt.",
+    dlBtn: "⬇ TẢI GAME MIỄN PHÍ",
+    hStory: "CỐT TRUYỆN CA TRỰC",
+    pStory1: "<strong>150.000 VNĐ cho một ca trực đêm từ 00:00 đến 06:00 sáng.</strong> Bạn nhận làm bảo vệ thời vụ tại Chung Cư Hoàng Hôn Lô C đúng đêm giỗ đầu 13/11 của vụ ngập tầng hầm B1 năm 1997.",
+    pStory2: "Từ sau 1 giờ sáng, đường dây điện thoại bàn đứt phựt, màn hình TV bắt phải tần số lạ <strong>-13.4 MHz</strong>, và những tiếng gõ cửa bắt đầu vang lên bằng chính giọng của cư dân trong khu.",
+    mpTitle: "👁 Có tiếng gõ cửa ngoài hành lang...",
+    mpDesc: "Chạm vào lỗ tròn bên trái để nhìn xem ai đang đứng ngoài cửa sắt lúc 3:33 sáng.",
+    bloodStrip: "⚠ ĐỪNG ĐỂ BA NÉN HƯƠNG DƯỚI CẦU THANG TẮT ⚠",
+    hFeats: "ĐIỂM NỔI BẬT",
     feats: [
-      "• Suy luận sinh tử qua Lỗ Nhìn Trộm & 4 kênh CCTV nhiễu sóng + 8 Quy Tắc Đêm.",
-      "• Đồng hồ Casio 3D trên cổ tay hiển thị Giờ, Thanh Tỉnh Táo & Thanh Hoảng Sợ.",
-      "• 12 Vật Chứng 3D xoay 360° & Kệ Gỗ Phòng Trực giải mã vụ khóa hầm B1 năm 1997.",
-      "• 6 Kết Cục truyện 2 trang, 3 độ khó & Chế độ Ca Vô Tận."
+      "<strong>Soi Lỗ Cửa & 4 Kênh CCTV:</strong> Đối chiếu lời khai cư dân với 8 Quy Tắc Đêm thay đổi ngẫu nhiên trước khi kéo chốt sắt.",
+      "<strong>Đồng Hồ Điện Tử 3D (2 Thanh Sinh Tồn):</strong> Giữ [TAB] xem Giờ, Độ Tỉnh Táo (trà đá, thuốc lá) và Độ Hoảng Sợ (chạm 100% sẽ phát điên!).",
+      "<strong>12 Vật Chứng 3D Xoay 360° & Kệ Gỗ:</strong> Thu thập hiện vật ngoài hành lang, trưng bày trong phòng trực và soi 360° giải mã bí mật hầm B1.",
+      "<strong>6 Kết Cục Truyện 2 Trang + 3 Độ Khó:</strong> Từ Bình Minh, Đồng Bộ Sóng Âm, Khui Nắp Bê Tông (True Ending) tới Phát Điên Nhập Viện."
     ],
-    meta: "<strong>Phát triển:</strong> Bill Studio (billthedevstudio) · <strong>Nền tảng:</strong> Windows (Vulkan) · <strong>Ngôn ngữ:</strong> Tiếng Việt & English"
+    hCtrl: "ĐIỀU KHIỂN CƠ BẢN",
+    ctrls: [
+      ["WASD / SHIFT", "Di chuyển & Chạy"],
+      ["E / Chuột Trái", "Tương tác đồ vật"],
+      ["F", "Bật / Tắt Đèn Pin"],
+      ["Giữ TAB", "Xem Đồng Hồ 3D"],
+      ["H", "Mở Hướng Dẫn 4 Bước"],
+      ["F11 / ESC", "Toàn Màn Hình / Cài Đặt"]
+    ],
+    shotsTitle: "ẢNH TRONG GAME (CHẠM ĐỂ PHÓNG TO)",
+    shots: [
+      ["img/peephole.png", "Nhìn qua lỗ cửa kiểm tra người gõ"],
+      ["img/hallway.png", "Hành lang sương mù & đèn pin đêm"],
+      ["img/shot2.png", "Đồng hồ Casio 3D: Tỉnh Táo & Hoảng Sợ"],
+      ["img/shot3.png", "Kệ Gỗ trưng bày vật chứng đã thu thập"],
+      ["img/shot4.png", "Soi vật chứng 3D xoay 360°"],
+      ["img/shot5.png", "6 Kết cục dạng hồ sơ giấy 2 trang"]
+    ],
+    info: [
+      ["Trạng thái", "Bản Chơi Thử v5.0"],
+      ["Nền tảng", "Windows 64-bit"],
+      ["Ngôn ngữ", "Tiếng Việt · English"],
+      ["Tác giả", "Bill Studio"],
+      ["Thể loại", "Kinh dị · Suy luận"]
+    ],
+    lbClose: "✕ Đóng"
   },
   en: {
     cover: "img/cover_en.png",
-    rec: "REC · 03:33:13 AM",
-    title: "DON'T UNBOLT",
-    sub: "Block C Night Watch · 1998 Vietnamese PSX Analog Horror — by Bill Studio",
+    eRec: "03:33 AM · TWILIGHT APARTMENT BLOCK C",
+    eTitle: "DON'T UNBOLT",
+    eSub: "The corridor outside is pitch black. Turn on your flashlight to inspect the Nov 13, 1998 shift dossier.",
+    eBtn: "TURN ON FLASHLIGHT (ILLUMINATE)",
+    eHint: "Tap or click anywhere to turn on the light",
+    gTitle: "DON'T UNBOLT",
+    gTag: "Block C Night Watch · 1998 Vietnamese PSX Analog Horror",
     dlTitle: "Download Playtest Build (Windows 64-bit)",
-    dlBtn: "Download Now (Free)",
-    desc1: "150,000 VND for one night watch from midnight to 6:00 AM at Twilight Apartment Block C. Tune glitching analog CCTV, keep the stairwell incense burning, and check the peephole carefully before unbolting the iron door.",
+    dlBtn: "⬇ DOWNLOAD FREE",
+    hStory: "THE NIGHT SHIFT",
+    pStory1: "<strong>150,000 VND for one night watch from midnight to 6:00 AM.</strong> You took a temp guard shift at Twilight Apartment Block C on the first anniversary of the 1997 Basement B1 flood.",
+    pStory2: "Past 1:00 AM, the desk phone dies, the old CRT locks onto a phantom <strong>-13.4 MHz</strong> signal, and something outside starts knocking with the voices of real residents.",
+    mpTitle: "👁 Someone is knocking outside...",
+    mpDesc: "Tap the round peephole to see who's standing outside at 3:33 AM.",
+    bloodStrip: "⚠ NEVER LET THE STAIRWELL INCENSE BURN OUT ⚠",
+    hFeats: "KEY FEATURES",
     feats: [
-      "• Tense peephole & 4-channel analog CCTV deduction with 8 shifting Night Rules.",
-      "• 3D Casio wristwatch tracking Time, Wakefulness, and Fear (hit 100% and lose your mind).",
-      "• 12 3D Evidence items with 360° inspection & wooden display shelf uncovering the 1997 B1 seal.",
-      "• 6 Playable 2-Page Endings, 3 difficulty modes & Endless Night Shift."
+      "<strong>Peephole & 4-Channel Analog CCTV:</strong> Cross-check visitor claims against 8 shifting Night Rules before touching the iron bolt.",
+      "<strong>3D Casio Wristwatch (Wake + Fear):</strong> Hold [TAB] to monitor Wakefulness (iced tea, cigarettes) and Fear (hit 100% and lose your mind).",
+      "<strong>12 3D Evidence Props & Wooden Shelf:</strong> Collect hidden items, display them in your booth, and rotate 360° to expose the 1997 cover-up.",
+      "<strong>6 Playable 2-Page Endings + 3 Difficulties:</strong> Including True Ending, Insanity Ending, and Endless Night Shift."
     ],
-    meta: "<strong>Developer:</strong> Bill Studio (billthedevstudio) · <strong>Platform:</strong> Windows (Vulkan) · <strong>Languages:</strong> English & Vietnamese"
+    hCtrl: "CONTROLS",
+    ctrls: [
+      ["WASD / SHIFT", "Move & Sprint"],
+      ["E / L-Click", "Interact"],
+      ["F", "Toggle Flashlight"],
+      ["Hold TAB", "Check 3D Watch"],
+      ["H", "4-Step Shift Manual"],
+      ["F11 / ESC", "Fullscreen / Settings"]
+    ],
+    shotsTitle: "SCREENSHOTS (TAP TO ZOOM)",
+    shots: [
+      ["img/peephole.png", "Check visitors through the iron peephole"],
+      ["img/hallway.png", "Misty corridor & flashlight sweep"],
+      ["img/shot2.png", "3D Casio Watch: Wakefulness & Fear"],
+      ["img/shot3.png", "Wooden Evidence Shelf in Guard Booth"],
+      ["img/shot4.png", "360° 3D Evidence Inspector"],
+      ["img/shot5.png", "6 Playable 2-Page Dossier Endings"]
+    ],
+    info: [
+      ["Status", "Playtest v5.0"],
+      ["Platform", "Windows 64-bit"],
+      ["Languages", "English · Vietnamese"],
+      ["Developer", "Bill Studio"],
+      ["Genre", "PSX Horror · Deduction"]
+    ],
+    lbClose: "✕ Close"
   }
 };
 
-function renderInteractive() {
-  const z = document.getElementById("interactiveZone");
-  const isVi = curLang === "vi";
-  document.getElementById("t1Rec").style.display = curT === 1 ? "flex" : "none";
-
-  if (curT === 1) {
-    z.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border:1px solid #4a2323;padding:12px;background:#1a1214;">
-        <span>${isVi ? "Tương tác mẫu 1: Nhấn để dò thử nhiễu băng VHS lúc 3:33 sáng" : "Template 1 Demo: Click to glitch the 3:33 AM VHS tape"}</span>
-        <button class="dl-btn" onclick="triggerVhsGlitch()">${isVi ? "⚡ DÒ SÓNG -13.4 MHz" : "⚡ TUNE -13.4 MHz"}</button>
-      </div>`;
-  } else if (curT === 2) {
-    z.innerHTML = `
-      <div class="peep-stage">
-        <div class="peep-lens" id="peepLens" onmousedown="togglePeep(true)" onmouseup="togglePeep(false)" onmouseleave="togglePeep(false)" onclick="this.classList.toggle('open');playNoise(90,0.12)">
-          <img src="img/peephole.png" alt="Visitor" />
-        </div>
-        <div class="peep-actions">
-          <button class="sw-btn" onclick="document.getElementById('peepLens').classList.toggle('open');playNoise(85,0.1)">${isVi ? "👁 Nhìn Lỗ Cửa" : "👁 Look Peephole"}</button>
-          <button class="sw-btn" onclick="peepChoice(true)">${isVi ? "🔓 Mở Chốt Cửa" : "🔓 Unbolt Door"}</button>
-          <button class="sw-btn" onclick="peepChoice(false)">${isVi ? "🔒 Giữ Khóa" : "🔒 Keep Locked"}</button>
-        </div>
-        <div class="peep-msg" id="peepMsg">${isVi ? "Có tiếng gõ ngoài cửa sắt... Bấm vào lỗ tròn để soi!" : "Someone is knocking... Click the peephole to look!"}</div>
-      </div>`;
-  } else if (curT === 3) {
-    z.innerHTML = `
-      <div style="border:1px dashed #6b5a3e;padding:14px;background:rgba(255,255,255,0.22);">
-        <div class="stamp-box" id="redStamp" onclick="this.classList.toggle('slammed');playNoise(65,0.09);document.getElementById('stampNote').textContent='${isVi ? "ĐÃ ĐÓNG MỘC: HỒ SƠ MẬT HẦM B1 — 13/11/1997" : "STAMPED: SEALED BASEMENT B1 — NOV 13, 1997"}'">
-          ${isVi ? "HỒ SƠ MẬT // BẤM ĐÓNG MỘC" : "CONFIDENTIAL // CLICK TO STAMP"}
-        </div>
-        <div id="stampNote" style="font-size:13px;color:#3d2f1d;">${isVi ? "Biên bản thu giữ tại phòng bảo vệ Lô C sáng 14/11/1998." : "Seized dossier from Block C guard booth, morning of Nov 14, 1998."}</div>
-      </div>`;
-  } else if (curT === 4) {
-    z.innerHTML = `
-      <div class="crt-screen" id="crtBox">
-        <img id="crtImg" src="img/hallway.png" alt="CCTV" />
-        <div class="crt-osd" id="crtOsd">CH-1 // HALLWAY CAM [88.4 MHz]</div>
-      </div>
-      <div class="crt-btns">
-        <button class="crt-ch active" onclick="setCrt(1,this)">CH-1</button>
-        <button class="crt-ch" onclick="setCrt(2,this)">CH-2</button>
-        <button class="crt-ch" onclick="setCrt(3,this)">CH-3</button>
-        <button class="crt-ch" onclick="setCrt(4,this)">CH-4</button>
-        <button class="crt-ch neg" onclick="setCrt(0,this)">CH-0 [-13.4 MHz]</button>
-      </div>`;
-  } else if (curT === 5) {
-    z.innerHTML = `
-      <div style="border:1px solid #403622;padding:12px;background:#0d0d10;color:#e8c574;font-size:13px;">
-        🔦 ${isVi ? "Di chuột ra hai bên lề tối xung quanh trang để rọi đèn pin đọc các dòng chữ cào trên tường!" : "Move your mouse flashlight into the dark margins around the page to reveal hidden wall scratches!"}
-      </div>`;
-  }
-}
-
-function triggerVhsGlitch() {
-  playNoise(180, 0.22);
-  const f = document.getElementById("vhsFlash");
-  f.style.display = "flex";
-  setTimeout(() => { f.style.display = "none"; }, 220);
-}
-function togglePeep(on) { document.getElementById("peepLens").classList.toggle("open", on); }
-function peepChoice(open) {
-  playNoise(open ? 70 : 140, 0.16);
-  const isVi = curLang === "vi";
-  document.getElementById("peepMsg").textContent = open
-    ? (isVi ? "⚠ Chốt sắt vừa bật mở... Bạn có chắc đó là người thật không?" : "⚠ The iron bolt slides open... Are you sure that's human?")
-    : (isVi ? "✔ Cửa vẫn khóa chặt. Tiếng gõ ngừng bặt sau 3 giây..." : "✔ Door stays bolted. The knocking stops dead after 3 seconds...");
-}
-function setCrt(ch, btn) {
-  playNoise(ch === 0 ? 55 : 240, ch === 0 ? 0.28 : 0.06);
-  document.querySelectorAll(".crt-ch").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  const box = document.getElementById("crtBox");
-  const img = document.getElementById("crtImg");
-  const osd = document.getElementById("crtOsd");
-  box.classList.toggle("neg", ch === 0);
-  const map = {
-    1: ["img/hallway.png", "CH-1 // MAIN CORRIDOR [88.4 MHz]"],
-    2: ["img/peephole.png", "CH-2 // IRON DOOR [94.2 MHz]"],
-    3: ["img/shot3.png", "CH-3 // EVIDENCE SHELF [101.6 MHz]"],
-    4: ["img/shot2.png", "CH-4 // GUARD BOOTH [106.8 MHz]"],
-    0: ["img/shot5.png", "CH-0 // BASEMENT B1 [-13.4 MHz] ⚠ SIGNAL CORRUPT"]
-  };
-  img.src = map[ch][0];
-  osd.textContent = map[ch][1];
-}
-function setTemplate(t, btn) {
-  curT = t;
-  document.body.className = "t" + t;
-  document.querySelectorAll(".sw-btn").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  renderInteractive();
-}
 function setLang(l) {
-  curLang = l;
+  lang = l;
   document.getElementById("btnVi").classList.toggle("active", l === "vi");
   document.getElementById("btnEn").classList.toggle("active", l === "en");
-  const c = COPY[l];
-  document.getElementById("heroImg").src = c.cover;
-  document.getElementById("recText").textContent = c.rec;
-  document.getElementById("gTitle").textContent = c.title;
-  document.getElementById("gSub").textContent = c.sub;
-  document.getElementById("dlTitle").textContent = c.dlTitle;
-  document.getElementById("dlBtn").textContent = c.dlBtn;
-  document.getElementById("gDesc1").textContent = c.desc1;
-  document.getElementById("gFeatures").innerHTML = c.feats.map(x => `<li>${x}</li>`).join("");
-  document.getElementById("gMeta").innerHTML = c.meta;
-  renderInteractive();
+  const d = DATA[l];
+  document.getElementById("heroImg").src = d.cover;
+  ["eRec","eTitle","eSub","eBtn","eHint","gTitle","gTag","dlTitle","dlBtn","hStory","mpTitle","mpDesc","bloodStrip","hFeats","hCtrl","shotsTitle","lbClose"].forEach(id => {
+    document.getElementById(id).textContent = d[id];
+  });
+  document.getElementById("pStory1").innerHTML = d.pStory1;
+  document.getElementById("pStory2").innerHTML = d.pStory2;
+  document.getElementById("featList").innerHTML = d.feats.map(x => `<li>${x}</li>`).join("");
+  document.getElementById("ctrlGrid").innerHTML = d.ctrls.map(([k, v]) => `<div class="ctrl-item"><kbd>${k}</kbd>${v}</div>`).join("");
+  document.getElementById("shotsList").innerHTML = d.shots.map(([src, cap]) => `
+    <div class="shot-card" onclick="openLb('${src}')">
+      <img src="${src}" alt="${cap}" loading="lazy" />
+      <div class="shot-cap">${cap}</div>
+    </div>`).join("");
+  document.getElementById("infoBox").innerHTML = d.info.map(([k, v]) => `<div class="info-row"><span>${k}</span><strong>${v}</strong></div>`).join("");
+  updateFab();
 }
-function openZoom(src) { window.open(src, "_blank"); }
+
+function openLb(src) {
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLb() { document.getElementById("lightbox").classList.remove("open"); }
 
 window.addEventListener("mousemove", (e) => {
-  if (curT === 5) {
+  if (!lightsOn) {
     document.documentElement.style.setProperty("--mx", e.clientX + "px");
     document.documentElement.style.setProperty("--my", e.clientY + "px");
   }
