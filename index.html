@@ -45,33 +45,110 @@
   }
   body.lights-on .dark-veil { opacity: 0; }
 
-  /* 100% solid black entry curtain — nothing bleeds through */
+  @font-face {
+    font-family: 'Patrick Hand';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url(./fonts/patrick-hand-vietnamese.woff2) format('woff2');
+    unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+  }
+  @font-face {
+    font-family: 'Patrick Hand';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url(./fonts/patrick-hand-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Patrick Hand';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url(./fonts/patrick-hand-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+
+  /* 3D Paper Note Opening Screen — lights up the whole page when accepted */
   body.entry-open { overflow: hidden; }
   .entry-prompt {
-    position: fixed; inset: 0; z-index: 95;
+    position: fixed; inset: 0; z-index: 95; isolation: isolate;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 28px; text-align: center;
-    background: #000000;
+    padding: clamp(18px, 4vw, 36px); text-align: center; overflow-y: auto;
+    background: #090808;
+    transition: opacity 0.42s ease;
+  }
+  .entry-prompt::before {
+    content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background: linear-gradient(180deg, rgba(12, 13, 10, 0.45), rgba(8, 9, 8, 0.78)), url('./img/shot1.png') 54% 48%/cover no-repeat;
+    filter: blur(2px) saturate(0.72); transform: scale(1.03);
+  }
+  .entry-prompt::after {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(10, 12, 10, 0.16) 12%, rgba(6, 7, 6, 0.86) 100%);
   }
   .entry-prompt[hidden] { display: none; }
   .entry-meta {
     font-family: "Courier New", monospace; font-size: 12px; letter-spacing: 2px;
-    color: var(--muted); margin-bottom: 14px;
+    color: #c2b9aa; margin-bottom: 8px;
   }
   .entry-title {
-    font-family: "Courier New", monospace; font-size: clamp(26px, 6vw, 44px); font-weight: 700;
-    color: var(--text); letter-spacing: 2px; margin-bottom: 12px;
+    font-family: "Courier New", monospace; font-size: clamp(24px, 5.5vw, 42px); font-weight: 700;
+    color: #efe5d3; letter-spacing: 2px; margin-bottom: 4px;
   }
-  .entry-sub { color: var(--text-soft); font-size: 15px; max-width: 380px; margin-bottom: 28px; }
+  .paper-kit { width: min(100%, 440px); margin: clamp(8px, 2vh, 18px) 0 clamp(14px, 2.4vh, 22px); }
+  .paper-view {
+    aspect-ratio: 1.64; position: relative; display: grid; align-items: center; justify-items: center;
+    touch-action: pan-y; user-select: none;
+  }
+  .paper-view:focus-visible { outline: 2px solid #ead5ac; outline-offset: 2px; }
+  .paper-view canvas {
+    display: none; position: absolute; inset: 0; width: 100%; height: 100%;
+    filter: drop-shadow(3px 10px 10px rgba(3, 5, 3, 0.72));
+  }
+  .paper-kit.webgl .paper-view { cursor: grab; }
+  .paper-kit.webgl .paper-view.dragging { cursor: grabbing; }
+  .paper-kit.webgl canvas { display: block; }
+  .paper-kit.webgl .paper-static { display: none; }
+  .paper-static {
+    width: 88%; text-align: left; padding: clamp(14px, 3.5vw, 22px);
+    font-family: 'Patrick Hand', cursive; font-size: clamp(18px, 3.8vw, 23px); line-height: 1.28;
+    background: linear-gradient(104deg, #c8ba94, #dbcda6 47%, #c6b88f); color: #24374e;
+    box-shadow: 1px 8px 24px rgba(7, 9, 7, 0.65); border-radius: 2px 4px 8px 2px; transform: rotate(-1.2deg);
+  }
+  .paper-static > span { display: block; }
+  .paper-sign { display: block; text-align: right; margin-top: 6px; transform: rotate(-4deg); font-size: 1.12em; }
+  .paper-ctrl { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: -2px; }
+  .paper-flip-btn {
+    background: rgba(19, 23, 17, 0.88); color: #e7d7be; border: 1px solid #49413b;
+    padding: 7px 14px; min-height: 36px; border-radius: 2px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .paper-flip-btn:hover { border-color: #8a7c68; color: #fff; }
+  .paper-hint { display: none; color: #c7bba6; font-family: "Courier New", monospace; font-size: 12px; }
+  .paper-kit.webgl .paper-hint { display: inline; }
+  .paper-copy { display: none; }
+  .paper-kit.webgl .paper-copy {
+    display: block; position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .paper-kit[data-paper-state="loading"] :is(.paper-static, canvas) { display: none; }
+  .paper-kit[data-paper-state="loading"] .paper-ctrl { visibility: hidden; }
   .torch-cta {
     background: var(--accent); color: #fff; border: none;
-    padding: 13px 26px; min-height: 48px;
-    font-size: 14px; font-weight: 700; letter-spacing: 0.8px; border-radius: 3px;
+    padding: 13px 30px; min-height: 48px; min-width: min(100%, 240px);
+    font-size: 15px; font-weight: 700; letter-spacing: 0.6px; border-radius: 3px;
     cursor: pointer; transition: background 0.15s, transform 0.15s;
   }
   .torch-cta:hover { background: var(--accent-hover); }
   .torch-cta:active { transform: scale(0.98); }
-  .entry-hint { margin-top: 14px; font-size: 12px; color: #69625b; }
+  .entry-lang { display: flex; gap: 8px; margin-top: 12px; }
+  .entry-hint { margin-top: 10px; font-size: 12px; color: #8c8378; }
+  body.page-lit .page { animation: pageWake 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes pageWake {
+    0% { opacity: 0.12; filter: brightness(0.35); transform: translateY(8px); }
+    100% { opacity: 1; filter: brightness(1); transform: none; }
+  }
 
   /* Top Bar */
   .topbar {
@@ -370,13 +447,32 @@
 
 <div class="dark-veil" id="darkVeil"></div>
 
-<!-- 100% Solid Black Entry Curtain -->
-<div class="entry-prompt" id="entryPrompt" role="dialog" aria-modal="true" aria-labelledby="eTitle" onclick="dismissEntry()">
-  <div class="entry-meta" id="eRec">01:29 AM · SAIGON, 1998</div>
+<!-- 3D Paper Note Opening Screen -->
+<div class="entry-prompt" id="entryPrompt" role="dialog" aria-modal="true" aria-labelledby="eTitle">
+  <div class="entry-meta" id="eRec">TWILIGHT APARTMENTS · BLOCK C</div>
   <div class="entry-title" id="eTitle">DON'T UNBOLT</div>
-  <p class="entry-sub" id="eSub">The hallway light is out. Turn on your flashlight.</p>
-  <button class="torch-cta" id="eBtn">TURN ON FLASHLIGHT</button>
-  <div class="entry-hint" id="eHint">Tap anywhere to continue</div>
+  <div class="paper-kit" id="du-paper-kit" data-paper-state="loading">
+    <div class="paper-view" id="du-paper-view" role="group" tabindex="-1">
+      <div class="paper-static" id="du-paper-fallback">
+        <span>Yo bro, easy night shift.</span>
+        <span>150k VND just to sit in</span>
+        <span>a booth till 6 AM.</span>
+        <span>Free iced tea. You in?</span>
+        <span class="paper-sign">Tuan</span>
+      </div>
+    </div>
+    <p class="paper-copy" id="du-paper-copy" aria-live="polite"></p>
+    <div class="paper-ctrl">
+      <button type="button" class="paper-flip-btn" id="du-paper-flip">Flip the note</button>
+      <span class="paper-hint" id="du-paper-hint">Drag to rotate</span>
+    </div>
+  </div>
+  <button class="torch-cta" id="eBtn" type="button" onclick="dismissEntry()">I'm in</button>
+  <div class="entry-lang" aria-label="Language">
+    <button id="oBtnEn" type="button" class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button id="oBtnVi" type="button" class="lang-btn" onclick="setLang('vi')">VI</button>
+  </div>
+  <div class="entry-hint" id="eHint">Press Enter to take the shift</div>
 </div>
 
 <!-- Top Bar -->
@@ -487,7 +583,7 @@
     </div>
 
     <div class="footer">
-      © <strong>Bill Studio</strong> (<a href="https://billthedevstudio.com" target="_blank">billthedevstudio</a>)
+      © <strong>Bill Studio</strong> (<a href="https://billthedevstudio.com" target="_blank">billthedevstudio</a>) · <button type="button" id="reopenBtn" class="lang-btn" style="margin-left:6px" onclick="reopenEntry()">Read Tuan's note again</button>
     </div>
   </div>
 </div>
@@ -705,18 +801,57 @@ function activateAudio() {
 function revealPage() {
   entry.hidden = true;
   document.body.classList.remove("entry-open");
+  document.body.classList.add("page-lit");
   document.getElementById("topbar").inert = false;
   document.getElementById("page").inert = false;
   torchFab.hidden = false;
 }
 
-function dismissEntry() {
-  if (entry.hidden) return;
-  revealPage();
+let enteringShift = false;
+async function dismissEntry() {
+  if (entry.hidden || enteringShift) return;
+  enteringShift = true;
+  const kit = document.getElementById("du-paper-kit");
+  const btn = document.getElementById("eBtn");
+  btn.disabled = true;
   setSessionValue("dont-unbolt-entered", "true");
-  playSfx("switch", 0.5);
+  if (!muted) {
+    try {
+      const rustle = new Audio("./audio/paper-rustle.wav");
+      rustle.volume = 0.32;
+      rustle.play().catch(() => {});
+    } catch {}
+  }
+  try {
+    if (!reduceMotion.matches && typeof entry.animate === "function") {
+      const drop = kit.animate(
+        [{ transform: "none", opacity: 1 }, { transform: "translateY(38px) rotate(-4deg) scale(0.96)", opacity: 0 }],
+        { duration: 180, easing: "cubic-bezier(0.35, 0, 0.68, 1)", fill: "forwards" }
+      );
+      await drop.finished;
+      const fade = entry.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: "ease-out", fill: "forwards" });
+      await fade.finished;
+      drop.cancel();
+      fade.cancel();
+    }
+  } catch {}
+  revealPage();
+  btn.disabled = false;
+  enteringShift = false;
+  playSfx("switch", 0.45);
+  window.scrollTo(0, 0);
   maybeKnock();
   soundBtn.focus({ preventScroll: true });
+}
+
+function reopenEntry() {
+  entry.hidden = false;
+  document.body.classList.add("entry-open");
+  document.body.classList.remove("page-lit");
+  document.getElementById("topbar").inert = true;
+  document.getElementById("page").inert = true;
+  torchFab.hidden = true;
+  document.getElementById("eBtn").focus({ preventScroll: true });
 }
 
 function toggleLight() {
@@ -908,11 +1043,11 @@ window.addEventListener("pagehide", () => resetDoorScene(false));
 const DATA = {
   en: {
     cover: "img/cover_en.png",
-    eRec: "01:29 AM · SAIGON, 1998",
+    eRec: "TWILIGHT APARTMENTS · BLOCK C",
     eTitle: "DON'T UNBOLT",
-    eSub: "The hallway light is out. Turn on your flashlight.",
-    eBtn: "TURN ON FLASHLIGHT",
-    eHint: "Tap or press Enter to continue",
+    eBtn: "I'm in",
+    eHint: "Drag the note to flip it, or press Enter to start",
+    reopenBtn: "Read Tuan's note again",
     gTitle: "DON'T UNBOLT",
     gSubEn: "",
     gTag: "A PS1-style psychological horror game set in Saigon, Vietnam, in 1998.",
@@ -968,7 +1103,7 @@ const DATA = {
         desc: "When the power trips, you have to step out and reset the breaker. When the stairwell incense goes out, you have to relight it. Twelve pieces of evidence around the building point back to the 1997 flood."
       },
       {
-        img: "img/shot5.png",
+        img: "img/shot5_en.png",
         kicker: "Your choices",
         title: "Six different endings",
         desc: "You can finish your shift, take your pay, and go home—or dig into what really happened last year. The game includes three difficulty settings and an endless night shift mode."
@@ -1009,11 +1144,11 @@ const DATA = {
   },
   vi: {
     cover: "img/cover_vi.png",
-    eRec: "01:29 SÁNG · SÀI GÒN, 1998",
+    eRec: "CHUNG CƯ HOÀNG HÔN · LÔ C",
     eTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
-    eSub: "Đèn hành lang tắt rồi. Bật đèn pin lên đi.",
-    eBtn: "BẬT ĐÈN PIN",
-    eHint: "Chạm hoặc nhấn Enter để tiếp tục",
+    eBtn: "Nhận kèo",
+    eHint: "Kéo tờ giấy để lật mặt sau, hoặc nhấn Enter để vào",
+    reopenBtn: "Xem lại tờ giấy của Tuấn",
     gTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
     gSubEn: "DON'T UNBOLT",
     gTag: "Game kinh dị phong cách PS1, lấy bối cảnh một chung cư cũ tại Sài Gòn năm 1998.",
@@ -1114,17 +1249,20 @@ function setLang(l) {
   lang = l;
   document.getElementById("btnVi").classList.toggle("active", l === "vi");
   document.getElementById("btnEn").classList.toggle("active", l === "en");
+  document.getElementById("oBtnVi").classList.toggle("active", l === "vi");
+  document.getElementById("oBtnEn").classList.toggle("active", l === "en");
   document.getElementById("btnVi").setAttribute("aria-pressed", String(l === "vi"));
   document.getElementById("btnEn").setAttribute("aria-pressed", String(l === "en"));
   const d = DATA[l];
   document.documentElement.lang = l;
   document.getElementById("heroImg").src = d.cover;
 
-  ["eRec","eTitle","eSub","eBtn","eHint","gTitle","gTag","gHook","dlTitle","dlSub","dlBtn",
+  ["eRec","eTitle","eBtn","eHint","reopenBtn","gTitle","gTag","gHook","dlTitle","dlSub","dlBtn",
    "s1Title","storyNote","s2Title","s3Title","s4Title",
    "infoHeading","ctrlHeading","closeTitle","closeSub","closeBtn","lbClose",
    "noticeTitle","noticeBody","noticeClose"].forEach(id => {
-    document.getElementById(id).textContent = d[id];
+    const el = document.getElementById(id);
+    if (el) el.textContent = d[id];
   });
 
   const storyNoteEl = document.getElementById("storyNote");
@@ -1185,6 +1323,16 @@ if (getSessionValue("dont-unbolt-entered") === "true") {
 } else {
   document.getElementById("eBtn").focus({ preventScroll: true });
 }
+</script>
+<script>
+const duPaperModule = document.createElement("script");
+duPaperModule.type = "module";
+duPaperModule.src = "./paper-3d-v11.js";
+duPaperModule.onerror = () => {
+  const kit = document.getElementById("du-paper-kit");
+  if (kit && kit.dataset.paperState === "loading") kit.dataset.paperState = "fallback";
+};
+document.body.append(duPaperModule);
 </script>
 </body>
 </html>
