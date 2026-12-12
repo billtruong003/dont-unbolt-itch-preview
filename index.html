@@ -100,7 +100,7 @@
   .paper-kit { width: min(100%, 440px); margin: clamp(8px, 2vh, 18px) 0 clamp(14px, 2.4vh, 22px); }
   .paper-view {
     aspect-ratio: 1.64; position: relative; display: grid; align-items: center; justify-items: center;
-    touch-action: pan-y; user-select: none;
+    touch-action: none; user-select: none; -webkit-user-select: none;
   }
   .paper-view:focus-visible { outline: 2px solid #ead5ac; outline-offset: 2px; }
   .paper-view canvas {
@@ -454,11 +454,11 @@
   <div class="paper-kit" id="du-paper-kit" data-paper-state="loading">
     <div class="paper-view" id="du-paper-view" role="group" tabindex="-1">
       <div class="paper-static" id="du-paper-fallback">
-        <span>Yo bro, easy night shift.</span>
-        <span>150k VND just to sit in</span>
-        <span>a booth till 6 AM.</span>
-        <span>Free iced tea. You in?</span>
-        <span class="paper-sign">Tuan</span>
+        <span>Yo bro, you free tonight?</span>
+        <span>Got an easy night shift for ya.</span>
+        <span>Six hours of chillin', free drinks,</span>
+        <span>150k in your pocket. You down?</span>
+        <span class="paper-sign">- Tuan</span>
       </div>
     </div>
     <p class="paper-copy" id="du-paper-copy" aria-live="polite"></p>
@@ -624,8 +624,8 @@ const ENCOUNTERS = [
       ret: "“Hey? Could you open up? I still have a few more stops to make.”"
     },
     vi: {
-      dlg: "“Anh ơi, em Hậu nè. Em giao cháo cho phòng 204 á. Cho em để xe ngoài cổng nhà xe chút nha, em lên giao rồi xuống liền.”",
-      ret: "“Anh ơi? Mở cửa giùm em với, em còn mấy chỗ chưa giao nữa.”"
+      dlg: "“Anh ơi, em Hậu nè. Em có phần cháo giao lên phòng 204. Anh cho em gửi xe ngoài cổng chút nha, em lên giao rồi xuống liền.”",
+      ret: "“Anh ơi? Mở giùm em cái, em còn mấy chỗ phải giao nữa.”"
     }
   },
   {
@@ -638,10 +638,10 @@ const ENCOUNTERS = [
       realRefuse: "“Hello? Guess I'll have to call room 204 from outside.”"
     },
     vi: {
-      dlg: "“Anh ơi, em Hậu nè. Em giao cháo cho phòng 204 á. Cho em để xe ngoài cổng nhà xe chút nha, em lên giao rồi xuống liền.”",
-      ret: "“Anh ơi? Mở cửa giùm em với, em còn mấy chỗ chưa giao nữa.”",
-      realOpen: "“Cảm ơn anh nhiều nha. Em gửi anh ly cà phê sữa uống cho tỉnh ngủ, lát em xuống liền.”",
-      realRefuse: "“Ủa anh ơi... thôi để em gọi lên phòng 204 vậy.”"
+      dlg: "“Anh ơi, em Hậu nè. Em có phần cháo giao lên phòng 204. Anh cho em gửi xe ngoài cổng chút nha, em lên giao rồi xuống liền.”",
+      ret: "“Anh ơi? Mở giùm em cái, em còn mấy chỗ phải giao nữa.”",
+      realOpen: "“Dạ, cảm ơn anh. À, em có đem cho anh ly cà phê sữa nè, uống cho tỉnh ngủ.”",
+      realRefuse: "“Ủa... anh có trong đó không vậy? Thôi để em gọi khách xuống lấy.”"
     }
   },
   {
@@ -652,8 +652,8 @@ const ENCOUNTERS = [
       ret: "“Hey, did you fall asleep in there? I only need the lighter for a minute.”"
     },
     vi: {
-      dlg: "“Chú ơi, dì Năm nè. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt không, cho dì mượn chút.”",
-      ret: "“Chú ơi, ngủ rồi hả? Dì mượn hộp quẹt chút xíu thôi mà.”"
+      dlg: "“Chú ơi, dì Năm đây. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt cho dì mượn chút không?”",
+      ret: "“Chú ngủ rồi hả? Dì mượn có chút xíu à.”"
     }
   },
   {
@@ -666,10 +666,10 @@ const ENCOUNTERS = [
       realRefuse: "“Looks like you fell asleep... I'll mention it to management in the morning.”"
     },
     vi: {
-      dlg: "“Chú ơi, dì Năm nè. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt không, cho dì mượn chút.”",
-      ret: "“Chú ơi, ngủ rồi hả? Dì mượn hộp quẹt chút xíu thôi mà.”",
-      realOpen: "“Cảm ơn chú nghen. Dì thắp xong rồi trả hộp quẹt lại liền.”",
-      realRefuse: "“Thôi chắc chú ngủ rồi... để sáng mai dì nói lại với ban quản lý.”"
+      dlg: "“Chú ơi, dì Năm đây. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt cho dì mượn chút không?”",
+      ret: "“Chú ngủ rồi hả? Dì mượn có chút xíu à.”",
+      realOpen: "“Ờ, cảm ơn chú nghen. Để dì thắp xong rồi đem trả.”",
+      realRefuse: "“Thôi, chắc ngủ mất tiêu rồi. Để sáng dì nói lại với ông quản lý.”"
     }
   },
   {
@@ -680,8 +680,8 @@ const ENCOUNTERS = [
       ret: "“Hello? Is anyone in there?”"
     },
     vi: {
-      dlg: "“Em ơi, cái đèn ngoài sân phơi lầu 3 hư nữa rồi. Chị lên lấy đồ mà tối thui, chẳng thấy đường đâu hết. Em có bóng đèn dư không?”",
-      ret: "“Em ơi? Có trong đó không em?”"
+      dlg: "“Em ơi, cái đèn trên sân phơi lầu ba lại hư rồi. Chị lên lấy đồ mà tối thui, mò muốn té luôn. Trong phòng em còn bóng đèn nào không?”",
+      ret: "“Em ơi? Có ai trực không vậy?”"
     }
   },
   {
@@ -694,10 +694,10 @@ const ENCOUNTERS = [
       realRefuse: "“Nobody's at the desk? I'm bringing this up with management tomorrow.”"
     },
     vi: {
-      dlg: "“Em ơi, cái đèn ngoài sân phơi lầu 3 hư nữa rồi. Chị lên lấy đồ mà tối thui, chẳng thấy đường đâu hết. Em có bóng đèn dư không?”",
-      ret: "“Em ơi? Có trong đó không em?”",
-      realOpen: "“Cảm ơn em nhiều nha. Ngoài đó tối thui, chị chẳng thấy đường luôn.”",
-      realRefuse: "“Không có ai trực hả trời... mai chị phải báo lại quản lý mới được.”"
+      dlg: "“Em ơi, cái đèn trên sân phơi lầu ba lại hư rồi. Chị lên lấy đồ mà tối thui, mò muốn té luôn. Trong phòng em còn bóng đèn nào không?”",
+      ret: "“Em ơi? Có ai trực không vậy?”",
+      realOpen: "“May quá, cảm ơn em nha. Bữa giờ cái đèn đó cứ hư hoài à.”",
+      realRefuse: "“Trời đất, giờ này mà không có ai trực hết trơn vậy? Mai chị phải nói lại mới được.”"
     }
   }
 ];
@@ -1144,95 +1144,95 @@ const DATA = {
   },
   vi: {
     cover: "img/cover_vi.png",
-    eRec: "CHUNG CƯ HOÀNG HÔN · LÔ C",
+    eRec: "CHUNG CƯ HOÀNG HÔN, SÀI GÒN — 1998",
     eTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
-    eBtn: "Nhận kèo",
-    eHint: "Kéo tờ giấy để lật mặt sau, hoặc nhấn Enter để vào",
+    eBtn: "Kèo thơm vậy, làm chứ!",
+    eHint: "Kéo để xoay tờ giấy hoặc nhấn Enter để vào",
     reopenBtn: "Xem lại tờ giấy của Tuấn",
     gTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
     gSubEn: "DON'T UNBOLT",
     gTag: "Game kinh dị tâm lý lấy bối cảnh Sài Gòn năm 1998.",
-    gHook: "Ngồi trực 6 tiếng được 150k, hãy khám phá bí mật ở tầng hầm chung cư nhé!",
+    gHook: "Anh Tuấn bảo tôi công việc này dễ lắm. Ngồi coi camera tới sáng là có 150 nghìn. Có điều, ảnh dặn tôi sau 1 giờ sáng, kể cả nghe tiếng ảnh gọi ngoài cửa thì cũng đừng mở.",
     dlTitle: "Chơi thử miễn phí",
-    dlSub: "Windows 64-bit · 43.3 MB · Bản chơi thử v5.0",
+    dlSub: "Windows 64-bit · 43,3 MB · Bản chơi thử v5.0",
     dlBtn: "Tải game miễn phí",
-    s1Title: "Đó đáng lẽ nên là một đêm yên bình...",
+    s1Title: "Đêm đầu tiên đi làm",
     story: [
-      "Mới đây, tôi được anh Tuấn giới thiệu cho công việc bảo vệ ca đêm ở chung cư Hoàng Hôn. Công việc cũng chẳng có gì nhiều, chủ yếu là ngồi coi camera, lâu lâu có ai về muộn thì mở cửa cho người ta vào. Trực có 6 tiếng mà nhận 150 nghìn, thế là tôi nhận lời luôn.",
-      "Tôi có nghe nói năm ngoái tầng hầm ở đây bị ngập, sau đó người ta đổ bê tông bít luôn lối xuống. Lúc ấy tôi cũng hơi tò mò, nhưng mới vào làm nên ngại hỏi.",
-      "Mọi chuyện vẫn bình thường cho đến khoảng hơn một giờ sáng. Mấy cái camera tự nhiên bắt đầu nhiễu, điện thoại bàn thì chẳng gọi được cho ai.",
-      "Tôi còn đang loay hoay không biết bị gì thì nghe có tiếng gõ cửa."
+      "Dạo đó tôi đang kiếm việc làm thì được anh Tuấn giới thiệu cho một chân bảo vệ ca đêm ở chung cư Hoàng Hôn. Công việc cũng nhàn. Chủ yếu là ngồi coi mấy cái camera, lâu lâu có ai đi làm về muộn thì mở cửa cho người ta vào. Trực có sáu tiếng mà được hẳn 150 nghìn, lại có sẵn trà đá với thuốc lá. Tôi nghĩ bụng, việc ngon vậy mà không làm thì phí.",
+      "Hôm tới nhận việc, tôi có nghe người ta kể năm ngoái tầng hầm ở đây bị ngập. Sau vụ đó, ban quản lý cho đổ bê tông bít luôn lối xuống. Tôi cũng thắc mắc, mà mới chân ướt chân ráo vào làm nên thôi, chẳng dám hỏi nhiều.",
+      "Tới hơn một giờ sáng, mấy cái camera tự nhiên bị nhiễu. Tôi lấy điện thoại bàn định gọi hỏi anh Tuấn xem có phải máy móc ở đây hay bị như vậy không, mà gọi mãi chẳng được.",
+      "Đang loay hoay với cái điện thoại thì có người gõ cửa. Tôi định đứng dậy mở theo thói quen."
     ],
-    storyTurn: "... Hình như là giọng người quen.",
+    storyTurn: "... Khoan đã. Hơn một giờ sáng rồi.",
     storyNote: "",
-    s2Title: "Có tiếng gõ cửa...",
+    s2Title: "Có người gõ cửa...",
     door: {
       time: "01:29 sáng",
       btnPeep: "Nhìn qua mắt cửa",
       peepDialogue: "",
       peepReturn: "",
-      btnCam: "Xem camera",
-      btnOpen: "Mở cửa",
-      btnRefuse: "Không mở cửa",
+      btnCam: "Kiểm tra camera",
+      btnOpen: "Mở chốt",
+      btnRefuse: "Không mở",
       btnBackPeep: "Nhìn lại qua mắt cửa",
-      scareLine: "Bạn có trụ được đến 6 giờ sáng không?",
-      quietLine: "Ngoài cửa im lặng rồi.",
+      scareLine: "Ca trực chưa kết thúc.",
+      quietLine: "Một lúc sau, ngoài cửa không còn tiếng động nữa.",
       btnDownload: "Tải game",
       btnReset: "Thử lại",
       doorAlt: "Cửa sắt nhìn từ phòng trực",
       peepAlt: "Người đứng ngoài nhìn qua mắt cửa",
       cctvAlt: "Camera an ninh"
     },
-    s3Title: "Một ca trực ở chung cư Hoàng Hôn",
+    s3Title: "Mấy việc anh Tuấn dặn trước khi về",
     editorial: [
       {
         img: "img/shot1.png",
         kicker: "Trước khi mở chốt",
-        title: "Không phải cứ gõ cửa là mở",
-        desc: "Ông quản lý có dặn tôi là trước khi mở cửa cho ai thì phải nhìn qua mắt cửa, rồi kiểm tra lại bốn cái camera cho chắc. Tôi cũng chẳng hiểu sao ở đây lại kỹ đến vậy."
+        title: "Coi kỹ rồi hãy mở",
+        desc: "Ông quản lý có dặn tôi là có ai gõ cửa thì cứ nhìn qua mắt cửa trước, sau đó coi lại mấy cái camera xem có gì bất thường không. Lúc đầu tôi còn nghĩ ở đây chắc hay mất trộm nên người ta mới kỹ vậy."
       },
       {
         img: "img/shot2.png",
         kicker: "Tới 6 giờ sáng",
-        title: "Ráng thức tới sáng",
-        desc: "Ngồi một mình giữa đêm cũng dễ buồn ngủ. May mà trong phòng trực có sẵn trà đá với thuốc lá. Lâu lâu tôi lại nhìn đồng hồ xem còn bao lâu nữa mới được về."
+        title: "Đừng có ngủ quên",
+        desc: "Cái nghề này cũng ngộ. Lúc không có chuyện gì thì buồn ngủ muốn chết, tới lúc có chuyện thì chỉ mong cho mau sáng. May mà trong phòng có sẵn ít trà với mấy điếu thuốc."
       },
       {
         img: "img/hallway.png",
         kicker: "Ngoài hành lang",
-        title: "Không phải lúc nào cũng được ngồi trong phòng",
-        desc: "Mất điện thì tôi phải ra ngoài bật lại cầu dao. Ông quản lý còn dặn là nếu nhang ngoài bàn thờ tắt thì phải thắp lại. Mà nói thật, tôi chẳng thích đi ra ngoài hành lang vào giờ này chút nào."
+        title: "Lâu lâu phải ra ngoài",
+        desc: "Chung cư cũ rồi nên điện đóm cũng chập chờn. Mất điện thì tôi phải ra bật lại cầu dao. Ông quản lý còn dặn nhang ngoài bàn thờ mà tắt thì phải thắp lại. Cũng chẳng có gì khó, nếu như tôi không phải đi một mình."
       },
       {
         img: "img/shot5.png",
-        kicker: "Sáu kết thúc",
-        title: "Chuyện xảy ra năm ngoái",
-        desc: "Trong chung cư vẫn còn 12 vật chứng liên quan đến vụ ngập tầng hầm năm 1997. Bạn có thể tìm hiểu xem năm đó đã xảy ra chuyện gì, hoặc cứ làm hết ca rồi nhận tiền ra về. Game có 6 kết thúc, 3 mức độ khó và chế độ trực đêm vô tận."
+        kicker: "Năm 1997",
+        title: "Chuyện dưới tầng hầm",
+        desc: "Tôi nghe loáng thoáng chuyện tầng hầm bị ngập từ hôm mới vào làm. Mãi sau này, khi tìm được vài món đồ cũ còn sót lại trong chung cư, tôi mới bắt đầu thắc mắc về những chuyện người ta kể cho mình nghe hôm đó. Mà đáng lẽ tôi cũng chẳng cần biết làm gì. Tôi chỉ tới đây làm bảo vệ thôi mà."
       }
     ],
-    s4Title: "Thông tin game",
+    s4Title: "Về trò chơi",
     gallery: ["img/shot3.png", "img/shot4.png", "img/cctv_ch1_empty.png"],
-    infoHeading: "Thông tin",
+    infoHeading: "Thông tin game",
     info: [
       ["Nền tảng", "Windows 64-bit"],
-      ["Ngôn ngữ", "Tiếng Việt và tiếng Anh"],
-      ["Dung lượng tải", "43.3 MB"],
+      ["Ngôn ngữ", "Tiếng Việt, tiếng Anh"],
+      ["Dung lượng tải", "43,3 MB"],
       ["Phiên bản", "Bản chơi thử v5.0"],
-      ["Chế độ chơi", "6 kết thúc · 3 độ khó · Chế độ trực đêm vô tận"],
+      ["Nội dung game", "6 kết thúc · 12 vật chứng · 3 độ khó · Chế độ trực đêm vô tận"],
       ["Nhà phát triển", "Bill The Dev Studio"]
     ],
     ctrlHeading: "Điều khiển",
     ctrls: [
       ["WASD / Shift", "Di chuyển / Chạy"],
       ["E / Chuột trái", "Tương tác và kiểm tra"],
-      ["F", "Đèn pin"],
+      ["F", "Bật / tắt đèn pin"],
       ["Giữ Tab", "Xem đồng hồ"],
       ["H", "Xem ghi chú ca trực"],
-      ["F11 / Esc", "Toàn màn hình / Cài đặt"]
+      ["F11 / Esc", "Toàn màn hình / Menu"]
     ],
-    closeTitle: "150 nghìn một đêm. Làm không?",
-    closeSub: "Bản chơi thử miễn phí cho Windows, có tiếng Việt và tiếng Anh.",
-    closeBtn: "Tải game",
+    closeTitle: "150 nghìn. Sáu tiếng.",
+    closeSub: "Giờ mà anh Tuấn rủ, mày có nhận việc không?",
+    closeBtn: "Nhận ca trực",
     lbClose: "Đóng",
     muteLabel: "Tắt âm thanh",
     soundOn: "Bật âm thanh",

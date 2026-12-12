@@ -5,16 +5,16 @@ const flip=document.querySelector('#du-paper-flip');
 const hint=document.querySelector('#du-paper-hint');
 const copy={
 en:{
-  front:["Yo bro, easy night shift.","150k VND just to sit in","a booth till 6 AM.","Free iced tea. You in?"],
-  back:["Oh btw, don’t let the incense","by the stairs go out.","After 1 AM, if you hear my voice","at the door... no you didn’t."],
+  front:["Yo bro, you free tonight?","Got an easy night shift for ya.","Six hours of chillin', free drinks,","150k in your pocket. You down?"],
+  back:["Oh yeah, this gig's a lil' haunted.","Do your thing, but keep an eye","on those incense sticks, aight?","If they go out, your ass is in trouble!"],
   frontBtn:"Flip the note",
   backBtn:"See the front",
   hint:"Drag to rotate",
   label:"Tuan’s note. Drag or use the arrow keys to rotate."
 },
 vi:{
-  front:["Ê cu, anh có kèo","ngồi chơi tới 6h sáng","lấy 150k, có sẵn trà đá.","Nhận không?"],
-  back:["À nhớ canh nhang dưới cầu thang,","đừng để tắt.","Quá 1 giờ sáng nghe anh gọi điện","hay gõ cửa thì kệ nha. Đừng mở."],
+  front:["Ê cu tối nay rảnh ko?","Anh có kèo ngồi chơi xơi nước","ca đêm 6 tiếng 150k,","làm không em?"],
+  back:["À cái kèo này hơi tâm linh chút","Dặn trước là làm gì làm nhớ","ngó mấy cái nhang nha em.","Mấy cái nhang mà tắt là mày mệt đó!"],
   frontBtn:"Lật mặt sau",
   backBtn:"Xem mặt trước",
   hint:"Kéo để xoay giấy",
@@ -25,7 +25,7 @@ let lang=document.documentElement.lang==='vi'?'vi':'en', back=false, setSide=()=
 function paintUI(){
  const t=copy[lang], lines=back?t.back:t.front;
  fallback.replaceChildren(...lines.map(line=>Object.assign(document.createElement('span'),{textContent:line})));
- fallback.append(Object.assign(document.createElement('span'),{className:'paper-sign',textContent:lang==='vi'?'Tuấn':'Tuan'}));
+ fallback.append(Object.assign(document.createElement('span'),{className:'paper-sign',textContent:lang==='vi'?'-Tuấn':'- Tuan'}));
  flip.textContent=back?t.backBtn:t.frontBtn;
  hint.textContent=t.hint;
  view.setAttribute('aria-label',t.label);
@@ -103,7 +103,7 @@ try{
      if(item.side==='front'&&i===1){let len=Math.min(342,ink.measureText(line).width);ink.beginPath();ink.moveTo(len*.02,6);ink.quadraticCurveTo(len*.25,3,len*.45,6);ink.lineWidth=1.6;ink.strokeStyle='#294554';ink.stroke();}
      ink.restore();
    });
-   ink.save();ink.translate(310,230);ink.rotate(-.14);ink.font='31px "Patrick Hand", cursive';ink.fillStyle='#304653';ink.fillText(lang==='vi'?'Tuấn':'Tuan',0,0);ink.restore();
+   ink.save();ink.translate(300,230);ink.rotate(-.14);ink.font='31px "Patrick Hand", cursive';ink.fillStyle='#304653';ink.fillText(lang==='vi'?'-Tuấn':'- Tuan',0,0);ink.restore();
    g.drawImage(decal,0,0);if(item.tx)item.tx.needsUpdate=true;
  }
  const pos=[],uv=[],indices=[],cols=17,rows=12;
@@ -212,19 +212,17 @@ try{
  };
  function syncSide(){const show=Math.cos(targetY)<0;if(show!==back){back=show;paintUI();}}
  view.addEventListener('pointerdown',e=>{
-   if(e.button!==0)return;
-   drag={id:e.pointerId,x:e.clientX,y:e.clientY,px:targetX,py:targetY,touch:e.pointerType==='touch',active:e.pointerType!=='touch'};
-   if(drag.active)view.setPointerCapture(e.pointerId);
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,px:targetX,py:targetY,touch:e.pointerType==='touch',active:true};
+   try{view.setPointerCapture(e.pointerId);}catch{}
  });
  view.addEventListener('pointermove',e=>{
    if(!drag||drag.id!==e.pointerId)return;
+   if(drag.touch)e.preventDefault();
    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(!drag.active){
-     if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(dy))return;
-     drag.active=true;view.setPointerCapture(e.pointerId);
-   }
+   const sensY=drag.touch?.024:.016, sensX=drag.touch?.015:.010;
    view.classList.add('dragging');
-   targetY=drag.py+dx*.016;targetX=Math.max(-.76,Math.min(.76,drag.px+dy*.010));wake();
+   targetY=drag.py+dx*sensY;targetX=Math.max(-.76,Math.min(.76,drag.px+dy*sensX));wake();
  });
  function stop(e){if(!drag||drag.id!==e.pointerId)return;drag=null;view.classList.remove('dragging');syncSide();}
  for(const event of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(event,stop);
