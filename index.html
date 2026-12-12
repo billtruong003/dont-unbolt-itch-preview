@@ -195,6 +195,29 @@
   }
   .game-tagline { font-size: 15px; color: var(--text-soft); margin-bottom: 8px; }
   .shift-hook { font-size: 15.5px; font-weight: 600; color: var(--text); margin-bottom: 22px; }
+  .shift-hook-sub { display: block; font-size: 14.5px; font-weight: 400; color: var(--text-soft); margin-top: 4px; }
+
+  /* About Studio Intro & 4-Stat Strip */
+  .about-intro { max-width: 660px; margin-bottom: 20px; }
+  .about-intro p { font-size: 14.8px; color: var(--text-soft); margin-bottom: 10px; }
+  .about-intro p:last-child { margin-bottom: 0; }
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px;
+  }
+  .stat-box {
+    background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 2px;
+    padding: 14px 12px; text-align: center;
+  }
+  .stat-num {
+    font-family: "Courier New", monospace; font-size: clamp(22px, 4vw, 28px); font-weight: 700;
+    color: var(--text); line-height: 1.1; margin-bottom: 4px;
+  }
+  .stat-lbl { font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .closing-kicker {
+    font-family: "Courier New", monospace; font-size: 11.5px; letter-spacing: 2px;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .closing-foot { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 
   .dl-row {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
@@ -426,6 +449,7 @@
     .ed-item.reverse .ed-media { order: 0; }
     .ed-item.reverse .ed-copy { order: 0; }
     .details-grid { grid-template-columns: minmax(0, 1fr); }
+    .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .gallery-strip {
       display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
       padding-bottom: 6px; -webkit-overflow-scrolling: touch;
@@ -562,6 +586,8 @@
     <!-- Details and gallery -->
     <section class="section">
       <h2 class="sec-title" id="s4Title"></h2>
+      <div class="about-intro" id="aboutIntro"></div>
+      <div class="stat-strip" id="statStrip"></div>
       <div class="gallery-strip" id="galleryStrip"></div>
       <div class="details-grid">
         <div class="detail-box">
@@ -577,9 +603,11 @@
 
     <!-- Closing CTA -->
     <div class="closing-cta">
+      <div class="closing-kicker" id="closeKicker"></div>
       <h2 id="closeTitle"></h2>
       <p id="closeSub"></p>
       <button class="dl-btn" id="closeBtn" onclick="triggerDownload()"></button>
+      <div class="closing-foot" id="closeFoot"></div>
     </div>
 
     <div class="footer">
@@ -1051,9 +1079,10 @@ const DATA = {
     gTitle: "DON'T UNBOLT",
     gSubEn: "",
     gTag: "A psychological horror game set in Saigon in 1998.",
-    gHook: "Six hours on night watch for 150k VND. Uncover what's sealed inside the basement.",
+    gHook: "Six hours on night watch for 150k VND.",
+    gHookSub: "Tuan said it was an easy shift. Just watch the cameras until dawn—and after 1 AM, don't open the door even if you hear his voice.",
     dlTitle: "Play for free",
-    dlSub: "Windows 64-bit · 43.3 MB · Playtest v5.0",
+    dlSub: "Windows 64-bit · 43.3 MB · English / Tiếng Việt",
     dlBtn: "Download free",
     s1Title: "It was supposed to be a quiet night...",
     story: [
@@ -1109,29 +1138,43 @@ const DATA = {
         desc: "Twelve pieces of evidence tied to the 1997 basement flood are still scattered around the building. You can piece together what happened back then, or just finish your shift, take your pay, and go home. Includes 6 endings, 3 difficulty settings, and an endless shift mode."
       }
     ],
-    s4Title: "Game information",
+    s4Title: "About the game",
+    aboutIntro: [
+      "Don't Unbolt is a first-person PSX-style psychological horror game set in an old apartment building in Saigon in 1998.",
+      "Working as a night watchman, you handle routine duties, verify visitors at the door, and try to make it until morning. You can also uncover what happened during the basement flood a year earlier through evidence left behind in the building."
+    ],
+    stats: [
+      ["06", "Different endings"],
+      ["12", "Pieces of evidence"],
+      ["03", "Difficulty modes"],
+      ["∞", "Endless night shift"]
+    ],
     gallery: ["img/shot3.png", "img/shot4.png", "img/cctv_ch1_empty.png"],
     infoHeading: "Overview",
     info: [
+      ["Genre", "Horror, psychological, survival"],
       ["Platform", "Windows 64-bit"],
-      ["Languages", "English & Vietnamese"],
+      ["Languages", "English, Vietnamese"],
       ["Download size", "43.3 MB"],
       ["Version", "Playtest v5.0"],
-      ["Modes", "6 endings · 3 difficulties · Endless night shift"],
       ["Developer", "Bill The Dev Studio"]
     ],
     ctrlHeading: "Controls",
     ctrls: [
-      ["WASD / Shift", "Move / Run"],
-      ["E / Left Click", "Interact and inspect"],
+      ["WASD", "Move"],
+      ["Shift", "Run"],
+      ["E / Left Click", "Interact"],
       ["F", "Flashlight"],
       ["Hold Tab", "Check watch"],
       ["H", "Shift notes"],
-      ["F11 / Esc", "Fullscreen / Menu"]
+      ["F11", "Fullscreen"],
+      ["Esc", "Pause menu"]
     ],
-    closeTitle: "150,000 VND for one night. Interested?",
-    closeSub: "Free Windows playtest in English and Vietnamese.",
-    closeBtn: "Download Game",
+    closeKicker: "TWILIGHT APARTMENTS",
+    closeTitle: "150,000 VND. Six hours.",
+    closeSub: "If Tuan offered you this shift, would you take it?",
+    closeBtn: "Take the shift",
+    closeFoot: "Free Windows playtest. A game by Bill The Dev Studio.",
     lbClose: "Close",
     muteLabel: "Mute sound",
     soundOn: "Sound on",
@@ -1152,18 +1195,22 @@ const DATA = {
     gTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
     gSubEn: "DON'T UNBOLT",
     gTag: "Game kinh dị tâm lý lấy bối cảnh Sài Gòn năm 1998.",
-    gHook: "Anh Tuấn bảo tôi công việc này dễ lắm. Ngồi coi camera tới sáng là có 150 nghìn. Có điều, ảnh dặn tôi sau 1 giờ sáng, kể cả nghe tiếng ảnh gọi ngoài cửa thì cũng đừng mở.",
+    gHook: "Anh Tuấn bảo tôi công việc này dễ lắm.",
+    gHookSub: "Ngồi coi camera tới sáng là có 150 nghìn. Có điều, ảnh dặn tôi sau 1 giờ sáng, kể cả nghe tiếng ảnh gọi ngoài cửa thì cũng đừng mở.",
     dlTitle: "Chơi thử miễn phí",
-    dlSub: "Windows 64-bit · 43,3 MB · Bản chơi thử v5.0",
+    dlSub: "Windows 64-bit · 43,3 MB · Tiếng Việt / English",
     dlBtn: "Tải game miễn phí",
     s1Title: "Đêm đầu tiên đi làm",
     story: [
-      "Dạo đó tôi đang kiếm việc làm thì được anh Tuấn giới thiệu cho một chân bảo vệ ca đêm ở chung cư Hoàng Hôn. Công việc cũng nhàn. Chủ yếu là ngồi coi mấy cái camera, lâu lâu có ai đi làm về muộn thì mở cửa cho người ta vào. Trực có sáu tiếng mà được hẳn 150 nghìn, lại có sẵn trà đá với thuốc lá. Tôi nghĩ bụng, việc ngon vậy mà không làm thì phí.",
+      "Dạo đó tôi đang kiếm việc làm thì được anh Tuấn giới thiệu cho một chân bảo vệ ca đêm ở chung cư Hoàng Hôn.",
+      "Công việc cũng nhàn. Chủ yếu là ngồi coi mấy cái camera, lâu lâu có ai đi làm về muộn thì mở cửa cho người ta vào. Trực có sáu tiếng mà được hẳn 150 nghìn, lại có sẵn trà đá với thuốc lá. Tôi nghĩ bụng, việc ngon vậy mà không làm thì phí.",
       "Hôm tới nhận việc, tôi có nghe người ta kể năm ngoái tầng hầm ở đây bị ngập. Sau vụ đó, ban quản lý cho đổ bê tông bít luôn lối xuống. Tôi cũng thắc mắc, mà mới chân ướt chân ráo vào làm nên thôi, chẳng dám hỏi nhiều.",
       "Tới hơn một giờ sáng, mấy cái camera tự nhiên bị nhiễu. Tôi lấy điện thoại bàn định gọi hỏi anh Tuấn xem có phải máy móc ở đây hay bị như vậy không, mà gọi mãi chẳng được.",
-      "Đang loay hoay với cái điện thoại thì có người gõ cửa. Tôi định đứng dậy mở theo thói quen."
+      "Đang loay hoay với cái điện thoại thì có người gõ cửa.",
+      "Tôi định đứng dậy mở theo thói quen.",
+      "... Khoan đã."
     ],
-    storyTurn: "... Khoan đã. Hơn một giờ sáng rồi.",
+    storyTurn: "Hơn một giờ sáng rồi.",
     storyNote: "",
     s2Title: "Có người gõ cửa...",
     door: {
@@ -1195,7 +1242,7 @@ const DATA = {
         img: "img/shot2.png",
         kicker: "Tới 6 giờ sáng",
         title: "Đừng có ngủ quên",
-        desc: "Cái nghề này cũng ngộ. Lúc không có chuyện gì thì buồn ngủ muốn chết, tới lúc có chuyện thì chỉ mong cho mau sáng. May mà trong phòng có sẵn ít trà với mấy điếu thuốc."
+        desc: "Cái nghề này cũng ngộ. Lúc không có chuyện gì thì buồn ngủ muốn chết, tới lúc có chuyện thì chỉ mong cho mau sáng. May mà anh Tuấn để lại cho tôi ít trà với mấy điếu thuốc."
       },
       {
         img: "img/hallway.png",
@@ -1211,28 +1258,42 @@ const DATA = {
       }
     ],
     s4Title: "Về trò chơi",
+    aboutIntro: [
+      "Đừng Mở Cửa Cho Chúng là một tựa game kinh dị góc nhìn thứ nhất với đồ họa PSX, lấy bối cảnh một chung cư cũ ở Sài Gòn vào năm 1998.",
+      "Trong vai một nhân viên bảo vệ ca đêm, bạn sẽ phải làm những công việc thường ngày, kiểm tra những người đến gõ cửa và tìm cách sống sót cho đến khi trời sáng. Bạn cũng có thể tìm hiểu về vụ ngập tầng hầm xảy ra một năm trước đó thông qua những vật chứng còn sót lại trong chung cư."
+    ],
+    stats: [
+      ["06", "Kết thúc khác nhau"],
+      ["12", "Vật chứng để khám phá"],
+      ["03", "Mức độ khó"],
+      ["∞", "Chế độ trực đêm vô tận"]
+    ],
     gallery: ["img/shot3.png", "img/shot4.png", "img/cctv_ch1_empty.png"],
-    infoHeading: "Thông tin game",
+    infoHeading: "Thông tin",
     info: [
+      ["Thể loại", "Kinh dị, tâm lý, sinh tồn"],
       ["Nền tảng", "Windows 64-bit"],
       ["Ngôn ngữ", "Tiếng Việt, tiếng Anh"],
       ["Dung lượng tải", "43,3 MB"],
-      ["Phiên bản", "Bản chơi thử v5.0"],
-      ["Nội dung game", "6 kết thúc · 12 vật chứng · 3 độ khó · Chế độ trực đêm vô tận"],
-      ["Nhà phát triển", "Bill The Dev Studio"]
+      ["Phiên bản", "Playtest v5.0"],
+      ["Phát triển bởi", "Bill The Dev Studio"]
     ],
     ctrlHeading: "Điều khiển",
     ctrls: [
-      ["WASD / Shift", "Di chuyển / Chạy"],
-      ["E / Chuột trái", "Tương tác và kiểm tra"],
+      ["WASD", "Di chuyển"],
+      ["Shift", "Chạy"],
+      ["E / Chuột trái", "Tương tác"],
       ["F", "Bật / tắt đèn pin"],
       ["Giữ Tab", "Xem đồng hồ"],
       ["H", "Xem ghi chú ca trực"],
-      ["F11 / Esc", "Toàn màn hình / Menu"]
+      ["F11", "Toàn màn hình"],
+      ["Esc", "Menu tạm dừng"]
     ],
+    closeKicker: "CHUNG CƯ HOÀNG HÔN",
     closeTitle: "150 nghìn. Sáu tiếng.",
     closeSub: "Giờ mà anh Tuấn rủ, mày có nhận việc không?",
     closeBtn: "Nhận ca trực",
+    closeFoot: "Chơi thử miễn phí trên Windows. Một tựa game của Bill The Dev Studio.",
     lbClose: "Đóng",
     muteLabel: "Tắt âm thanh",
     soundOn: "Bật âm thanh",
@@ -1257,13 +1318,20 @@ function setLang(l) {
   document.documentElement.lang = l;
   document.getElementById("heroImg").src = d.cover;
 
-  ["eRec","eTitle","eBtn","eHint","reopenBtn","gTitle","gTag","gHook","dlTitle","dlSub","dlBtn",
+  ["eRec","eTitle","eBtn","eHint","reopenBtn","gTitle","gTag","dlTitle","dlSub","dlBtn",
    "s1Title","storyNote","s2Title","s3Title","s4Title",
-   "infoHeading","ctrlHeading","closeTitle","closeSub","closeBtn","lbClose",
+   "infoHeading","ctrlHeading","closeKicker","closeTitle","closeSub","closeBtn","closeFoot","lbClose",
    "noticeTitle","noticeBody","noticeClose"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = d[id];
   });
+
+  const hookEl = document.getElementById("gHook");
+  hookEl.innerHTML = d.gHook + (d.gHookSub ? `<span class="shift-hook-sub">${d.gHookSub}</span>` : "");
+
+  document.getElementById("aboutIntro").innerHTML = (d.aboutIntro || []).map(p => `<p>${p}</p>`).join("");
+  document.getElementById("statStrip").innerHTML = (d.stats || []).map(([num, lbl]) => `
+    <div class="stat-box"><div class="stat-num">${num}</div><div class="stat-lbl">${lbl}</div></div>`).join("");
 
   const storyNoteEl = document.getElementById("storyNote");
   storyNoteEl.hidden = !d.storyNote;
