@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<title>DON'T UNBOLT — Bill Studio</title>
+<title>DON'T UNBOLT — Bill The Dev Studio</title>
 <link rel="preload" as="image" href="img/mimic_jumpscare.png" />
 <style>
   :root {
@@ -479,7 +479,7 @@
 <div class="topbar" id="topbar" inert>
   <div class="tb-left">
     <span class="tb-badge">ITCH.IO</span>
-    <span>BILL STUDIO</span>
+    <span>BILL THE DEV STUDIO</span>
   </div>
   <div class="tb-right">
     <button id="soundBtn" type="button" class="lang-btn" onclick="toggleSound()" aria-pressed="false"></button>
@@ -583,7 +583,7 @@
     </div>
 
     <div class="footer">
-      © <strong>Bill Studio</strong> (<a href="https://billthedevstudio.com" target="_blank">billthedevstudio</a>) · <button type="button" id="reopenBtn" class="lang-btn" style="margin-left:6px" onclick="reopenEntry()">Read Tuan's note again</button>
+      © <strong>Bill The Dev Studio</strong> (<a href="https://billthedevstudio.com" target="_blank">billthedevstudio</a>) · <button type="button" id="reopenBtn" class="lang-btn" style="margin-left:6px" onclick="reopenEntry()">Read Tuan's note again</button>
     </div>
   </div>
 </div>
@@ -620,27 +620,27 @@ const ENCOUNTERS = [
     id: "hau_fake", isFake: true, channel: "CH-1", timeEn: "01:29 AM", timeVi: "01:29 sáng",
     peep: "img/peep_hau.png", cctv: "img/cctv_ch1_fake.png",
     en: {
-      dlg: "“Hey, it's Hau. I've got a bowl of porridge for room 204. Mind if I leave my Dream by the garage gate for a minute? I'll be right back down.”",
-      ret: "“Hey, could you let me in? I've got another stop after this.”"
+      dlg: "“Hey, it's Hau. I've got porridge for room 204. Mind if I leave my bike out by the garage gate? I'll be right back down.”",
+      ret: "“Hey? Could you open up? I still have a few more stops to make.”"
     },
     vi: {
-      dlg: "“Anh ơi, em Hậu đây. Em mang cháo lên cho phòng 204. Anh cho em gửi chiếc Dream ngoài cổng nhà xe một lát nha, em lên giao rồi xuống liền.”",
-      ret: "“Anh ơi, mở cửa giùm em với. Em còn phải đi giao chỗ khác nữa.”"
+      dlg: "“Anh ơi, em Hậu nè. Em giao cháo cho phòng 204 á. Cho em để xe ngoài cổng nhà xe chút nha, em lên giao rồi xuống liền.”",
+      ret: "“Anh ơi? Mở cửa giùm em với, em còn mấy chỗ chưa giao nữa.”"
     }
   },
   {
     id: "hau_real", isFake: false, channel: "CH-1", timeEn: "01:29 AM", timeVi: "01:29 sáng",
     peep: "img/peep_hau.png", cctv: "img/cctv_ch1_real.png",
     en: {
-      dlg: "“Hey, it's Hau. I've got a bowl of porridge for room 204. Mind if I leave my Dream by the garage gate for a minute? I'll be right back down.”",
-      ret: "“Hey, could you let me in? I've got another stop after this.”",
-      realOpen: "“Thanks a lot. I brought you an iced coffee—I'll be right back down.”",
-      realRefuse: "“Hello? Guess I'll try calling room 204 from outside.”"
+      dlg: "“Hey, it's Hau. I've got porridge for room 204. Mind if I leave my bike out by the garage gate? I'll be right back down.”",
+      ret: "“Hey? Could you open up? I still have a few more stops to make.”",
+      realOpen: "“Thanks a lot. I brought you an iced coffee so you can stay awake. I'll be right back down.”",
+      realRefuse: "“Hello? Guess I'll have to call room 204 from outside.”"
     },
     vi: {
-      dlg: "“Anh ơi, em Hậu đây. Em mang cháo lên cho phòng 204. Anh cho em gửi chiếc Dream ngoài cổng nhà xe một lát nha, em lên giao rồi xuống liền.”",
-      ret: "“Anh ơi, mở cửa giùm em với. Em còn phải đi giao chỗ khác nữa.”",
-      realOpen: "“Cảm ơn anh nhiều nha. Em gửi anh ly cà phê sữa, lát em xuống liền.”",
+      dlg: "“Anh ơi, em Hậu nè. Em giao cháo cho phòng 204 á. Cho em để xe ngoài cổng nhà xe chút nha, em lên giao rồi xuống liền.”",
+      ret: "“Anh ơi? Mở cửa giùm em với, em còn mấy chỗ chưa giao nữa.”",
+      realOpen: "“Cảm ơn anh nhiều nha. Em gửi anh ly cà phê sữa uống cho tỉnh ngủ, lát em xuống liền.”",
       realRefuse: "“Ủa anh ơi... thôi để em gọi lên phòng 204 vậy.”"
     }
   },
@@ -648,55 +648,55 @@ const ENCOUNTERS = [
     id: "dinam_fake", isFake: true, channel: "CH-4", timeEn: "02:14 AM", timeVi: "02:14 sáng",
     peep: "img/peep_dinam.png", cctv: "img/cctv_ch4_fake.png",
     en: {
-      dlg: "“Guard, it's Auntie Nam from 102. I just passed the stairwell and saw the draft blew out the incense. Let me borrow your lighter so I can relight it.”",
-      ret: "“Are you still up in there? I only need the lighter for a minute.”"
+      dlg: "“Excuse me, it's Auntie Nam. I just walked past the stairs and saw all the incense went out. Do you have a lighter I could borrow for a second?”",
+      ret: "“Hey, did you fall asleep in there? I only need the lighter for a minute.”"
     },
     vi: {
-      dlg: "“Chú ơi, dì Năm dưới 102 nè. Nãy đi ngang dưới cầu thang thấy gió thổi tắt mất bát nhang rồi, chú cho dì mượn hộp quẹt ra thắp lại kẻo lạnh lẽo.”",
-      ret: "“Chú bảo vệ còn thức không đó? Cho dì mượn hộp quẹt chút xíu thôi.”"
+      dlg: "“Chú ơi, dì Năm nè. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt không, cho dì mượn chút.”",
+      ret: "“Chú ơi, ngủ rồi hả? Dì mượn hộp quẹt chút xíu thôi mà.”"
     }
   },
   {
     id: "dinam_real", isFake: false, channel: "CH-4", timeEn: "02:14 AM", timeVi: "02:14 sáng",
     peep: "img/peep_dinam.png", cctv: "img/cctv_ch4_real.png",
     en: {
-      dlg: "“Guard, it's Auntie Nam from 102. I just passed the stairwell and saw the draft blew out the incense. Let me borrow your lighter so I can relight it.”",
-      ret: "“Are you still up in there? I only need the lighter for a minute.”",
-      realOpen: "“Thank you. I'll bring the lighter right back once it's lit.”",
-      realRefuse: "“I guess you're asleep. I'll mention it to management in the morning.”"
+      dlg: "“Excuse me, it's Auntie Nam. I just walked past the stairs and saw all the incense went out. Do you have a lighter I could borrow for a second?”",
+      ret: "“Hey, did you fall asleep in there? I only need the lighter for a minute.”",
+      realOpen: "“Thank you. I'll bring the lighter right back once the incense is lit.”",
+      realRefuse: "“Looks like you fell asleep... I'll mention it to management in the morning.”"
     },
     vi: {
-      dlg: "“Chú ơi, dì Năm dưới 102 nè. Nãy đi ngang dưới cầu thang thấy gió thổi tắt mất bát nhang rồi, chú cho dì mượn hộp quẹt ra thắp lại kẻo lạnh lẽo.”",
-      ret: "“Chú bảo vệ còn thức không đó? Cho dì mượn hộp quẹt chút xíu thôi.”",
-      realOpen: "“Cảm ơn chú nghen. Dì châm xong rồi trả hộp quẹt lại liền.”",
-      realRefuse: "“Thôi chắc chú ngủ rồi... để sáng mai dì nói ban quản lý.”"
+      dlg: "“Chú ơi, dì Năm nè. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt không, cho dì mượn chút.”",
+      ret: "“Chú ơi, ngủ rồi hả? Dì mượn hộp quẹt chút xíu thôi mà.”",
+      realOpen: "“Cảm ơn chú nghen. Dì thắp xong rồi trả hộp quẹt lại liền.”",
+      realRefuse: "“Thôi chắc chú ngủ rồi... để sáng mai dì nói lại với ban quản lý.”"
     }
   },
   {
     id: "chilan_fake", isFake: true, channel: "CH-3", timeEn: "03:08 AM", timeVi: "03:08 sáng",
     peep: "img/peep_chilan.png", cctv: "img/cctv_ch3_fake.png",
     en: {
-      dlg: "“Hey, it's Lan from 404. The light on the third-floor laundry deck kept flickering and just went out—I can't see to grab my clothes. Do you have a spare bulb?”",
-      ret: "“Hello? Anyone at the desk? It's completely dark out here.”"
+      dlg: "“Hey, the light on the third-floor laundry deck is out again. I went up to grab my clothes and couldn't see a thing. Do you have a spare bulb?”",
+      ret: "“Hello? Is anyone in there?”"
     },
     vi: {
-      dlg: "“Em ơi, chị Lan phòng 404 đây. Đèn ngoài sân phơi lầu 3 nãy giờ cứ chớp rồi tắt luôn, chị không thấy đường gom đồ. Trong phòng trực có bóng dự phòng không cho chị xin một cái.”",
-      ret: "“Em ơi, có trong đó không? Ngoài hành lang tối quá.”"
+      dlg: "“Em ơi, cái đèn ngoài sân phơi lầu 3 hư nữa rồi. Chị lên lấy đồ mà tối thui, chẳng thấy đường đâu hết. Em có bóng đèn dư không?”",
+      ret: "“Em ơi? Có trong đó không em?”"
     }
   },
   {
     id: "chilan_real", isFake: false, channel: "CH-3", timeEn: "03:08 AM", timeVi: "03:08 sáng",
     peep: "img/peep_chilan.png", cctv: "img/cctv_ch3_real.png",
     en: {
-      dlg: "“Hey, it's Lan from 404. The light on the third-floor laundry deck kept flickering and just went out—I can't see to grab my clothes. Do you have a spare bulb?”",
-      ret: "“Hello? Anyone at the desk? It's completely dark out here.”",
-      realOpen: "“Thanks so much. It's pitch black out there.”",
-      realRefuse: "“Nobody's at the desk? I'm reporting this tomorrow.”"
+      dlg: "“Hey, the light on the third-floor laundry deck is out again. I went up to grab my clothes and couldn't see a thing. Do you have a spare bulb?”",
+      ret: "“Hello? Is anyone in there?”",
+      realOpen: "“Thanks so much. It's pitch black out there, I could barely find my way.”",
+      realRefuse: "“Nobody's at the desk? I'm bringing this up with management tomorrow.”"
     },
     vi: {
-      dlg: "“Em ơi, chị Lan phòng 404 đây. Đèn ngoài sân phơi lầu 3 nãy giờ cứ chớp rồi tắt luôn, chị không thấy đường gom đồ. Trong phòng trực có bóng dự phòng không cho chị xin một cái.”",
-      ret: "“Em ơi, có trong đó không? Ngoài hành lang tối quá.”",
-      realOpen: "“Cảm ơn em nhiều nha. Ngoài sân phơi tối quá chị chẳng thấy đường.”",
+      dlg: "“Em ơi, cái đèn ngoài sân phơi lầu 3 hư nữa rồi. Chị lên lấy đồ mà tối thui, chẳng thấy đường đâu hết. Em có bóng đèn dư không?”",
+      ret: "“Em ơi? Có trong đó không em?”",
+      realOpen: "“Cảm ơn em nhiều nha. Ngoài đó tối thui, chị chẳng thấy đường luôn.”",
       realRefuse: "“Không có ai trực hả trời... mai chị phải báo lại quản lý mới được.”"
     }
   }
@@ -1051,23 +1051,23 @@ const DATA = {
     gTitle: "DON'T UNBOLT",
     gSubEn: "",
     gTag: "A PS1-style psychological horror game set in Saigon, Vietnam, in 1998.",
-    gHook: "One night shift. Six hours. 150,000 VND.",
+    gHook: "Six hours on night watch for 150,000 VND.",
     dlTitle: "Play for free",
     dlSub: "Windows 64-bit · 43.3 MB · Playtest v5.0",
     dlBtn: "Download free",
-    s1Title: "It's just a night shift.",
+    s1Title: "It sounded like easy money...",
     story: [
-      "I took a job as a night guard at an old apartment building. The work was simple enough—watch the cameras and let residents in if they came home late. Six hours from midnight to six in the morning paid 150,000 VND.",
-      "When I started, someone mentioned the basement had flooded the year before, and management had poured concrete over the stairs. I was new there, so I didn't ask questions.",
-      "Everything was fine until a little past one. The desk phone lost its line, and the security monitors started breaking up with static.",
-      "While I was trying to figure out what was wrong, someone knocked on the door."
+      "Back then, a friend hooked me up with a night guard shift at Twilight Apartments. There wasn't much to it. Mostly just sitting by the security monitors and letting residents in whenever someone came home late. From midnight to six in the morning paid 150,000 VND, so I took it on the spot.",
+      "I'd heard the basement flooded the year before, and management poured concrete right over the stairs afterward. I was curious, sure, but it was my first night and I didn't feel like prying.",
+      "Everything was quiet until a little past one in the morning. Out of nowhere, the camera feeds started breaking up with static, and the desk phone couldn't get a line out to anyone.",
+      "While I was still trying to figure out what was going on, someone knocked on the iron door."
     ],
-    storyTurn: "I recognized the voice.",
+    storyTurn: "... Wait. I think I know that voice.",
     storyNote: "",
-    s2Title: "Someone is knocking.",
+    s2Title: "Someone's knocking...",
     door: {
       time: "01:29 AM",
-      btnPeep: "Look through the peephole.",
+      btnPeep: "Look through peephole",
       peepDialogue: "",
       peepReturn: "",
       btnCam: "Check camera",
@@ -1075,38 +1075,38 @@ const DATA = {
       btnRefuse: "Don't open",
       btnBackPeep: "Look through peephole again",
       scareLine: "Think you can make it to 6 AM?",
-      quietLine: "The shift isn't over yet.",
+      quietLine: "It's quiet outside now.",
       btnDownload: "Download Game",
       btnReset: "Try Again",
       doorAlt: "Iron door inside the guard booth",
       peepAlt: "A visitor seen through the peephole",
       cctvAlt: "Security camera"
     },
-    s3Title: "What you do on shift",
+    s3Title: "A night shift at Twilight Apartments",
     editorial: [
       {
         img: "img/shot1.png",
         kicker: "Before you unbolt",
-        title: "Be careful who you let in",
-        desc: "Whenever someone knocks, look through the peephole, check the security cameras, and compare what they say against the night rules. Not everyone at the door is a resident."
+        title: "Don't open for every knock",
+        desc: "The building manager told me to check the peephole and verify everyone on the four security cameras before touching the bolt. Honestly, I didn't get why they were so strict about it at first."
       },
       {
         img: "img/shot2.png",
-        kicker: "Make it to morning",
-        title: "Stay awake until 6 AM",
-        desc: "Keep yourself alert through the shift. Drink iced tea or have a cigarette when exhaustion sets in, and check your watch to see how much time is left."
+        kicker: "Until 6 AM",
+        title: "Try to stay awake",
+        desc: "Sitting alone in a quiet booth in the middle of the night makes it hard to keep your eyes open. Good thing there's iced tea and cigarettes on the desk. Every now and then, I'd glance at my watch just to see how much longer I had left."
       },
       {
         img: "img/hallway.png",
         kicker: "Outside the booth",
-        title: "What happened in 1997?",
-        desc: "When the power trips, you have to step out and reset the breaker. When the stairwell incense goes out, you have to relight it. Twelve pieces of evidence around the building point back to the 1997 flood."
+        title: "You can't stay inside all night",
+        desc: "Whenever the power trips, I have to step out and flip the breaker. Management also told me to relight the incense by the stairs if it goes out. Truth is, I hated going out into that hallway at that hour."
       },
       {
         img: "img/shot5_en.png",
-        kicker: "Your choices",
-        title: "Six different endings",
-        desc: "You can finish your shift, take your pay, and go home—or dig into what really happened last year. The game includes three difficulty settings and an endless night shift mode."
+        kicker: "Six endings",
+        title: "What happened last year",
+        desc: "Twelve pieces of evidence tied to the 1997 basement flood are still scattered around the building. You can piece together what happened back then, or just finish your shift, take your pay, and go home. Includes 6 endings, 3 difficulty settings, and an endless shift mode."
       }
     ],
     s4Title: "Game information",
@@ -1118,7 +1118,7 @@ const DATA = {
       ["Download size", "43.3 MB"],
       ["Version", "Playtest v5.0"],
       ["Modes", "6 endings · 3 difficulties · Endless night shift"],
-      ["Developer", "Bill Studio"]
+      ["Developer", "Bill The Dev Studio"]
     ],
     ctrlHeading: "Controls",
     ctrls: [
@@ -1129,7 +1129,7 @@ const DATA = {
       ["H", "Shift notes"],
       ["F11 / Esc", "Fullscreen / Menu"]
     ],
-    closeTitle: "Can you make it to 6 AM?",
+    closeTitle: "150,000 VND for one night. Interested?",
     closeSub: "Free Windows playtest in English and Vietnamese.",
     closeBtn: "Download Game",
     lbClose: "Close",
@@ -1151,63 +1151,63 @@ const DATA = {
     reopenBtn: "Xem lại tờ giấy của Tuấn",
     gTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
     gSubEn: "DON'T UNBOLT",
-    gTag: "Game kinh dị phong cách PS1, lấy bối cảnh một chung cư cũ tại Sài Gòn năm 1998.",
-    gHook: "150.000 đồng một đêm. Làm từ 12 giờ khuya đến 6 giờ sáng.",
+    gTag: "Game kinh dị tâm lý phong cách PS1, lấy bối cảnh Sài Gòn năm 1998.",
+    gHook: "Ngồi trực có 6 tiếng, được tận 150 nghìn.",
     dlTitle: "Chơi thử miễn phí",
     dlSub: "Windows 64-bit · 43.3 MB · Bản chơi thử v5.0",
     dlBtn: "Tải game miễn phí",
-    s1Title: "Chỉ một ca trực đêm thôi mà...",
+    s1Title: "Cứ tưởng là việc nhẹ lương cao...",
     story: [
-      "Hôm đó tôi nhận làm bảo vệ ca đêm ở một chung cư cũ. Công việc cũng đơn giản, chỉ cần ngồi trông camera, có ai về muộn thì mở cửa cho họ vào. Một ca từ 12 giờ khuya đến 6 giờ sáng được trả một trăm rưỡi.",
-      "Lúc nhận việc, tôi có nghe kể rằng tầng hầm của chung cư từng bị ngập vào năm ngoái. Sau vụ đó, ban quản lý cho đổ bê tông bịt luôn lối xuống. Tôi mới đến làm nên cũng không hỏi gì thêm.",
-      "Mọi chuyện vẫn bình thường cho đến hơn một giờ sáng. Điện thoại bàn không còn gọi được, mấy cái camera cũng bắt đầu nhiễu sóng.",
-      "Đang loay hoay không biết phải làm sao thì tôi nghe có người gõ cửa."
+      "Hồi đó, tôi được một thằng bạn giới thiệu cho công việc bảo vệ ca đêm ở chung cư Hoàng Hôn. Công việc cũng chẳng có gì nhiều, chủ yếu là ngồi coi camera, lâu lâu có ai về muộn thì mở cửa cho người ta vào. Trực từ 12 giờ khuya đến 6 giờ sáng mà được tận 150 nghìn, thế là tôi nhận lời luôn.",
+      "Tôi có nghe nói năm ngoái tầng hầm ở đây bị ngập, sau đó người ta đổ bê tông bít luôn lối xuống. Lúc ấy tôi cũng hơi tò mò, nhưng mới vào làm nên ngại hỏi.",
+      "Mọi chuyện vẫn bình thường cho đến khoảng hơn một giờ sáng. Mấy cái camera tự nhiên bắt đầu nhiễu, điện thoại bàn thì chẳng gọi được cho ai.",
+      "Tôi còn đang loay hoay không biết bị gì thì nghe có tiếng gõ cửa."
     ],
-    storyTurn: "Nghe giọng, tôi nhận ra đó là người quen.",
+    storyTurn: "... Hình như là giọng người quen.",
     storyNote: "",
-    s2Title: "Có người đang gõ cửa.",
+    s2Title: "Có tiếng gõ cửa...",
     door: {
       time: "01:29 sáng",
-      btnPeep: "Nhìn qua mắt cửa.",
+      btnPeep: "Nhìn qua mắt cửa",
       peepDialogue: "",
       peepReturn: "",
-      btnCam: "Kiểm tra camera",
+      btnCam: "Xem camera",
       btnOpen: "Mở cửa",
-      btnRefuse: "Không mở",
+      btnRefuse: "Không mở cửa",
       btnBackPeep: "Nhìn lại qua mắt cửa",
       scareLine: "Bạn có trụ được đến 6 giờ sáng không?",
-      quietLine: "Vẫn chưa hết ca trực.",
+      quietLine: "Ngoài cửa im lặng rồi.",
       btnDownload: "Tải game",
       btnReset: "Thử lại",
       doorAlt: "Cửa sắt nhìn từ phòng trực",
       peepAlt: "Người đứng ngoài nhìn qua mắt cửa",
       cctvAlt: "Camera an ninh"
     },
-    s3Title: "Bạn sẽ làm gì trong ca trực?",
+    s3Title: "Một ca trực ở chung cư Hoàng Hôn",
     editorial: [
       {
         img: "img/shot1.png",
-        kicker: "Kiểm tra trước khi mở",
-        title: "Cẩn thận trước khi mở cửa",
-        desc: "Mỗi khi có người gõ cửa, bạn cần nhìn qua mắt cửa, kiểm tra camera và đối chiếu với những quy định được giao trước ca trực. Không phải ai đứng ngoài cửa cũng là cư dân của chung cư."
+        kicker: "Trước khi mở chốt",
+        title: "Không phải cứ gõ cửa là mở",
+        desc: "Ông quản lý có dặn tôi là trước khi mở cửa cho ai thì phải nhìn qua mắt cửa, rồi kiểm tra lại bốn cái camera cho chắc. Tôi cũng chẳng hiểu sao ở đây lại kỹ đến vậy."
       },
       {
         img: "img/shot2.png",
-        kicker: "Giữ tỉnh táo",
-        title: "Cố gắng trụ đến sáng",
-        desc: "Bạn phải giữ cho mình tỉnh táo trong suốt ca trực. Nếu thấy buồn ngủ, bạn có thể uống trà đá hoặc hút một điếu thuốc. Đừng quên nhìn đồng hồ để biết còn bao lâu nữa mới hết ca."
+        kicker: "Tới 6 giờ sáng",
+        title: "Ráng thức tới sáng",
+        desc: "Ngồi một mình giữa đêm cũng dễ buồn ngủ. May mà trong phòng trực có sẵn trà đá với thuốc lá. Lâu lâu tôi lại nhìn đồng hồ xem còn bao lâu nữa mới được về."
       },
       {
         img: "img/hallway.png",
-        kicker: "Rời phòng trực",
-        title: "Chuyện gì đã xảy ra vào năm 1997?",
-        desc: "Khi mất điện, bạn sẽ phải ra ngoài kiểm tra cầu dao. Khi nhang dưới cầu thang tắt, bạn cũng phải ra thắp lại. Trong lúc đi quanh chung cư, bạn có thể tìm thấy 12 vật chứng liên quan đến vụ ngập tầng hầm năm 1997."
+        kicker: "Ngoài hành lang",
+        title: "Không phải lúc nào cũng được ngồi trong phòng",
+        desc: "Mất điện thì tôi phải ra ngoài bật lại cầu dao. Ông quản lý còn dặn là nếu nhang ngoài bàn thờ tắt thì phải thắp lại. Mà nói thật, tôi chẳng thích đi ra ngoài hành lang vào giờ này chút nào."
       },
       {
         img: "img/shot5.png",
-        kicker: "Lựa chọn của bạn",
-        title: "Sáu kết thúc khác nhau",
-        desc: "Bạn có thể làm hết ca rồi nhận tiền ra về, hoặc tìm hiểu xem chuyện gì đã xảy ra ở chung cư này vào năm ngoái. Game có 3 mức độ khó và chế độ trực đêm vô tận."
+        kicker: "Sáu kết thúc",
+        title: "Chuyện xảy ra năm ngoái",
+        desc: "Trong chung cư vẫn còn 12 vật chứng liên quan đến vụ ngập tầng hầm năm 1997. Bạn có thể tìm hiểu xem năm đó đã xảy ra chuyện gì, hoặc cứ làm hết ca rồi nhận tiền ra về. Game có 6 kết thúc, 3 mức độ khó và chế độ trực đêm vô tận."
       }
     ],
     s4Title: "Thông tin game",
@@ -1219,7 +1219,7 @@ const DATA = {
       ["Dung lượng tải", "43.3 MB"],
       ["Phiên bản", "Bản chơi thử v5.0"],
       ["Chế độ chơi", "6 kết thúc · 3 độ khó · Chế độ trực đêm vô tận"],
-      ["Nhà phát triển", "Bill Studio"]
+      ["Nhà phát triển", "Bill The Dev Studio"]
     ],
     ctrlHeading: "Điều khiển",
     ctrls: [
@@ -1230,7 +1230,7 @@ const DATA = {
       ["H", "Xem ghi chú ca trực"],
       ["F11 / Esc", "Toàn màn hình / Cài đặt"]
     ],
-    closeTitle: "Bạn có trụ được đến 6 giờ sáng không?",
+    closeTitle: "150 nghìn một đêm. Làm không?",
     closeSub: "Bản chơi thử miễn phí cho Windows, có tiếng Việt và tiếng Anh.",
     closeBtn: "Tải game",
     lbClose: "Đóng",
