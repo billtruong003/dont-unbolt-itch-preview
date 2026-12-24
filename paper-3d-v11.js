@@ -5,16 +5,16 @@ const flip=document.querySelector('#du-paper-flip');
 const hint=document.querySelector('#du-paper-hint');
 const copy={
 en:{
-  front:["Yo bro, you free tonight?","Got an easy night shift for ya.","Six hours of chillin', free drinks,","150k in your pocket. You down?"],
-  back:["Oh yeah, this gig's a lil' haunted.","Do your thing, but keep an eye","on those incense sticks, aight?","If they go out, your ass is in trouble!"],
+  front:["Hey, you free tonight?", "Cover the night shift for me.", "Six hours sitting on your butt,", "500k in your pocket. You in?"],
+  back:["Oh, and watch the incense", "out at the shrine, alright?", "If it burns out, you're in trouble.", "Anyone says 204, don't open."],
   frontBtn:"Flip the note",
   backBtn:"See the front",
   hint:"Drag to rotate",
   label:"Tuan’s note. Drag or use the arrow keys to rotate."
 },
 vi:{
-  front:["Ê cu tối nay rảnh ko?","Anh có kèo ngồi chơi xơi nước","ca đêm 6 tiếng 150k,","làm không em?"],
-  back:["À cái kèo này hơi tâm linh chút","Dặn trước là làm gì làm nhớ","ngó mấy cái nhang nha em.","Mấy cái nhang mà tắt là mày mệt đó!"],
+  front:["Ê cu, tối nay rảnh không?", "Trực giùm tao một đêm.", "Nửa đêm tới sáu giờ sáng,", "tao trả năm xị."],
+  back:["Nhang ngoài miếu", "đừng để tắt.", "Ai xưng 204", "thì đừng mở."],
   frontBtn:"Lật mặt sau",
   backBtn:"Xem mặt trước",
   hint:"Kéo để xoay giấy",

@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<title>DON'T UNBOLT — Bill The Dev Studio</title>
-<link rel="preload" as="image" href="img/mimic_jumpscare.png" />
+<title>DON'T UNBOLT · Bill The Dev Studio</title>
+<link rel="preload" as="image" href="img/hu.jpg" />
 <style>
   :root {
     --bg: #090808;
@@ -81,7 +81,7 @@
   }
   .entry-prompt::before {
     content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
-    background: linear-gradient(180deg, rgba(12, 13, 10, 0.45), rgba(8, 9, 8, 0.78)), url('./img/shot1.png') 54% 48%/cover no-repeat;
+    background: linear-gradient(180deg, rgba(12, 13, 10, 0.45), rgba(8, 9, 8, 0.78)), url('./img/nen.jpg') 54% 48%/cover no-repeat;
     filter: blur(2px) saturate(0.72); transform: scale(1.03);
   }
   .entry-prompt::after {
@@ -255,7 +255,7 @@
   /* Door encounter */
   .door-stage {
     --peephole-x: 50%;
-    --peephole-y: 51.3%;
+    --peephole-y: 38.6%;
     position: relative; width: 100%; aspect-ratio: 16 / 9;
     background: #000; overflow: hidden; border: 1px solid var(--hairline); border-radius: 2px;
   }
@@ -330,10 +330,7 @@
     background: var(--surface-2); border: 1px solid var(--hairline); border-radius: 2px;
   }
   .door-ui[inert] > * { visibility: hidden; }
-  .door-status {
-    font-family: "Courier New", monospace; font-size: 11.5px; letter-spacing: 1px;
-    color: var(--muted); margin-bottom: 6px;
-  }
+  .door-status { color: #d8cba6; font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
   .door-dialogue { font-size: 15px; color: var(--text); margin-bottom: 12px; }
   .door-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .act-btn {
@@ -368,6 +365,7 @@
   .gallery-strip {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px;
   }
+  .gallery-strip .shot-card:first-child { grid-column: 1 / -1; }
   .shot-card {
     border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; cursor: pointer;
     background: #000; min-width: 0;
@@ -473,15 +471,15 @@
 
 <!-- 3D Paper Note Opening Screen -->
 <div class="entry-prompt" id="entryPrompt" role="dialog" aria-modal="true" aria-labelledby="eTitle">
-  <div class="entry-meta" id="eRec">SAIGON — 1998</div>
+  <div class="entry-meta" id="eRec">BLOCK C · THE LAST SHIFT</div>
   <div class="entry-title" id="eTitle">DON'T UNBOLT</div>
   <div class="paper-kit" id="du-paper-kit" data-paper-state="loading">
     <div class="paper-view" id="du-paper-view" role="group" tabindex="-1">
       <div class="paper-static" id="du-paper-fallback">
-        <span>Yo bro, you free tonight?</span>
-        <span>Got an easy night shift for ya.</span>
-        <span>Six hours of chillin', free drinks,</span>
-        <span>150k in your pocket. You down?</span>
+        <span>Hey, you free tonight?</span>
+        <span>Cover the night shift for me.</span>
+        <span>Six hours sitting on your butt,</span>
+        <span>500k in your pocket. You in?</span>
         <span class="paper-sign">- Tuan</span>
       </div>
     </div>
@@ -518,7 +516,7 @@
 
     <!-- Hero -->
     <div class="hero-banner">
-      <img id="heroImg" src="img/cover_en.png" alt="Don't Unbolt" />
+      <img id="heroImg" src="img/en/bia.jpg" alt="Don't Unbolt" />
       <div class="hero-grad"></div>
     </div>
 
@@ -549,10 +547,10 @@
       <h2 class="sec-title" id="s2Title"></h2>
 
       <div class="door-stage" id="doorStage" tabindex="-1">
-        <img id="imgDoor" class="door-layer" src="img/door_inside.png" alt="Guard booth iron door" />
-        <img id="imgPeep" class="door-layer" src="img/peep_hau.png" alt="View through the peephole" aria-hidden="true" />
-        <img id="imgCctv" class="door-layer" src="img/cctv_ch1_fake.png" alt="Security camera" aria-hidden="true" />
-        <img id="imgMimic" class="door-layer" src="img/mimic_jumpscare.png" alt="" />
+        <img id="imgDoor" class="door-layer" src="img/en/cua.jpg" alt="Guard booth iron door" />
+        <img id="imgPeep" class="door-layer" src="img/en/peep_loi.jpg" alt="View through the peephole" aria-hidden="true" />
+        <img id="imgCctv" class="door-layer" src="img/en/cam1_co.jpg" alt="Security camera" aria-hidden="true" />
+        <img id="imgMimic" class="door-layer" src="img/hu.jpg" alt="" />
         <div class="door-blackout" aria-hidden="true"></div>
         <button type="button" class="peep-target" id="peepTarget" onclick="lookThroughPeephole()" aria-label="Look through the peephole.">
           <svg width="18" height="24" viewBox="0 0 9 12" shape-rendering="crispEdges" aria-hidden="true">
@@ -568,8 +566,9 @@
         <div class="door-actions" id="doorActions">
           <button type="button" class="act-btn" id="btnPeep" onclick="lookThroughPeephole()"></button>
           <button type="button" class="act-btn" id="btnBackPeep" onclick="backToPeephole()" hidden></button>
-          <button type="button" class="act-btn" id="btnOpen" onclick="chooseOpenDoor()" hidden></button>
+          <button type="button" class="act-btn" id="btnAsk" onclick="askRoom()" hidden></button>
           <button type="button" class="act-btn" id="btnCam" onclick="checkCamera()" hidden></button>
+          <button type="button" class="act-btn" id="btnOpen" onclick="chooseOpenDoor()" hidden></button>
           <button type="button" class="act-btn" id="btnRefuse" onclick="chooseDontOpen()" hidden></button>
           <button type="button" class="act-btn" id="btnDownload" onclick="triggerDownload()" hidden></button>
           <button type="button" class="act-btn" id="btnReset" onclick="resetDoorScene()" hidden></button>
@@ -622,7 +621,7 @@
 <dialog class="download-notice" id="downloadNotice" aria-labelledby="noticeTitle" aria-describedby="noticeBody noticeFile">
   <h2 id="noticeTitle"></h2>
   <p id="noticeBody"></p>
-  <p id="noticeFile">DontUnbolt_v5.0_Win64_Playtest.zip · 43.3 MB</p>
+  <p id="noticeFile"></p>
   <form method="dialog"><button class="act-btn" id="noticeClose" autofocus></button></form>
 </dialog>
 
@@ -637,7 +636,7 @@ let lang = "en";
 let lightsOn = true;
 let muted = getSessionValue("dont-unbolt-muted") === "true";
 let doorState = "idle";
-let checkedCamera = false;
+let asked = false;
 let hasKnocked = false;
 let doorInView = false;
 let openingView = "";
@@ -645,95 +644,219 @@ let audioActivated = false;
 
 const ENCOUNTERS = [
   {
-    id: "hau_fake", isFake: true, channel: "CH-1", timeEn: "01:29 AM", timeVi: "01:29 sáng",
-    peep: "img/peep_hau.png", cctv: "img/cctv_ch1_fake.png",
-    en: {
-      dlg: "“Hey, it's Hau. I've got porridge for room 204. Mind if I leave my bike out by the garage gate? I'll be right back down.”",
-      ret: "“Hey? Could you open up? I still have a few more stops to make.”"
+    "id": "loi_real",
+    "isFake": false,
+    "channel": 1,
+    "peep": "peep_loi.jpg",
+    "cctv": "cam1_co.jpg",
+    "vi": {
+      "book": "Danh bạ: 309 · Chú Lợi · Bảo vệ kho · Camera 1, xe xanh dương",
+      "dlg": "“Cháu, chú Lợi nè. Đừng mở liền, hỏi đi đã. Hỏi chưa? Rồi, có cục cầu chì cho cháu, giờ mở được.”",
+      "ask": "“309, lầu ba. Tốt, phải hỏi vậy đó. Xe chú ngoài cổng nhà xe, chiếc xanh, khóa thêm sợi xích.”",
+      "realOpen": "“Cầu chì chú để trên bàn. Cháu gài chốt lại đi, đừng có đứng nói chuyện. Gài chưa? Gài đi.”",
+      "refuse": "“Khá! Không quen là không mở. Mà chú quen cháu mà, mở đi. Không hả? Khá thiệt.”",
+      "why": "Đúng chú Lợi 309."
     },
-    vi: {
-      dlg: "“Anh ơi, em Hậu nè. Em có phần cháo giao lên phòng 204. Anh cho em gửi xe ngoài cổng chút nha, em lên giao rồi xuống liền.”",
-      ret: "“Anh ơi? Mở giùm em cái, em còn mấy chỗ phải giao nữa.”"
+    "en": {
+      "book": "Directory: 309 · Uncle Loi · Depot guard · Camera 1, blue bike",
+      "dlg": "“Kid, it's Uncle Loi. Don't open yet, ask me first. Asked? Good. I've got a spare fuse for you. Now you can open.”",
+      "ask": "“309, third floor. That's it, always ask. My bike's at the garage gate, the blue one, chained up twice.”",
+      "realOpen": "“Fuse is on the desk. Now bolt it behind me, don't stand around talking. Bolted? Go on, bolt it.”",
+      "refuse": "“Good! You don't know them, you don't open. But you know me, so open up. No? Good for you, kid.”",
+      "why": "Right room, and the blue bike was at the gate. That was a real person."
     }
   },
   {
-    id: "hau_real", isFake: false, channel: "CH-1", timeEn: "01:29 AM", timeVi: "01:29 sáng",
-    peep: "img/peep_hau.png", cctv: "img/cctv_ch1_real.png",
-    en: {
-      dlg: "“Hey, it's Hau. I've got porridge for room 204. Mind if I leave my bike out by the garage gate? I'll be right back down.”",
-      ret: "“Hey? Could you open up? I still have a few more stops to make.”",
-      realOpen: "“Thanks a lot. I brought you an iced coffee so you can stay awake. I'll be right back down.”",
-      realRefuse: "“Hello? Guess I'll have to call room 204 from outside.”"
+    "id": "loi_room",
+    "isFake": true,
+    "channel": 1,
+    "peep": "peep_loi.jpg",
+    "cctv": "cam1_co.jpg",
+    "vi": {
+      "book": "Danh bạ: 309 · Chú Lợi · Bảo vệ kho · Camera 1, xe xanh dương",
+      "dlg": "“Cháu, chú Lợi nè. Đừng mở liền, hỏi đi đã. Hỏi chưa? Rồi, có cục cầu chì cho cháu, giờ mở được.”",
+      "ask": "“310. Gác đêm mà không có bình trà là dở rồi đó cháu. Xe chú ngoài nhà xe, chiếc xanh sát cổng.”",
+      "realOpen": "“Cầu chì chú để trên bàn. Cháu gài chốt lại đi, đừng có đứng nói chuyện. Gài chưa? Gài đi.”",
+      "refuse": "“Tuấn giao ca cho cháu rồi, vậy dưới hầm ai trực thay chú?”",
+      "why": "Danh bạ ghi 309, không phải 310."
     },
-    vi: {
-      dlg: "“Anh ơi, em Hậu nè. Em có phần cháo giao lên phòng 204. Anh cho em gửi xe ngoài cổng chút nha, em lên giao rồi xuống liền.”",
-      ret: "“Anh ơi? Mở giùm em cái, em còn mấy chỗ phải giao nữa.”",
-      realOpen: "“Dạ, cảm ơn anh. À, em có đem cho anh ly cà phê sữa nè, uống cho tỉnh ngủ.”",
-      realRefuse: "“Ủa... anh có trong đó không vậy? Thôi để em gọi khách xuống lấy.”"
+    "en": {
+      "book": "Directory: 309 · Uncle Loi · Depot guard · Camera 1, blue bike",
+      "dlg": "“Kid, it's Uncle Loi. Don't open yet, ask me first. Asked? Good. I've got a spare fuse for you. Now you can open.”",
+      "ask": "“310. No pot of tea on a night watch? That's no way to work, kid. My bike's by the garage, the blue one at the gate.”",
+      "realOpen": "“Fuse is on the desk. Now bolt it behind me, don't stand around talking. Bolted? Go on, bolt it.”",
+      "refuse": "“So Tuan gave you his shift. Then who's covering mine, down in the basement?”",
+      "why": "The directory says 309. It said 310."
     }
   },
   {
-    id: "dinam_fake", isFake: true, channel: "CH-4", timeEn: "02:14 AM", timeVi: "02:14 sáng",
-    peep: "img/peep_dinam.png", cctv: "img/cctv_ch4_fake.png",
-    en: {
-      dlg: "“Excuse me, it's Auntie Nam. I just walked past the stairs and saw all the incense went out. Do you have a lighter I could borrow for a second?”",
-      ret: "“Hey, did you fall asleep in there? I only need the lighter for a minute.”"
+    "id": "loi_item",
+    "isFake": true,
+    "channel": 1,
+    "peep": "peep_loi.jpg",
+    "cctv": "cam1_trong.jpg",
+    "vi": {
+      "book": "Danh bạ: 309 · Chú Lợi · Bảo vệ kho · Camera 1, xe xanh dương",
+      "dlg": "“Cháu, chú Lợi nè. Đừng mở liền, hỏi đi đã. Hỏi chưa? Rồi, có cục cầu chì cho cháu, giờ mở được.”",
+      "ask": "“309, lầu ba. Tốt, phải hỏi vậy đó. Xe chú ngoài cổng nhà xe, chiếc xanh, khóa thêm sợi xích.”",
+      "realOpen": "“Cầu chì chú để trên bàn. Cháu gài chốt lại đi, đừng có đứng nói chuyện. Gài chưa? Gài đi.”",
+      "refuse": "“Tuấn giao ca cho cháu rồi, vậy dưới hầm ai trực thay chú?”",
+      "why": "Camera 1 không có chiếc xe nào."
     },
-    vi: {
-      dlg: "“Chú ơi, dì Năm đây. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt cho dì mượn chút không?”",
-      ret: "“Chú ngủ rồi hả? Dì mượn có chút xíu à.”"
+    "en": {
+      "book": "Directory: 309 · Uncle Loi · Depot guard · Camera 1, blue bike",
+      "dlg": "“Kid, it's Uncle Loi. Don't open yet, ask me first. Asked? Good. I've got a spare fuse for you. Now you can open.”",
+      "ask": "“309, third floor. That's it, always ask. My bike's at the garage gate, the blue one, chained up twice.”",
+      "realOpen": "“Fuse is on the desk. Now bolt it behind me, don't stand around talking. Bolted? Go on, bolt it.”",
+      "refuse": "“So Tuan gave you his shift. Then who's covering mine, down in the basement?”",
+      "why": "Camera 1 was empty. There was no bike."
     }
   },
   {
-    id: "dinam_real", isFake: false, channel: "CH-4", timeEn: "02:14 AM", timeVi: "02:14 sáng",
-    peep: "img/peep_dinam.png", cctv: "img/cctv_ch4_real.png",
-    en: {
-      dlg: "“Excuse me, it's Auntie Nam. I just walked past the stairs and saw all the incense went out. Do you have a lighter I could borrow for a second?”",
-      ret: "“Hey, did you fall asleep in there? I only need the lighter for a minute.”",
-      realOpen: "“Thank you. I'll bring the lighter right back once the incense is lit.”",
-      realRefuse: "“Looks like you fell asleep... I'll mention it to management in the morning.”"
+    "id": "mai_real",
+    "isFake": false,
+    "channel": 3,
+    "peep": "peep_mai.jpg",
+    "cctv": "cam3_co.jpg",
+    "vi": {
+      "book": "Danh bạ: 212 · Chị Mai · Mẹ có con nhỏ · Camera 3, giàn phơi",
+      "dlg": "“Em ơi, chị Mai nè, nhỏ nhỏ thôi. Thằng nhỏ mới ngủ. Chị có ly cà phê cho em, cho chị lên sân phơi rút mớ tã cái.”",
+      "ask": "“212, lầu hai. Nhỏ nhỏ thôi em, giọng em vang quá. Trên sân phơi, đồ em bé đầy cái sào sắt.”",
+      "realOpen": "“Cà phê chị để trên bàn đó. Chị pha cho chị mà thôi, em uống đi, chị phải ngủ khi nó ngủ.”",
+      "refuse": "“Rồi mai nó mặc gì? Mặc áo của em nha?”",
+      "why": "Đúng chị Mai 212."
     },
-    vi: {
-      dlg: "“Chú ơi, dì Năm đây. Nãy dì đi ngang cầu thang thấy nhang tắt hết trơn rồi. Chú có hộp quẹt cho dì mượn chút không?”",
-      ret: "“Chú ngủ rồi hả? Dì mượn có chút xíu à.”",
-      realOpen: "“Ờ, cảm ơn chú nghen. Để dì thắp xong rồi đem trả.”",
-      realRefuse: "“Thôi, chắc ngủ mất tiêu rồi. Để sáng dì nói lại với ông quản lý.”"
+    "en": {
+      "book": "Directory: 212 · Mai · Young mother · Camera 3, laundry rack",
+      "dlg": "“Hey, it's Mai. Keep it down, the baby just fell asleep. I made you a coffee. Let me get the diapers off the drying yard.”",
+      "ask": "“212, second floor. Quieter, your voice carries. His clothes are up in the drying yard, all over the iron rack.”",
+      "realOpen": "“Coffee's on the desk. I made it for myself, but you have it. I sleep when he sleeps.”",
+      "refuse": "“So what's he wearing tomorrow? Your shirt?”",
+      "why": "Right room, and the laundry was on camera 3. That was a real person."
     }
   },
   {
-    id: "chilan_fake", isFake: true, channel: "CH-3", timeEn: "03:08 AM", timeVi: "03:08 sáng",
-    peep: "img/peep_chilan.png", cctv: "img/cctv_ch3_fake.png",
-    en: {
-      dlg: "“Hey, the light on the third-floor laundry deck is out again. I went up to grab my clothes and couldn't see a thing. Do you have a spare bulb?”",
-      ret: "“Hello? Is anyone in there?”"
+    "id": "mai_room",
+    "isFake": true,
+    "channel": 3,
+    "peep": "peep_mai.jpg",
+    "cctv": "cam3_co.jpg",
+    "vi": {
+      "book": "Danh bạ: 212 · Chị Mai · Mẹ có con nhỏ · Camera 3, giàn phơi",
+      "dlg": "“Em ơi, chị Mai nè, nhỏ nhỏ thôi. Thằng nhỏ mới ngủ. Chị có ly cà phê cho em, cho chị lên sân phơi rút mớ tã cái.”",
+      "ask": "“211. Khoan, hình như nó khóc. Không, mèo kêu. Chị gom áo con chị trên sân phơi.”",
+      "realOpen": "“Cà phê chị để trên bàn đó. Chị pha cho chị mà thôi, em uống đi, chị phải ngủ khi nó ngủ.”",
+      "refuse": "“Em nghe con nít khóc hả? Con chị ngủ rồi. Cái tiếng đó bên 204.”",
+      "why": "Danh bạ ghi 212, không phải 211."
     },
-    vi: {
-      dlg: "“Em ơi, cái đèn trên sân phơi lầu ba lại hư rồi. Chị lên lấy đồ mà tối thui, mò muốn té luôn. Trong phòng em còn bóng đèn nào không?”",
-      ret: "“Em ơi? Có ai trực không vậy?”"
+    "en": {
+      "book": "Directory: 212 · Mai · Young mother · Camera 3, laundry rack",
+      "dlg": "“Hey, it's Mai. Keep it down, the baby just fell asleep. I made you a coffee. Let me get the diapers off the drying yard.”",
+      "ask": "“211. Wait, is he crying? No, just a cat. I'm picking up my baby's clothes from the drying yard.”",
+      "realOpen": "“Coffee's on the desk. I made it for myself, but you have it. I sleep when he sleeps.”",
+      "refuse": "“You hear a baby crying? Mine's asleep. That one's coming from 204.”",
+      "why": "The directory says 212. It said 211."
     }
   },
   {
-    id: "chilan_real", isFake: false, channel: "CH-3", timeEn: "03:08 AM", timeVi: "03:08 sáng",
-    peep: "img/peep_chilan.png", cctv: "img/cctv_ch3_real.png",
-    en: {
-      dlg: "“Hey, the light on the third-floor laundry deck is out again. I went up to grab my clothes and couldn't see a thing. Do you have a spare bulb?”",
-      ret: "“Hello? Is anyone in there?”",
-      realOpen: "“Thanks so much. It's pitch black out there, I could barely find my way.”",
-      realRefuse: "“Nobody's at the desk? I'm bringing this up with management tomorrow.”"
+    "id": "mai_item",
+    "isFake": true,
+    "channel": 3,
+    "peep": "peep_mai.jpg",
+    "cctv": "cam3_trong.jpg",
+    "vi": {
+      "book": "Danh bạ: 212 · Chị Mai · Mẹ có con nhỏ · Camera 3, giàn phơi",
+      "dlg": "“Em ơi, chị Mai nè, nhỏ nhỏ thôi. Thằng nhỏ mới ngủ. Chị có ly cà phê cho em, cho chị lên sân phơi rút mớ tã cái.”",
+      "ask": "“212, lầu hai. Nhỏ nhỏ thôi em, giọng em vang quá. Trên sân phơi, đồ em bé đầy cái sào sắt.”",
+      "realOpen": "“Cà phê chị để trên bàn đó. Chị pha cho chị mà thôi, em uống đi, chị phải ngủ khi nó ngủ.”",
+      "refuse": "“Em nghe con nít khóc hả? Con chị ngủ rồi. Cái tiếng đó bên 204.”",
+      "why": "Camera 3 không có đồ em bé nào."
     },
-    vi: {
-      dlg: "“Em ơi, cái đèn trên sân phơi lầu ba lại hư rồi. Chị lên lấy đồ mà tối thui, mò muốn té luôn. Trong phòng em còn bóng đèn nào không?”",
-      ret: "“Em ơi? Có ai trực không vậy?”",
-      realOpen: "“May quá, cảm ơn em nha. Bữa giờ cái đèn đó cứ hư hoài à.”",
-      realRefuse: "“Trời đất, giờ này mà không có ai trực hết trơn vậy? Mai chị phải nói lại mới được.”"
+    "en": {
+      "book": "Directory: 212 · Mai · Young mother · Camera 3, laundry rack",
+      "dlg": "“Hey, it's Mai. Keep it down, the baby just fell asleep. I made you a coffee. Let me get the diapers off the drying yard.”",
+      "ask": "“212, second floor. Quieter, your voice carries. His clothes are up in the drying yard, all over the iron rack.”",
+      "realOpen": "“Coffee's on the desk. I made it for myself, but you have it. I sleep when he sleeps.”",
+      "refuse": "“You hear a baby crying? Mine's asleep. That one's coming from 204.”",
+      "why": "There was no laundry rack on camera 3."
+    }
+  },
+  {
+    "id": "tu_real",
+    "isFake": false,
+    "channel": 4,
+    "peep": "peep_tu.jpg",
+    "cctv": "cam4_co.jpg",
+    "vi": {
+      "book": "Danh bạ: 202 · Bà Tư · Bà cụ hưu trí · Camera 4, đĩa quýt trên miếu",
+      "dlg": "“Con ơi, bà Tư nè. Bà cúng ngoài miếu còn dư bó nhang. Con ăn gì chưa? Mở cửa bà coi mặt cái.”",
+      "ask": "“202, lầu hai. Con nói lớn lên chút. Bà ngồi ngoài miếu cầu thang, bày đĩa quýt đỏ, cúng xong con lấy ăn nghen.”",
+      "realOpen": "“Bà để nhang trên bàn nghen con. Ráng tới sáng, đừng có nhịn đói đó.”",
+      "refuse": "“Thôi con trực đi. Bà ngồi đây chút, lên phòng có mình bà à.”",
+      "why": "Đúng bà Tư 202."
+    },
+    "en": {
+      "book": "Directory: 202 · Mrs. Tu · Retired · Camera 4, tangerines on the shrine",
+      "dlg": "“Dear, it's Mrs. Tu. I had some incense left over from the shrine. Have you eaten? Open up, let me look at you.”",
+      "ask": "“202, second floor. Speak up, dear. I was at the stair shrine, I left a plate of tangerines. Have some when the incense is done.”",
+      "realOpen": "“I'll leave the incense on the desk. Hang on till morning, dear, and eat something.”",
+      "refuse": "“All right, you do your job. I'll sit here a while. There's nobody upstairs but me.”",
+      "why": "Right room, and the tangerines were on the shrine. That was a real person."
+    }
+  },
+  {
+    "id": "tu_room",
+    "isFake": true,
+    "channel": 4,
+    "peep": "peep_tu.jpg",
+    "cctv": "cam4_co.jpg",
+    "vi": {
+      "book": "Danh bạ: 202 · Bà Tư · Bà cụ hưu trí · Camera 4, đĩa quýt trên miếu",
+      "dlg": "“Con ơi, bà Tư nè. Bà cúng ngoài miếu còn dư bó nhang. Con ăn gì chưa? Mở cửa bà coi mặt cái.”",
+      "ask": "“201. Bà đứng nãy giờ lạnh chân lắm, con thương bà thì mở đi. Bà mới xếp đĩa quýt ngoài miếu.”",
+      "realOpen": "“Bà để nhang trên bàn nghen con. Ráng tới sáng, đừng có nhịn đói đó.”",
+      "refuse": "“Con đóng lại đi cho đỡ lạnh. Hồi đó người ta cũng biểu bà chờ ở đây.”",
+      "why": "Danh bạ ghi 202, không phải 201."
+    },
+    "en": {
+      "book": "Directory: 202 · Mrs. Tu · Retired · Camera 4, tangerines on the shrine",
+      "dlg": "“Dear, it's Mrs. Tu. I had some incense left over from the shrine. Have you eaten? Open up, let me look at you.”",
+      "ask": "“201. My feet are freezing, dear, have a heart and open up. I just set the tangerines out at the shrine.”",
+      "realOpen": "“I'll leave the incense on the desk. Hang on till morning, dear, and eat something.”",
+      "refuse": "“Keep it shut, dear, it's cold. They told me to wait here back then, too.”",
+      "why": "The directory says 202. It said 201."
+    }
+  },
+  {
+    "id": "tu_item",
+    "isFake": true,
+    "channel": 4,
+    "peep": "peep_tu.jpg",
+    "cctv": "cam4_trong.jpg",
+    "vi": {
+      "book": "Danh bạ: 202 · Bà Tư · Bà cụ hưu trí · Camera 4, đĩa quýt trên miếu",
+      "dlg": "“Con ơi, bà Tư nè. Bà cúng ngoài miếu còn dư bó nhang. Con ăn gì chưa? Mở cửa bà coi mặt cái.”",
+      "ask": "“202, lầu hai. Con nói lớn lên chút. Bà ngồi ngoài miếu cầu thang, bày đĩa quýt đỏ, cúng xong con lấy ăn nghen.”",
+      "realOpen": "“Bà để nhang trên bàn nghen con. Ráng tới sáng, đừng có nhịn đói đó.”",
+      "refuse": "“Con đóng lại đi cho đỡ lạnh. Hồi đó người ta cũng biểu bà chờ ở đây.”",
+      "why": "Camera 4 không có đĩa quýt nào."
+    },
+    "en": {
+      "book": "Directory: 202 · Mrs. Tu · Retired · Camera 4, tangerines on the shrine",
+      "dlg": "“Dear, it's Mrs. Tu. I had some incense left over from the shrine. Have you eaten? Open up, let me look at you.”",
+      "ask": "“202, second floor. Speak up, dear. I was at the stair shrine, I left a plate of tangerines. Have some when the incense is done.”",
+      "realOpen": "“I'll leave the incense on the desk. Hang on till morning, dear, and eat something.”",
+      "refuse": "“Keep it shut, dear, it's cold. They told me to wait here back then, too.”",
+      "why": "There were no tangerines on the shrine."
     }
   }
 ];
 let currentEncounter = ENCOUNTERS[Math.floor(Math.random() * ENCOUNTERS.length)];
 
 function applyEncounterAssets() {
-  document.getElementById("imgPeep").src = currentEncounter.peep;
-  document.getElementById("imgCctv").src = currentEncounter.cctv;
+  document.getElementById("imgDoor").src = `img/${lang}/cua.jpg`;
+  document.getElementById("imgPeep").src = `img/${lang}/${currentEncounter.peep}`;
+  document.getElementById("imgCctv").src = `img/${lang}/${currentEncounter.cctv}`;
 }
 
 function pickNextEncounter() {
@@ -941,9 +1064,15 @@ function lookThroughPeephole() {
   afterDoorDelay(400, () => changeDoorState("peeping"));
 }
 
+function askRoom() {
+  if (doorState !== "peeping" || asked) return;
+  asked = true;
+  renderDoorUI();
+  doorActions.querySelector("button:not([hidden])").focus({ preventScroll: true });
+}
+
 function checkCamera() {
   if (doorState !== "peeping") return;
-  checkedCamera = true;
   playSfx("crt", 0.62);
   changeDoorState("cctv");
 }
@@ -992,7 +1121,7 @@ function resetDoorScene(withKnock = true) {
   doorTimers.forEach(clearTimeout);
   doorTimers.length = 0;
   stopAllSfx();
-  checkedCamera = false;
+  asked = false;
   openingView = "";
   hasKnocked = false;
   pickNextEncounter();
@@ -1002,7 +1131,7 @@ function resetDoorScene(withKnock = true) {
 
 const visibleActions = {
   idle: ["btnPeep"],
-  peeping: ["btnOpen", "btnCam", "btnRefuse"],
+  peeping: ["btnAsk", "btnCam", "btnOpen", "btnRefuse"],
   cctv: ["btnBackPeep", "btnOpen", "btnRefuse"],
   scared: ["btnDownload", "btnReset"],
   welcomed: ["btnDownload", "btnReset"],
@@ -1013,29 +1142,29 @@ function renderDoorUI() {
   const d = DATA[lang].door;
   const enc = currentEncounter;
   const encText = enc[lang];
-  const timeText = lang === "vi" ? enc.timeVi : enc.timeEn;
+  const timeText = d.time;
   const idle = doorState === "idle";
   const zooming = doorState === "zooming";
   const peeping = doorState === "peeping";
   const cctv = doorState === "cctv";
   const awaitingScare = doorState === "opening" || doorState === "anticipating";
   doorUi.inert = zooming || awaitingScare;
-  doorStatus.textContent = idle || zooming ? timeText : cctv ? `${enc.channel} · ${timeText}` : "";
+  doorStatus.textContent = idle || zooming ? timeText : peeping || cctv ? encText.book : awaitingScare ? "" : encText.why;
   doorStatus.hidden = !doorStatus.textContent;
-  doorDialogue.textContent = peeping ? (checkedCamera ? encText.ret : encText.dlg)
+  doorDialogue.textContent = peeping || cctv ? (asked ? encText.ask : encText.dlg)
     : doorState === "scared" ? d.scareLine
     : doorState === "welcomed" ? encText.realOpen
-    : doorState === "refused" ? (enc.isFake ? d.quietLine : encText.realRefuse)
+    : doorState === "refused" ? encText.refuse
     : "";
   doorDialogue.hidden = !doorDialogue.textContent;
 
   const panelState = zooming ? "idle" : awaitingScare ? "scared" : doorState;
-  const actions = visibleActions[panelState];
-  doorActions.classList.toggle("three-choices", actions.length === 3);
+  const actions = visibleActions[panelState].filter(id => id !== "btnAsk" || !asked);
+  doorActions.classList.toggle("three-choices", actions.length >= 3);
   doorActions.hidden = actions.length === 0;
   for (const button of doorActions.children) {
     button.hidden = !actions.includes(button.id);
-    button.textContent = button.id === "btnCam" ? `${d.btnCam} (${enc.channel})` : d[button.id];
+    button.textContent = button.id === "btnCam" ? `${d.btnCam} ${enc.channel}` : d[button.id];
   }
   peepTarget.hidden = !idle;
   peepTarget.setAttribute("aria-label", d.btnPeep);
@@ -1053,7 +1182,10 @@ const doorObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: 0.45 });
 doorObserver.observe(stage);
 
+// Paste the itch.io page address here when it is up. Empty: the button only says the playtest is coming.
+const ITCH_URL = "";
 function triggerDownload() {
+  if (ITCH_URL) { window.open(ITCH_URL, "_blank", "noopener"); return; }
   downloadNotice.showModal();
 }
 
@@ -1069,237 +1201,402 @@ window.addEventListener("pagehide", () => resetDoorScene(false));
 
 
 const DATA = {
-  en: {
-    cover: "img/cover_en.png",
-    eRec: "SAIGON — 1998",
-    eTitle: "DON'T UNBOLT",
-    eBtn: "Easy money, I'm in!",
-    eHint: "Drag to rotate the note, or press Enter to continue",
-    reopenBtn: "Read Tuan's note again",
-    gTitle: "DON'T UNBOLT",
-    gSubEn: "",
-    gTag: "A psychological horror game set in an old apartment building in Saigon, 1998.",
-    gHook: "Six hours on night watch. 150,000 VND. Don't open the door for the wrong person.",
-    gHookSub: "",
-    dlTitle: "Play for free",
-    dlSub: "Windows 64-bit · 43.3 MB · English / Tiếng Việt",
-    dlBtn: "Download free",
-    s1Title: "First night on the job",
-    story: [
-      "I was short on cash when a friend set me up with a night guard shift at an old apartment building. Nothing complicated. Sit by the door until morning and let residents in if they came home late. Six hours paid 150,000 VND, so I took it.",
-      "Before he left, he gave me one rule: after one in the morning, check carefully before opening for anyone. Even if the voice sounds familiar.",
-      "The first hour was dead quiet. Then, a little past one, the desk phone lost its line and the security monitors started breaking up with static.",
-      "While I was still trying to figure out what was going on, someone knocked on the door."
+  "en": {
+    "cover": "img/en/bia.jpg",
+    "eRec": "BLOCK C · THE LAST SHIFT",
+    "eTitle": "DON'T UNBOLT",
+    "eBtn": "500k? I'm in.",
+    "eHint": "Drag to rotate the note, or press Enter to continue",
+    "reopenBtn": "Read Tuan's note again",
+    "gTitle": "DON'T UNBOLT",
+    "gSubEn": "",
+    "gTag": "A first-person horror game. You take the last night watch in a Saigon apartment block that comes down at dawn.",
+    "gHook": "Six hours, 500,000 dong. If someone knocks, ask which room.",
+    "gHookSub": "",
+    "dlTitle": "Play for free",
+    "dlSub": "Windows 64-bit · 110 MB · English / Tiếng Việt",
+    "dlBtn": "Download the playtest",
+    "s1Title": "Last night in Block C",
+    "story": [
+      "At six tomorrow morning the excavators come for Twilight Apartments. Nearly everyone has moved out. A few families are trying to get one more night's sleep.",
+      "Tuan asked me to cover his shift, midnight to six, for 500,000 dong. He rang the desk phone and kept it short: someone knocks, ask which room, check the book, look at the cameras. If it fits, open. If it doesn't, send them away.",
+      "Sounds easy. But there's one line in the directory in red ink: 204, sealed since the storm. And at the foot of the stairs there's a little shrine. The incense has to burn until morning, and nobody has dared touch it."
     ],
-    storyTurn: "... It's past one in the morning.",
-    storyNote: "",
-    s2Title: "Someone's knocking...",
-    door: {
-      time: "01:29 AM",
-      btnPeep: "Look through peephole",
-      peepDialogue: "",
-      peepReturn: "",
-      btnCam: "Check camera",
-      btnOpen: "Unbolt",
-      btnRefuse: "Don't open",
-      btnBackPeep: "Look through peephole again",
-      scareLine: "The shift isn't over.",
-      quietLine: "After a moment, the hallway goes quiet.",
-      btnDownload: "Download Game",
-      btnReset: "Try Again",
-      doorAlt: "Iron door inside the guard booth",
-      peepAlt: "A visitor seen through the peephole",
-      cctvAlt: "Security camera"
+    "storyTurn": "Half past two. Someone's knocking.",
+    "storyNote": "",
+    "s2Title": "Open up, or not?",
+    "door": {
+      "time": "02:33 AM",
+      "btnPeep": "Look through the peephole",
+      "btnAsk": "Ask which room",
+      "btnCam": "Check camera",
+      "btnOpen": "Unbolt",
+      "btnRefuse": "Send away",
+      "btnBackPeep": "Back to the peephole",
+      "scareLine": "It's inside the booth.",
+      "btnDownload": "Download the game",
+      "btnReset": "Someone else is knocking",
+      "doorAlt": "The iron door, from inside the guard booth",
+      "peepAlt": "A visitor seen through the peephole",
+      "cctvAlt": "Security camera screen"
     },
-    s3Title: "From now until 6 AM",
-    editorial: [
+    "s3Title": "From now until 6 AM",
+    "editorial": [
       {
-        img: "img/shot1.png",
-        kicker: "At the door",
-        title: "Don't trust a familiar voice",
-        desc: "Not everyone knocking outside lives here. Look closely before you touch the bolt."
+        "img": "img/en/hoi.jpg",
+        "kicker": "At the door",
+        "title": "Right face, right voice, one thing wrong",
+        "desc": "They borrow the faces and voices of people who live here. Ask for the room, check the directory, and see if the camera shows what they say it does. Then decide."
       },
       {
-        img: "img/shot2.png",
-        kicker: "Through the night",
-        title: "Stay sharp until morning",
-        desc: "The night is longer than you think. Lose focus for a minute and everything starts slipping."
+        "img": "img/en/dongho.jpg",
+        "kicker": "In the booth",
+        "title": "Stay awake. Don't panic.",
+        "desc": "Your watch shows how awake and how scared you are. Iced tea, coffee and cigarettes keep you going. Let fear reach 100% and it's over."
       },
       {
-        img: "img/hallway.png",
-        kicker: "Outside",
-        title: "Sometimes you have to step out",
-        desc: "Not everything can be handled from behind a bolted door."
+        "img": "img/en/mieu.jpg",
+        "kicker": "In the hallway",
+        "title": "Sometimes you have to leave the booth",
+        "desc": "When the breaker trips, you go and reset it. When the incense dies, you go and light it. You may not be the only one out there."
       },
       {
-        img: "img/shot5_en.png",
-        kicker: "Your call",
-        title: "Dig deeper, or just take the money",
-        desc: "Something happened in this building last year. How much you want to know is up to you."
+        "img": "img/en/hoadon.jpg",
+        "kicker": "Evidence",
+        "title": "Who needs 40 bags of cement?",
+        "desc": "Twelve objects are scattered around the block, all of them tied to the night the basement flooded. Pick them up if you want to know. Or sit tight until morning, take the money and go home."
       }
     ],
-    s4Title: "About the game",
-    aboutIntro: [
-      "Don't Unbolt is a first-person psychological horror game set in an old apartment building in Saigon in 1998.",
-      "Working a six-hour night shift, you verify visitors at the door, handle what goes wrong around the building, and try to make it until morning."
+    "s4Title": "About the game",
+    "aboutIntro": [
+      "One shift lasts about 10 minutes, not counting the opening. Different people come every night, so you still have to check each one when you play again.",
+      "This playtest has the full game in it. It still has bugs and is still being worked on. If something looks wrong, please leave a comment on the itch.io page. Screenshots help a lot.",
+      "The game has jump scares and flickering lights. There is a Reduce flashing effects option in Settings."
     ],
-    stats: [
-      ["06", "Different endings"],
-      ["12", "Pieces of evidence"],
-      ["03", "Difficulty modes"],
-      ["∞", "Endless night shift"]
+    "stats": [
+      [
+        "40",
+        "Residents"
+      ],
+      [
+        "12",
+        "Pieces of evidence"
+      ],
+      [
+        "06",
+        "Endings"
+      ],
+      [
+        "∞",
+        "Endless shift"
+      ]
     ],
-    gallery: ["img/shot3.png", "img/shot4.png", "img/cctv_ch1_empty.png"],
-    infoHeading: "Overview",
-    info: [
-      ["Genre", "Horror, psychological, survival"],
-      ["Platform", "Windows 64-bit"],
-      ["Languages", "English, Vietnamese"],
-      ["Download size", "43.3 MB"],
-      ["Version", "Playtest v5.0"],
-      ["Developer", "Bill The Dev Studio"]
+    "gallery": [
+      "img/en/phim_hl_ve_cua.jpg",
+      "img/en/phim_song_sat.jpg",
+      "img/en/phim_mieu_rong.jpg",
+      "img/en/phim_hom_thu.jpg",
+      "img/en/phim_hem_xuc.jpg",
+      "img/en/phim_nguoi_do.jpg",
+      "img/en/phim_sanh.jpg",
+      "img/en/phim_ao_mua.jpg",
+      "img/en/phim_lo_nhom.jpg",
+      "img/en/phim_hem_dai.jpg",
+      "img/en/phim_dien_thoai.jpg",
+      "img/en/phim_nguoi_hanh_lang.jpg",
+      "img/en/phim_gara_bong_song.jpg"
     ],
-    ctrlHeading: "Controls",
-    ctrls: [
-      ["WASD", "Move"],
-      ["Shift", "Run"],
-      ["E / Left Click", "Interact"],
-      ["F", "Flashlight"],
-      ["Hold Tab", "Check watch"],
-      ["H", "Shift notes"],
-      ["F11", "Fullscreen"],
-      ["Esc", "Pause menu"]
+    "infoHeading": "Overview",
+    "info": [
+      [
+        "Genre",
+        "Horror, deduction"
+      ],
+      [
+        "Platform",
+        "Windows 64-bit"
+      ],
+      [
+        "Languages",
+        "English, Vietnamese"
+      ],
+      [
+        "Difficulty",
+        "Easy, Normal, Hard"
+      ],
+      [
+        "Download size",
+        "110 MB"
+      ],
+      [
+        "Version",
+        "Playtest, Dec 24"
+      ],
+      [
+        "Developer",
+        "Bill The Dev Studio"
+      ]
     ],
-    closeKicker: "TWILIGHT APARTMENTS",
-    closeTitle: "150,000 VND. Six hours.",
-    closeSub: "If Tuan offered you this shift, would you take it?",
-    closeBtn: "Take the shift",
-    closeFoot: "Free Windows playtest. A game by Bill The Dev Studio.",
-    lbClose: "Close",
-    muteLabel: "Mute sound",
-    soundOn: "Sound on",
-    soundOff: "Muted",
-    lightOff: "Turn off light",
-    lightOn: "Turn on light",
-    noticeTitle: "Windows playtest",
-    noticeBody: "The playtest build will be available on itch.io soon.",
-    noticeClose: "Close"
+    "ctrlHeading": "Controls",
+    "ctrls": [
+      [
+        "WASD",
+        "Move"
+      ],
+      [
+        "Shift",
+        "Run"
+      ],
+      [
+        "E / Left click",
+        "Interact, hold to unbolt"
+      ],
+      [
+        "Q",
+        "Question the visitor"
+      ],
+      [
+        "R",
+        "Send the visitor away"
+      ],
+      [
+        "1 2 3 4",
+        "Switch camera"
+      ],
+      [
+        "F",
+        "Flashlight"
+      ],
+      [
+        "Tab",
+        "Check watch"
+      ],
+      [
+        "H",
+        "Notebook"
+      ],
+      [
+        "Esc",
+        "Pause"
+      ]
+    ],
+    "closeKicker": "06:00 · EXCAVATORS ARRIVE",
+    "closeTitle": "500,000 dong. Six hours.",
+    "closeSub": "If Tuan asked you, would you take the shift?",
+    "closeBtn": "Take the shift",
+    "closeFoot": "Free Windows playtest. A game by Bill The Dev Studio.",
+    "lbClose": "Close",
+    "muteLabel": "Mute sound",
+    "soundOn": "Sound on",
+    "soundOff": "Muted",
+    "lightOff": "Turn off light",
+    "lightOn": "Turn on light",
+    "noticeTitle": "Windows playtest",
+    "noticeBody": "The playtest is coming to itch.io soon.",
+    "noticeFile": "DontUnbolt · Windows 64-bit · 110 MB",
+    "noticeClose": "Close"
   },
-  vi: {
-    cover: "img/cover_vi.png",
-    eRec: "SÀI GÒN — 1998",
-    eTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
-    eBtn: "Kèo thơm vậy, làm chứ!",
-    eHint: "Kéo để xoay tờ giấy hoặc nhấn Enter để vào",
-    reopenBtn: "Xem lại tờ giấy của Tuấn",
-    gTitle: "ĐỪNG MỞ CỬA CHO CHÚNG",
-    gSubEn: "DON'T UNBOLT",
-    gTag: "Game kinh dị tâm lý lấy bối cảnh một chung cư cũ tại Sài Gòn năm 1998.",
-    gHook: "Sáu tiếng trực đêm. 150 nghìn. Đừng mở cửa cho nhầm người.",
-    gHookSub: "",
-    dlTitle: "Chơi thử miễn phí",
-    dlSub: "Windows 64-bit · 43,3 MB · Tiếng Việt / English",
-    dlBtn: "Tải game miễn phí",
-    s1Title: "Đêm đầu tiên đi làm",
-    story: [
-      "Hồi đó tôi đang kẹt tiền thì được ông anh quen giới thiệu đi trực đêm ở một chung cư cũ. Công việc cũng chẳng có gì, ngồi canh cửa tới sáng, ai về muộn thì mở cho họ vào. Sáu tiếng được 150 nghìn nên tôi nhận luôn.",
-      "Trước lúc về, ảnh chỉ dặn một câu: sau một giờ sáng, ai gọi cửa cũng phải coi cho kỹ. Kể cả có nghe giống giọng người quen.",
-      "Đầu ca thì yên ắng lắm. Tới hơn một giờ sáng, điện thoại trong phòng tự nhiên mất tín hiệu, mấy cái camera cũng nhiễu hết cả lên.",
-      "Đang loay hoay không biết bị gì thì ngoài cửa có tiếng gõ."
+  "vi": {
+    "cover": "img/vi/bia.jpg",
+    "eRec": "LÔ C · CA TRỰC CUỐI",
+    "eTitle": "ĐỪNG MỞ CỬA CHO CHÚNG",
+    "eBtn": "Nhận ca trực",
+    "eHint": "Kéo để xoay tờ giấy hoặc nhấn Enter để vào",
+    "reopenBtn": "Xem lại tờ giấy của Tuấn",
+    "gTitle": "ĐỪNG MỞ CỬA CHO CHÚNG",
+    "gSubEn": "DON'T UNBOLT",
+    "gTag": "Anh Tuấn trả tôi năm trăm ngàn, nhờ trực bảo vệ một đêm.",
+    "gHook": "Tôi quên hỏi sao anh không tự trực.",
+    "gHookSub": "",
+    "dlTitle": "Tải miễn phí",
+    "dlSub": "Game kinh dị · Windows 64-bit · 110 MB · Tiếng Việt / English",
+    "dlBtn": "Tải game",
+    "s1Title": "Lô C, chung cư Hoàng Hôn",
+    "story": [
+      "Sáng hôm sau là người ta đập lô C, dân dọn đi gần hết rồi. Anh Tuấn nhờ tôi trực đêm cuối, sáu giờ sáng thì về.",
+      "Tôi tới thì không thấy anh đâu. Lát sau anh gọi vô máy bàn, dặn ai gõ cửa thì hỏi phòng mấy, dò danh bạ với camera rồi hãy mở.",
+      "Trong sổ trực còn ghi: ngoài cửa có người mà camera không thấy ai thì đừng mở. Tôi tưởng tại camera cũ, hay bị hư.",
+      "Mấy tiếng đầu cũng bình thường. Có người xuống gửi xe, có người lên sân phơi rút đồ."
     ],
-    storyTurn: "... Hơn một giờ sáng rồi.",
-    storyNote: "",
-    s2Title: "Có người gõ cửa...",
-    door: {
-      time: "01:29 sáng",
-      btnPeep: "Nhìn qua mắt cửa",
-      peepDialogue: "",
-      peepReturn: "",
-      btnCam: "Kiểm tra camera",
-      btnOpen: "Mở chốt",
-      btnRefuse: "Không mở",
-      btnBackPeep: "Nhìn lại qua mắt cửa",
-      scareLine: "Ca trực chưa kết thúc.",
-      quietLine: "Một lúc sau, ngoài cửa không còn tiếng động nữa.",
-      btnDownload: "Tải game",
-      btnReset: "Thử lại",
-      doorAlt: "Cửa sắt nhìn từ phòng trực",
-      peepAlt: "Người đứng ngoài nhìn qua mắt cửa",
-      cctvAlt: "Camera an ninh"
+    "storyTurn": "Hơn hai rưỡi sáng, lại có người gõ.",
+    "storyNote": "",
+    "s2Title": "Ngoài cửa bốt",
+    "door": {
+      "time": "02:33 sáng",
+      "btnPeep": "Ngó lỗ nhòm",
+      "btnAsk": "Hỏi phòng mấy",
+      "btnCam": "Coi camera",
+      "btnOpen": "Mở chốt",
+      "btnRefuse": "Đuổi đi",
+      "btnBackPeep": "Quay lại lỗ nhòm",
+      "scareLine": "Chốt cửa mở từ bên trong.",
+      "btnDownload": "Tải game",
+      "btnReset": "Lại có người gõ",
+      "doorAlt": "Cửa sắt nhìn từ trong bốt trực",
+      "peepAlt": "Người đứng ngoài, nhìn qua lỗ nhòm",
+      "cctvAlt": "Màn hình camera"
     },
-    s3Title: "Từ giờ tới 6 giờ sáng",
-    editorial: [
+    "s3Title": "Đêm đó",
+    "editorial": [
       {
-        img: "img/shot1.png",
-        kicker: "Trước cửa",
-        title: "Đừng tin chỉ vì nghe quen giọng",
-        desc: "Không phải ai đứng ngoài cửa cũng là người sống ở đây. Coi cho kỹ trước khi mở chốt."
+        "img": "img/vi/hoi.jpg",
+        "kicker": "Ngoài cửa",
+        "title": "Gọi lên 309",
+        "desc": "Chú Lợi đứng ngoài cửa, nói ở phòng 309. Tôi gọi thử lên 309 thì chú Lợi bắt máy. Chú nói mới khóa cửa phòng xong, dặn tôi đừng mở chốt."
       },
       {
-        img: "img/shot2.png",
-        kicker: "Suốt ca trực",
-        title: "Giữ mình tỉnh táo tới sáng",
-        desc: "Đêm dài hơn bạn nghĩ. Chỉ cần lơ là một chút là mọi thứ bắt đầu rối lên."
+        "img": "img/vi/phim_sanh.jpg",
+        "kicker": "Sảnh chờ",
+        "title": "Đôi dép",
+        "desc": "Đầu đêm có đôi dép nằm cạnh ghế sofa. Hơn hai giờ tôi ra thì nó ở trước cửa thang máy, mũi quay vô trong. Thang máy hư lâu rồi."
       },
       {
-        img: "img/hallway.png",
-        kicker: "Bên ngoài",
-        title: "Có lúc bạn buộc phải bước ra ngoài",
-        desc: "Không phải chuyện gì cũng giải quyết được sau cánh cửa đóng kín."
+        "img": "img/vi/mieu.jpg",
+        "kicker": "Nhà xe, miếu",
+        "title": "Phải ra ngoài",
+        "desc": "Cúp điện thì ra nhà xe thay cầu chì, nhang gần tàn thì ra miếu thắp tiếp. Nghe tiếng chân ướt thì tắt đèn pin, kiếm tủ sắt mà trốn."
       },
       {
-        img: "img/shot5.png",
-        kicker: "Lựa chọn của bạn",
-        title: "Tìm hiểu, hay chỉ cầm tiền rồi đi",
-        desc: "Chung cư này đang giấu một chuyện từ năm ngoái. Bạn muốn biết tới đâu là tùy bạn."
+        "img": "img/vi/dongho.jpg",
+        "kicker": "Trong bốt",
+        "title": "Ngủ gục",
+        "desc": "Chắc tôi gục được vài phút. Tỉnh dậy thấy trong sổ có thêm một dòng: “Mới ngủ gục. Đứa gõ kế tiếp không phải người.”"
+      },
+      {
+        "img": "img/vi/hoadon.jpg",
+        "kicker": "Nhặt được",
+        "title": "Bốn mươi bao xi măng",
+        "desc": "Giao xuống hầm B1, có ghi tay “Đổ kín trong đêm”. Hầm ngập đêm 13 tháng 11 năm ngoái, mà hóa đơn đề ngày 11."
       }
     ],
-    s4Title: "Về trò chơi",
-    aboutIntro: [
-      "Đừng Mở Cửa Cho Chúng là tựa game kinh dị tâm lý góc nhìn thứ nhất lấy bối cảnh một chung cư cũ tại Sài Gòn năm 1998.",
-      "Trong vai người bảo vệ trực ca đêm, bạn sẽ kiểm tra từng người đến gõ cửa, xử lý những chuyện bất thường trong tòa nhà và tìm cách trụ lại đến sáng."
+    "s4Title": "Về bản chơi thử",
+    "aboutIntro": [
+      "Bạn vào vai người trực. Một ca khoảng 10 phút, chưa tính phần mở đầu, mỗi ca khách tới khác nhau.",
+      "Game đủ nội dung rồi nhưng còn lỗi. Gặp lỗi thì bạn bình luận trên itch.io giúp mình, có ảnh chụp càng tốt.",
+      "Game có cảnh hù và đèn nhấp nháy. Trong Cài đặt giảm nhấp nháy được."
     ],
-    stats: [
-      ["06", "Kết thúc khác nhau"],
-      ["12", "Vật chứng để khám phá"],
-      ["03", "Mức độ khó"],
-      ["∞", "Chế độ trực đêm vô tận"]
+    "stats": [
+      [
+        "40",
+        "Cư dân trong lô"
+      ],
+      [
+        "12",
+        "Vật chứng"
+      ],
+      [
+        "06",
+        "Kết cục"
+      ],
+      [
+        "∞",
+        "Ca trực vô tận"
+      ]
     ],
-    gallery: ["img/shot3.png", "img/shot4.png", "img/cctv_ch1_empty.png"],
-    infoHeading: "Thông tin",
-    info: [
-      ["Thể loại", "Kinh dị, tâm lý, sinh tồn"],
-      ["Nền tảng", "Windows 64-bit"],
-      ["Ngôn ngữ", "Tiếng Việt, tiếng Anh"],
-      ["Dung lượng tải", "43,3 MB"],
-      ["Phiên bản", "Playtest v5.0"],
-      ["Phát triển bởi", "Bill The Dev Studio"]
+    "gallery": [
+      "img/vi/phim_hl_ve_cua.jpg",
+      "img/vi/phim_song_sat.jpg",
+      "img/vi/phim_mieu_rong.jpg",
+      "img/vi/phim_hom_thu.jpg",
+      "img/vi/phim_hem_xuc.jpg",
+      "img/vi/phim_nguoi_do.jpg",
+      "img/vi/phim_sanh.jpg",
+      "img/vi/phim_ao_mua.jpg",
+      "img/vi/phim_lo_nhom.jpg",
+      "img/vi/phim_hem_dai.jpg",
+      "img/vi/phim_dien_thoai.jpg",
+      "img/vi/phim_nguoi_hanh_lang.jpg",
+      "img/vi/phim_gara_bong_song.jpg"
     ],
-    ctrlHeading: "Điều khiển",
-    ctrls: [
-      ["WASD", "Di chuyển"],
-      ["Shift", "Chạy"],
-      ["E / Chuột trái", "Tương tác"],
-      ["F", "Bật / tắt đèn pin"],
-      ["Giữ Tab", "Xem đồng hồ"],
-      ["H", "Xem ghi chú ca trực"],
-      ["F11", "Toàn màn hình"],
-      ["Esc", "Menu tạm dừng"]
+    "infoHeading": "Thông tin",
+    "info": [
+      [
+        "Thể loại",
+        "Kinh dị, suy luận"
+      ],
+      [
+        "Nền tảng",
+        "Windows 64-bit"
+      ],
+      [
+        "Ngôn ngữ",
+        "Tiếng Việt, tiếng Anh"
+      ],
+      [
+        "Độ khó",
+        "Dễ, Thường, Khó"
+      ],
+      [
+        "Dung lượng tải",
+        "110 MB"
+      ],
+      [
+        "Phiên bản",
+        "Bản chơi thử 24/12"
+      ],
+      [
+        "Phát triển bởi",
+        "Bill The Dev Studio"
+      ]
     ],
-    closeKicker: "SÀI GÒN — 1998",
-    closeTitle: "150 nghìn. Sáu tiếng.",
-    closeSub: "Giờ mà anh Tuấn rủ, bạn có nhận không?",
-    closeBtn: "Nhận ca trực",
-    closeFoot: "Chơi thử miễn phí trên Windows. Một tựa game của Bill The Dev Studio.",
-    lbClose: "Đóng",
-    muteLabel: "Tắt âm thanh",
-    soundOn: "Bật âm thanh",
-    soundOff: "Tắt tiếng",
-    lightOff: "Tắt đèn",
-    lightOn: "Bật đèn",
-    noticeTitle: "Bản chơi thử Windows",
-    noticeBody: "Bản chơi thử sẽ sớm có mặt trên itch.io.",
-    noticeClose: "Đóng"
+    "ctrlHeading": "Điều khiển",
+    "ctrls": [
+      [
+        "WASD",
+        "Di chuyển"
+      ],
+      [
+        "Shift",
+        "Chạy"
+      ],
+      [
+        "E / Chuột trái",
+        "Tương tác, giữ để mở chốt"
+      ],
+      [
+        "Q",
+        "Hỏi khách"
+      ],
+      [
+        "R",
+        "Đuổi khách"
+      ],
+      [
+        "1 2 3 4",
+        "Đổi kênh camera"
+      ],
+      [
+        "F",
+        "Đèn pin"
+      ],
+      [
+        "Tab",
+        "Xem đồng hồ"
+      ],
+      [
+        "H",
+        "Sổ tay"
+      ],
+      [
+        "Esc",
+        "Tạm dừng"
+      ]
+    ],
+    "closeKicker": "06:00",
+    "closeTitle": "Gần nửa đêm, chú Tiến thấy anh Tuấn chạy chân không ra đầu hẻm.",
+    "closeSub": "Sáng ra chú mới kể tôi nghe.",
+    "closeBtn": "Tải game",
+    "closeFoot": "Chơi thử miễn phí trên Windows. Game của Bill The Dev Studio.",
+    "lbClose": "Đóng",
+    "muteLabel": "Tắt âm thanh",
+    "soundOn": "Bật âm thanh",
+    "soundOff": "Tắt tiếng",
+    "lightOff": "Tắt đèn",
+    "lightOn": "Bật đèn",
+    "noticeTitle": "Bản chơi thử Windows",
+    "noticeBody": "Bản chơi thử sắp có trên itch.io.",
+    "noticeFile": "DontUnbolt · Windows 64-bit · 110 MB",
+    "noticeClose": "Đóng"
   }
 };
 
@@ -1318,7 +1615,7 @@ function setLang(l) {
   ["eRec","eTitle","eBtn","eHint","reopenBtn","gTitle","gTag","dlTitle","dlSub","dlBtn",
    "s1Title","storyNote","s2Title","s3Title","s4Title",
    "infoHeading","ctrlHeading","closeKicker","closeTitle","closeSub","closeBtn","closeFoot","lbClose",
-   "noticeTitle","noticeBody","noticeClose"].forEach(id => {
+   "noticeTitle","noticeBody","noticeFile","noticeClose"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = d[id];
   });
@@ -1364,6 +1661,7 @@ function setLang(l) {
   document.getElementById("ctrlList").innerHTML = d.ctrls
     .map(([k, v]) => `<div class="ctrl-item"><kbd>${k}</kbd><span>${v}</span></div>`).join("");
 
+  applyEncounterAssets();
   renderDoorUI();
   updateToggles();
 }
