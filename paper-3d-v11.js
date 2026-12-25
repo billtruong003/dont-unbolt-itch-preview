@@ -5,8 +5,8 @@ const flip=document.querySelector('#du-paper-flip');
 const hint=document.querySelector('#du-paper-hint');
 const copy={
 en:{
-  front:["Hey, you free tonight?", "Cover the night shift for me.", "Six hours sitting on your butt,", "500k in your pocket. You in?"],
-  back:["Oh, and watch the incense", "out at the shrine, alright?", "If it burns out, you're in trouble.", "Anyone says 204, don't open."],
+  front:["Hey man, you free tonight?", "Cover my shift, just one night.", "Midnight to six in the morning,", "I'll pay you 500k."],
+  back:["Don't let the incense", "at the shrine go out.", "If someone says they're from 204,", "don't open."],
   frontBtn:"Flip the note",
   backBtn:"See the front",
   hint:"Drag to rotate",

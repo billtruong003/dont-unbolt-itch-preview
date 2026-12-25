@@ -472,15 +472,15 @@
 
 <!-- 3D Paper Note Opening Screen -->
 <div class="entry-prompt" id="entryPrompt" role="dialog" aria-modal="true" aria-labelledby="eTitle">
-  <div class="entry-meta" id="eRec">BLOCK C · THE LAST SHIFT</div>
+  <div class="entry-meta" id="eRec">TWILIGHT APARTMENTS · THE LAST SHIFT</div>
   <div class="entry-title" id="eTitle">DON'T UNBOLT</div>
   <div class="paper-kit" id="du-paper-kit" data-paper-state="loading">
     <div class="paper-view" id="du-paper-view" role="group" tabindex="-1">
       <div class="paper-static" id="du-paper-fallback">
-        <span>Hey, you free tonight?</span>
-        <span>Cover the night shift for me.</span>
-        <span>Six hours sitting on your butt,</span>
-        <span>500k in your pocket. You in?</span>
+        <span>Hey man, you free tonight?</span>
+        <span>Cover my shift, just one night.</span>
+        <span>Midnight to six in the morning,</span>
+        <span>I'll pay you 500k.</span>
         <span class="paper-sign">- Tuan</span>
       </div>
     </div>
@@ -664,7 +664,7 @@ const ENCOUNTERS = [
       "ask": "“309, third floor. That's it, always ask. My bike's at the garage gate, the blue one, chained up twice.”",
       "realOpen": "“Fuse is on the desk. Now bolt it behind me, don't stand around talking. Bolted? Go on, bolt it.”",
       "refuse": "“Good! You don't know them, you don't open. But you know me, so open up. No? Good for you, kid.”",
-      "why": "Right room, and the blue bike was at the gate. That was a real person."
+      "why": "That was Uncle Loi from 309."
     }
   },
   {
@@ -687,7 +687,7 @@ const ENCOUNTERS = [
       "ask": "“310. No pot of tea on a night watch? That's no way to work, kid. My bike's by the garage, the blue one at the gate.”",
       "realOpen": "“Fuse is on the desk. Now bolt it behind me, don't stand around talking. Bolted? Go on, bolt it.”",
       "refuse": "“So Tuan gave you his shift. Then who's covering mine, down in the basement?”",
-      "why": "The directory says 309. It said 310."
+      "why": "The directory says 309, not 310."
     }
   },
   {
@@ -710,7 +710,7 @@ const ENCOUNTERS = [
       "ask": "“309, third floor. That's it, always ask. My bike's at the garage gate, the blue one, chained up twice.”",
       "realOpen": "“Fuse is on the desk. Now bolt it behind me, don't stand around talking. Bolted? Go on, bolt it.”",
       "refuse": "“So Tuan gave you his shift. Then who's covering mine, down in the basement?”",
-      "why": "Camera 1 was empty. There was no bike."
+      "why": "There's no bike on camera 1."
     }
   },
   {
@@ -733,7 +733,7 @@ const ENCOUNTERS = [
       "ask": "“212, second floor. Quieter, your voice carries. His clothes are up in the drying yard, all over the iron rack.”",
       "realOpen": "“Coffee's on the desk. I made it for myself, but you have it. I sleep when he sleeps.”",
       "refuse": "“So what's he wearing tomorrow? Your shirt?”",
-      "why": "Right room, and the laundry was on camera 3. That was a real person."
+      "why": "That was Mai from 212."
     }
   },
   {
@@ -756,7 +756,7 @@ const ENCOUNTERS = [
       "ask": "“211. Wait, is he crying? No, just a cat. I'm picking up my baby's clothes from the drying yard.”",
       "realOpen": "“Coffee's on the desk. I made it for myself, but you have it. I sleep when he sleeps.”",
       "refuse": "“You hear a baby crying? Mine's asleep. That one's coming from 204.”",
-      "why": "The directory says 212. It said 211."
+      "why": "The directory says 212, not 211."
     }
   },
   {
@@ -779,7 +779,7 @@ const ENCOUNTERS = [
       "ask": "“212, second floor. Quieter, your voice carries. His clothes are up in the drying yard, all over the iron rack.”",
       "realOpen": "“Coffee's on the desk. I made it for myself, but you have it. I sleep when he sleeps.”",
       "refuse": "“You hear a baby crying? Mine's asleep. That one's coming from 204.”",
-      "why": "There was no laundry rack on camera 3."
+      "why": "There are no baby clothes on camera 3."
     }
   },
   {
@@ -802,7 +802,7 @@ const ENCOUNTERS = [
       "ask": "“202, second floor. Speak up, dear. I was at the stair shrine, I left a plate of tangerines. Have some when the incense is done.”",
       "realOpen": "“I'll leave the incense on the desk. Hang on till morning, dear, and eat something.”",
       "refuse": "“All right, you do your job. I'll sit here a while. There's nobody upstairs but me.”",
-      "why": "Right room, and the tangerines were on the shrine. That was a real person."
+      "why": "That was Mrs. Tu from 202."
     }
   },
   {
@@ -825,7 +825,7 @@ const ENCOUNTERS = [
       "ask": "“201. My feet are freezing, dear, have a heart and open up. I just set the tangerines out at the shrine.”",
       "realOpen": "“I'll leave the incense on the desk. Hang on till morning, dear, and eat something.”",
       "refuse": "“Keep it shut, dear, it's cold. They told me to wait here back then, too.”",
-      "why": "The directory says 202. It said 201."
+      "why": "The directory says 202, not 201."
     }
   },
   {
@@ -848,7 +848,7 @@ const ENCOUNTERS = [
       "ask": "“202, second floor. Speak up, dear. I was at the stair shrine, I left a plate of tangerines. Have some when the incense is done.”",
       "realOpen": "“I'll leave the incense on the desk. Hang on till morning, dear, and eat something.”",
       "refuse": "“Keep it shut, dear, it's cold. They told me to wait here back then, too.”",
-      "why": "There were no tangerines on the shrine."
+      "why": "There are no tangerines on camera 4."
     }
   }
 ];
@@ -1204,28 +1204,28 @@ window.addEventListener("pagehide", () => resetDoorScene(false));
 const DATA = {
   "en": {
     "cover": "img/en/bia.jpg",
-    "eRec": "BLOCK C · THE LAST SHIFT",
+    "eRec": "TWILIGHT APARTMENTS · THE LAST SHIFT",
     "eTitle": "DON'T UNBOLT",
-    "eBtn": "500k? I'm in.",
+    "eBtn": "Take the shift",
     "eHint": "Drag to rotate the note, or press Enter to continue",
     "reopenBtn": "Read Tuan's note again",
     "gTitle": "DON'T UNBOLT",
     "gSubEn": "",
-    "gTag": "A first-person horror game. You take the last night watch in a Saigon apartment block that comes down at dawn.",
-    "gHook": "Six hours, 500,000 dong. If someone knocks, ask which room.",
+    "gTag": "Tuan paid me 500,000 dong to cover his guard shift, midnight to six.",
+    "gHook": "They were tearing the building down that same morning, November 14.",
     "gHookSub": "",
-    "dlTitle": "Play for free",
-    "dlSub": "Windows 64-bit · 110 MB · English / Tiếng Việt",
-    "dlBtn": "Download the playtest",
-    "s1Title": "Last night in Block C",
+    "dlTitle": "Free download",
+    "dlSub": "Horror game · Windows 64-bit · 110 MB · English / Tiếng Việt",
+    "dlBtn": "Download",
+    "s1Title": "Twilight Apartments",
     "story": [
-      "At six tomorrow morning the excavators come for Twilight Apartments. Nearly everyone has moved out. A few families are trying to get one more night's sleep.",
-      "Tuan asked me to cover his shift, midnight to six, for 500,000 dong. He rang the desk phone and kept it short: someone knocks, ask which room, check the book, look at the cameras. If it fits, open. If it doesn't, send them away.",
-      "Sounds easy. But there's one line in the directory in red ink: 204, sealed since the storm. And at the foot of the stairs there's a little shrine. The incense has to burn until morning, and nobody has dared touch it."
+      "Most of the residents had already moved out by the time I showed up. Tuan wasn't in the guard booth, and all night I only ever talked to him on the desk phone.",
+      "He called and told me that if anyone knocked, I should ask which room they were in, look it up in the directory and check the camera before I opened the door.",
+      "The logbook said not to open for anyone who said they were from 204. It also said that if I could see someone standing outside but the camera showed nobody there, I shouldn't open then either."
     ],
-    "storyTurn": "Half past two. Someone's knocking.",
+    "storyTurn": "I couldn't call up to any of the rooms until after two in the morning, though.",
     "storyNote": "",
-    "s2Title": "Open up, or not?",
+    "s2Title": "Outside the booth",
     "door": {
       "time": "02:33 AM",
       "btnPeep": "Look through the peephole",
@@ -1234,45 +1234,51 @@ const DATA = {
       "btnOpen": "Unbolt",
       "btnRefuse": "Send away",
       "btnBackPeep": "Back to the peephole",
-      "scareLine": "It's inside the booth.",
-      "btnDownload": "Download the game",
-      "btnReset": "Someone else is knocking",
+      "scareLine": "The door was unbolted from the inside.",
+      "btnDownload": "Download",
+      "btnReset": "Someone's knocking again",
       "doorAlt": "The iron door, from inside the guard booth",
       "peepAlt": "A visitor seen through the peephole",
       "cctvAlt": "Security camera screen"
     },
-    "s3Title": "From now until 6 AM",
+    "s3Title": "That night",
     "editorial": [
       {
         "img": "img/en/hoi.jpg",
         "kicker": "At the door",
-        "title": "Right face, right voice, one thing wrong",
-        "desc": "They borrow the faces and voices of people who live here. Ask for the room, check the directory, and see if the camera shows what they say it does. Then decide."
+        "title": "Calling 309",
+        "desc": "I remember that when I called up to 309, Uncle Loi was still standing right outside my door. The person who picked up was Uncle Loi too."
+      },
+      {
+        "img": "img/en/phim_sanh.jpg",
+        "kicker": "The lobby",
+        "title": "The slippers",
+        "desc": "When I started my shift there was a pair of slippers next to the sofa. Some time after two I went out to the lobby and they were in front of the elevator, set neatly side by side with the toes facing the doors. That elevator is broken."
+      },
+      {
+        "img": "img/en/mieu.jpg",
+        "kicker": "Garage and shrine",
+        "title": "Having to go out",
+        "desc": "Whenever the incense at the shrine got low I had to go out and light more. Sometimes the power went out in the middle of the shift too, and I had to go to the garage and change the fuse."
       },
       {
         "img": "img/en/dongho.jpg",
         "kicker": "In the booth",
-        "title": "Stay awake. Don't panic.",
-        "desc": "Your watch shows how awake and how scared you are. Iced tea, coffee and cigarettes keep you going. Let fear reach 100% and it's over."
-      },
-      {
-        "img": "img/en/mieu.jpg",
-        "kicker": "In the hallway",
-        "title": "Sometimes you have to leave the booth",
-        "desc": "When the breaker trips, you go and reset it. When the incense dies, you go and light it. You may not be the only one out there."
+        "title": "Dozing off",
+        "desc": "I did doze off for a bit, probably just a few minutes. When I woke up there was a new line in the logbook: “You dozed off. The next one to knock isn't human.”"
       },
       {
         "img": "img/en/hoadon.jpg",
-        "kicker": "Evidence",
-        "title": "Who needs 40 bags of cement?",
-        "desc": "Twelve objects are scattered around the block, all of them tied to the night the basement flooded. Pick them up if you want to know. Or sit tight until morning, take the money and go home."
+        "kicker": "Something I found",
+        "title": "Forty bags of cement",
+        "desc": "I found an invoice for forty bags of cement, delivered to the B1 basement. Someone had written “Seal it overnight” on it by hand. It's dated November 11 last year, and the storm didn't come until the night of the 13th."
       }
     ],
-    "s4Title": "About the game",
+    "s4Title": "About the playtest",
     "aboutIntro": [
-      "One shift lasts about 10 minutes, not counting the opening. Different people come every night, so you still have to check each one when you play again.",
-      "This playtest has the full game in it. It still has bugs and is still being worked on. If something looks wrong, please leave a comment on the itch.io page. Screenshots help a lot.",
-      "The game has jump scares and flickering lights. There is a Reduce flashing effects option in Settings."
+      "You work the guard shift at Twilight Apartments. A shift takes about 10 minutes, not counting the opening, and different people come to the door each time you play.",
+      "All the content is in, but the game still has some bugs. If you run into one, please leave a comment on itch.io. A screenshot helps a lot.",
+      "The game has jump scares and flickering lights. You can turn the flickering down in Settings."
     ],
     "stats": [
       [
@@ -1381,10 +1387,10 @@ const DATA = {
         "Pause"
       ]
     ],
-    "closeKicker": "06:00 · EXCAVATORS ARRIVE",
-    "closeTitle": "500,000 dong. Six hours.",
-    "closeSub": "If Tuan asked you, would you take the shift?",
-    "closeBtn": "Take the shift",
+    "closeKicker": "06:00",
+    "closeTitle": "In the morning Uncle Tien from 105 told me about Tuan.",
+    "closeSub": "He said he'd seen him running barefoot down the alley a little before midnight.",
+    "closeBtn": "Download",
     "closeFoot": "Free Windows playtest. A game by Bill The Dev Studio.",
     "lbClose": "Close",
     "muteLabel": "Mute sound",
