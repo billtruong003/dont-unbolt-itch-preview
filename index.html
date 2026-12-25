@@ -365,6 +365,7 @@
   .gallery-strip {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px;
   }
+  #closeTitle, #closeSub, .game-tagline { text-wrap: balance; }
   .gallery-strip .shot-card:first-child { grid-column: 1 / -1; }
   .shot-card {
     border: 1px solid var(--hairline); border-radius: 2px; overflow: hidden; cursor: pointer;
@@ -1405,20 +1406,19 @@ const DATA = {
     "reopenBtn": "Xem lại tờ giấy của Tuấn",
     "gTitle": "ĐỪNG MỞ CỬA CHO CHÚNG",
     "gSubEn": "DON'T UNBOLT",
-    "gTag": "Anh Tuấn trả tôi năm trăm ngàn, nhờ trực bảo vệ một đêm.",
-    "gHook": "Tôi quên hỏi sao anh không tự trực.",
+    "gTag": "Anh Tuấn trả tôi năm trăm ngàn để trực bảo vệ giùm ảnh từ nửa đêm tới sáu giờ sáng.",
+    "gHook": "Sáng hôm đó là ngày 14/11, cũng là ngày người ta đập lô C.",
     "gHookSub": "",
     "dlTitle": "Tải miễn phí",
     "dlSub": "Game kinh dị · Windows 64-bit · 110 MB · Tiếng Việt / English",
     "dlBtn": "Tải game",
     "s1Title": "Lô C, chung cư Hoàng Hôn",
     "story": [
-      "Sáng hôm sau là người ta đập lô C, dân dọn đi gần hết rồi. Anh Tuấn nhờ tôi trực đêm cuối, sáu giờ sáng thì về.",
-      "Tôi tới thì không thấy anh đâu. Lát sau anh gọi vô máy bàn, dặn ai gõ cửa thì hỏi phòng mấy, dò danh bạ với camera rồi hãy mở.",
-      "Trong sổ trực còn ghi: ngoài cửa có người mà camera không thấy ai thì đừng mở. Tôi tưởng tại camera cũ, hay bị hư.",
-      "Mấy tiếng đầu cũng bình thường. Có người xuống gửi xe, có người lên sân phơi rút đồ."
+      "Bữa tôi tới nhận ca thì dân trong lô đã dọn đi gần hết rồi. Anh Tuấn cũng không có ở bốt, suốt đêm đó tôi với ảnh chỉ nói chuyện qua điện thoại bàn.",
+      "Ảnh gọi vô dặn tôi hễ có ai gõ cửa thì hỏi người ta ở phòng mấy, dò lại trong danh bạ rồi ngó qua camera coi có đúng không mới mở cửa.",
+      "Trong sổ trực có ghi là ai nói ở phòng 204 thì đừng mở cửa. Còn nếu nhìn ra ngoài thấy có người đứng đó mà ngó vô camera lại không thấy ai thì cũng đừng mở."
     ],
-    "storyTurn": "Hơn hai rưỡi sáng, lại có người gõ.",
+    "storyTurn": "Có điều phải qua hai giờ sáng tôi mới gọi lên mấy phòng được.",
     "storyNote": "",
     "s2Title": "Ngoài cửa bốt",
     "door": {
@@ -1442,38 +1442,38 @@ const DATA = {
         "img": "img/vi/hoi.jpg",
         "kicker": "Ngoài cửa",
         "title": "Gọi lên 309",
-        "desc": "Chú Lợi đứng ngoài cửa, nói ở phòng 309. Tôi gọi thử lên 309 thì chú Lợi bắt máy. Chú nói mới khóa cửa phòng xong, dặn tôi đừng mở chốt."
+        "desc": "Tôi nhớ lúc tôi gọi lên phòng 309, chú Lợi vẫn còn đứng ngay ngoài cửa bốt. Mà người bắt máy trên phòng cũng là chú Lợi."
       },
       {
         "img": "img/vi/phim_sanh.jpg",
         "kicker": "Sảnh chờ",
         "title": "Đôi dép",
-        "desc": "Đầu đêm có đôi dép nằm cạnh ghế sofa. Hơn hai giờ tôi ra thì nó ở trước cửa thang máy, mũi quay vô trong. Thang máy hư lâu rồi."
+        "desc": "Hồi mới vô ca tôi thấy đôi dép đó nằm cạnh ghế sofa. Tới hơn hai giờ sáng, tôi ra sảnh thì thấy đôi dép nằm trước cửa thang máy, hai chiếc xếp ngay ngắn, mũi quay vô trong. Cái thang máy đó hư rồi."
       },
       {
         "img": "img/vi/mieu.jpg",
         "kicker": "Nhà xe, miếu",
         "title": "Phải ra ngoài",
-        "desc": "Cúp điện thì ra nhà xe thay cầu chì, nhang gần tàn thì ra miếu thắp tiếp. Nghe tiếng chân ướt thì tắt đèn pin, kiếm tủ sắt mà trốn."
+        "desc": "Cứ thấy nhang ở miếu gần tàn là tôi phải ra thắp thêm. Có lúc đang trực thì cúp điện, tôi lại phải ra nhà xe thay cầu chì."
       },
       {
         "img": "img/vi/dongho.jpg",
         "kicker": "Trong bốt",
         "title": "Ngủ gục",
-        "desc": "Chắc tôi gục được vài phút. Tỉnh dậy thấy trong sổ có thêm một dòng: “Mới ngủ gục. Đứa gõ kế tiếp không phải người.”"
+        "desc": "Tôi có ngủ gục một chút, chắc chừng vài phút thôi. Lúc tỉnh dậy tôi thấy trong sổ trực có thêm một dòng ghi là “Mới ngủ gục. Đứa gõ kế tiếp không phải người.”"
       },
       {
         "img": "img/vi/hoadon.jpg",
         "kicker": "Nhặt được",
         "title": "Bốn mươi bao xi măng",
-        "desc": "Giao xuống hầm B1, có ghi tay “Đổ kín trong đêm”. Hầm ngập đêm 13 tháng 11 năm ngoái, mà hóa đơn đề ngày 11."
+        "desc": "Tôi nhặt được tờ hóa đơn giao bốn mươi bao xi măng xuống hầm B1. Trên đó có ghi tay mấy chữ “Đổ kín trong đêm”. Tờ hóa đơn đề ngày 11/11 năm ngoái, mà tôi nhớ đợt đó tới đêm 13/11 mới có bão."
       }
     ],
     "s4Title": "Về bản chơi thử",
     "aboutIntro": [
-      "Bạn vào vai người trực. Một ca khoảng 10 phút, chưa tính phần mở đầu, mỗi ca khách tới khác nhau.",
-      "Game đủ nội dung rồi nhưng còn lỗi. Gặp lỗi thì bạn bình luận trên itch.io giúp mình, có ảnh chụp càng tốt.",
-      "Game có cảnh hù và đèn nhấp nháy. Trong Cài đặt giảm nhấp nháy được."
+      "Bạn sẽ trực bảo vệ ở lô C, mỗi ca khoảng 10 phút nếu chưa tính phần mở đầu. Mỗi lần chơi, bạn sẽ gặp những người khác nhau tới gõ cửa.",
+      "Mình đã làm xong phần nội dung, nhưng game vẫn còn một số lỗi. Nếu gặp lỗi, bạn để lại bình luận trên itch.io giúp mình nhé. Có ảnh chụp màn hình kèm theo thì càng tốt.",
+      "Game có cảnh hù và đèn nhấp nháy. Bạn có thể giảm độ nhấp nháy trong phần Cài đặt."
     ],
     "stats": [
       [
@@ -1583,8 +1583,8 @@ const DATA = {
       ]
     ],
     "closeKicker": "06:00",
-    "closeTitle": "Gần nửa đêm, chú Tiến thấy anh Tuấn chạy chân không ra đầu hẻm.",
-    "closeSub": "Sáng ra chú mới kể tôi nghe.",
+    "closeTitle": "Sáng ra chú Tiến ở phòng 105 mới kể tôi nghe chuyện anh Tuấn.",
+    "closeSub": "Chú nói hồi gần nửa đêm chú có thấy ảnh chạy chân không ra đầu hẻm.",
     "closeBtn": "Tải game",
     "closeFoot": "Chơi thử miễn phí trên Windows. Game của Bill The Dev Studio.",
     "lbClose": "Đóng",
