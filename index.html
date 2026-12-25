@@ -22,7 +22,8 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; overflow-x: clip; }
+  html { scroll-behavior: smooth; overflow-x: clip; color-scheme: dark; scrollbar-color: #5c3a33 #0d0b0b; }
+  html:has(#entryPrompt:not([hidden])) { overflow: hidden; } /* the note covers the page: nothing scrolls behind it */
   body {
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     background: var(--bg);
@@ -1183,8 +1184,8 @@ const doorObserver = new IntersectionObserver(([entry]) => {
 }, { threshold: 0.45 });
 doorObserver.observe(stage);
 
-// Paste the itch.io page address here when it is up. Empty: the button only says the playtest is coming.
-const ITCH_URL = "";
+// The itch.io page. If this is empty, the button only says the playtest is coming.
+const ITCH_URL = "https://billtruong003.itch.io/dont-unbolt#download";
 function triggerDownload() {
   if (ITCH_URL) { window.open(ITCH_URL, "_blank", "noopener"); return; }
   downloadNotice.showModal();
@@ -1306,12 +1307,15 @@ const DATA = {
       "img/en/phim_hem_xuc.jpg",
       "img/en/phim_nguoi_do.jpg",
       "img/en/phim_sanh.jpg",
+      "img/en/phim_ho_so.jpg",
       "img/en/phim_ao_mua.jpg",
       "img/en/phim_lo_nhom.jpg",
       "img/en/phim_hem_dai.jpg",
+      "img/en/phim_so_truc.jpg",
       "img/en/phim_dien_thoai.jpg",
       "img/en/phim_nguoi_hanh_lang.jpg",
-      "img/en/phim_gara_bong_song.jpg"
+      "img/en/phim_gara_bong_song.jpg",
+      "img/en/phim_lich.jpg"
     ],
     "infoHeading": "Overview",
     "info": [
@@ -1507,12 +1511,15 @@ const DATA = {
       "img/vi/phim_hem_xuc.jpg",
       "img/vi/phim_nguoi_do.jpg",
       "img/vi/phim_sanh.jpg",
+      "img/vi/phim_ho_so.jpg",
       "img/vi/phim_ao_mua.jpg",
       "img/vi/phim_lo_nhom.jpg",
       "img/vi/phim_hem_dai.jpg",
+      "img/vi/phim_so_truc.jpg",
       "img/vi/phim_dien_thoai.jpg",
       "img/vi/phim_nguoi_hanh_lang.jpg",
-      "img/vi/phim_gara_bong_song.jpg"
+      "img/vi/phim_gara_bong_song.jpg",
+      "img/vi/phim_lich.jpg"
     ],
     "infoHeading": "Thông tin",
     "info": [
